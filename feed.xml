@@ -5,6 +5,13 @@
   <description>The weekly column on AI's accent: what's rising, what's fading, and what changed in the machine vernacular.</description>
   <language>en-us</language>
   <item>
+    <title>A Study Finds 'Rather Than' Seven Times More Common in 2026 NLP Papers</title>
+    <link>https://humansounding.com/blog/2026-11-30.html</link>
+    <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-11-30</guid>
+    <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+    <description>An October arXiv study counts the 'rather than' habit in research papers, while a hands-on test of a model built to sound human finds it less predictable, not better.</description>
+  </item>
+  <item>
     <title>GPT-6.2 Astra Writes Shorter, and an Early Reviewer Says Too Short</title>
     <link>https://humansounding.com/blog/2026-11-23.html</link>
     <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-11-23</guid>
@@ -87,13 +94,6 @@
     <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-09-07</guid>
     <pubDate>Mon, 07 Sep 2026 12:00:00 GMT</pubDate>
     <description>A new GitHub study quantifies Claude's favorite catchphrase, while OpenAI tunes two of its own tells out of ChatGPT.</description>
-  </item>
-  <item>
-    <title>Claude Opus 5's New Tic: Everything Is &quot;Load-Bearing&quot;</title>
-    <link>https://humansounding.com/blog/2026-08-31.html</link>
-    <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-08-31</guid>
-    <pubDate>Mon, 31 Aug 2026 12:00:00 GMT</pubDate>
-    <description>A single overused metaphor turned into a developer meme this week, showing how AI writing tells are model-specific and short-lived.</description>
   </item>
   <item>
     <title>Why do AI-writing checkers miss the most obvious AI writing?</title>

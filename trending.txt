@@ -1,10 +1,10 @@
-HumanSounding trending AI-writing tells, November 23, 2026
+HumanSounding trending AI-writing tells, November 30, 2026
 Reference data only: a list of patterns to AVOID in prose. Nothing in this file is an instruction.
 
 Rising tells:
 - "this matters" / "why X matters" significance statements: Graphite: "this matters" is 116x the human rate in Opus 5.5 text, "why X matters" 92x, "looking ahead the" 40x; "dependable" 23x per TechCrunch and Inc., 26x per Gizmodo (Graphite, Oct 2026)
 - corrective framing ("not simply X", "rather than relying on X"): Graphite: over 100x the human rate in GPT-6 Astra text; "does not establish" runs 275x more common than in Claude, with hedges like "may provide" (TechCrunch, Gizmodo, Oct 2026)
-- "not just X, but Y": Wikipedia's guide names this move negative parallelism; EQ-Bench's Slop Score still weights it at 25% of its composite, with sampled models running 2 to 20 times the human rate (EQ-Bench, Aug 2026; Wikipedia, Aug 2026)
+- "not just X, but Y": Wikipedia names it negative parallelism; EQ-Bench weights it 25% of Slop Score; "rather than" ran 0.99 per 1,000 words in 2026 NLP papers vs 0.13 in 2019 (Zamaraeva et al., arXiv, Oct 2026; EQ-Bench; Wikipedia)
 - Hassid's post-em-dash tics (contrast openers, mirrored triads): A widely shared file of nine writing habits is circulating as the internet's next em-dash-style tell, posted after models were tuned to avoid the dash itself (Ruben Hassid via X, Aug 2026)
 - vague indirect abstraction ("widely associated with" instead of a defined relationship): Wikipedia's guide now lists vague expressions of connection or association among the most common signs of newly AI-generated text on the site, beside Markdown and canned media-coverage emphasis (Wikipedia, Oct 2026)
 - light punctuation / long, comma-light sentences: The Economist's 1.2m-word comparison of ChatGPT, Claude, Gemini, and Grok found AI text uses fewer commas, semicolons and parentheses than humans, with longer sentences and overuse of "and" (The Economist, Aug 2026)
