@@ -5,6 +5,13 @@
   <description>The weekly column on AI's accent: what's rising, what's fading, and what changed in the machine vernacular.</description>
   <language>en-us</language>
   <item>
+    <title>Measured: GPT-6.2 Astra Drops Most Em Dashes and Headings</title>
+    <link>https://humansounding.com/blog/2026-12-07.html</link>
+    <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-12-07</guid>
+    <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Artificial Analysis counted the changes in GPT-6.2 Astra: em dashes and headings are far rarer, and answers run about 40 percent shorter.</description>
+  </item>
+  <item>
     <title>A Study Finds 'Rather Than' Seven Times More Common in 2026 NLP Papers</title>
     <link>https://humansounding.com/blog/2026-11-30.html</link>
     <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-11-30</guid>
@@ -87,13 +94,6 @@
     <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-09-14</guid>
     <pubDate>Mon, 14 Sep 2026 12:00:00 GMT</pubDate>
     <description>Anthropic's own guide for Fable 5.1 admits denser prose, and a viral term names the AI 'teaser' habit that keeps reappearing.</description>
-  </item>
-  <item>
-    <title>The Load-Bearing Tic, Now With a Growth Chart</title>
-    <link>https://humansounding.com/blog/2026-09-07.html</link>
-    <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-09-07</guid>
-    <pubDate>Mon, 07 Sep 2026 12:00:00 GMT</pubDate>
-    <description>A new GitHub study quantifies Claude's favorite catchphrase, while OpenAI tunes two of its own tells out of ChatGPT.</description>
   </item>
   <item>
     <title>Why do AI-writing checkers miss the most obvious AI writing?</title>
