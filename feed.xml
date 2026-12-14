@@ -5,6 +5,13 @@
   <description>The weekly column on AI's accent: what's rising, what's fading, and what changed in the machine vernacular.</description>
   <language>en-us</language>
   <item>
+    <title>GPT-6.3 Astra Fixes Much of 6.2's Writing but Stays Very Brief</title>
+    <link>https://humansounding.com/blog/2026-12-14.html</link>
+    <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-12-14</guid>
+    <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Early reviewers say GPT-6.3 Astra repairs 6.2's writing yet stays very brief, and a new test shows em-dash use depends heavily on the Claude model version.</description>
+  </item>
+  <item>
     <title>Measured: GPT-6.2 Astra Drops Most Em Dashes and Headings</title>
     <link>https://humansounding.com/blog/2026-12-07.html</link>
     <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-12-07</guid>
@@ -87,13 +94,6 @@
     <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-09-21</guid>
     <pubDate>Mon, 21 Sep 2026 12:00:00 GMT</pubDate>
     <description>OpenAI's own docs admit its newest flagship model defaults to bulleted, Markdown-heavy answers, undoing a plainer-prose fix from weeks earlier.</description>
-  </item>
-  <item>
-    <title>Claude's New Model Trades Stock Phrases for Run-On Paragraphs</title>
-    <link>https://humansounding.com/blog/2026-09-14.html</link>
-    <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-09-14</guid>
-    <pubDate>Mon, 14 Sep 2026 12:00:00 GMT</pubDate>
-    <description>Anthropic's own guide for Fable 5.1 admits denser prose, and a viral term names the AI 'teaser' habit that keeps reappearing.</description>
   </item>
   <item>
     <title>Why do AI-writing checkers miss the most obvious AI writing?</title>

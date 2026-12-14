@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPT-6.3 Astra Fixes Much of 6.2's Writing but Stays Very Brief | This week in AI writing | HumanSounding</title>
+<meta name="description" content="Early reviewers say GPT-6.3 Astra repairs 6.2's writing yet stays very brief, and a new test shows em-dash use depends heavily on the Claude model version.">
+<link rel="canonical" href="https://humansounding.com/blog/2026-12-14.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HumanSounding">
+<meta property="og:title" content="GPT-6.3 Astra Fixes Much of 6.2's Writing but Stays Very Brief | This week in AI writing">
+<meta property="og:description" content="Early reviewers say GPT-6.3 Astra repairs 6.2's writing yet stays very brief, and a new test shows em-dash use depends heavily on the Claude model version.">
+<meta property="og:url" content="https://humansounding.com/blog/2026-12-14.html">
+<meta property="og:image" content="https://humansounding.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="HumanSounding weekly" href="https://humansounding.com/feed.xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"GPT-6.3 Astra Fixes Much of 6.2's Writing but Stays Very Brief","description":"Early reviewers say GPT-6.3 Astra repairs 6.2's writing yet stays very brief, and a new test shows em-dash use depends heavily on the Claude model version.","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HumanSounding","url":"https://humansounding.com/"},"mainEntityOfPage":"https://humansounding.com/blog/2026-12-14.html"}
+</script>
+<script>
+(function () {
+  var t; try { t = localStorage.getItem("hs_theme"); } catch (e) { /* storage blocked */ }
+  document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .band { background: var(--band); border-bottom: 1px solid var(--border); padding: 44px 24px 36px; text-align: center; }
+  .band .specimen { font-size: 26px; line-height: 1.6; font-weight: 600; max-width: 860px; margin: 0 auto; color: var(--ink-1); }
+  .band .cap { color: var(--ink-muted); font-size: 12px; margin: 14px 0 0; }
+  article { padding-top: 40px; }
+  .kicker { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--hl-border); margin-bottom: 10px; }
+  article h1 { font-size: 30px; margin: 0 0 18px; letter-spacing: -0.5px; line-height: 1.25; }
+  article p.body { color: var(--ink-1); font-size: 16.5px; line-height: 1.75; margin: 0 0 16px; }
+  :root[data-theme="dark"] article p.body { color: #e8e6e0; }
+  .alsostrip { display: flex; gap: 14px; align-items: center; padding: 12px 18px; margin-top: 26px; flex-wrap: wrap; }
+  .alsostrip .n { font-size: 13px; color: var(--ink-2); }
+  .pn { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
+  .pn a { font-size: 13.5px; }
+</style>
+</head>
+<body>
+<nav id="topnav" aria-label="Site">
+  <div class="in">
+    <a class="brand" href="/">HumanSounding</a>
+    <a class="nl" href="/">Home</a>
+    <a class="nl" href="/checker.html">Checker</a>
+    <a class="nl" href="/trends.html">Trends</a>
+    <a class="nl" href="/fix-your-ai.html"><span class="long">Fix your AI</span><span class="short">Fix it</span></a>
+    <a class="nl nl-overflow" href="/blog.html" aria-current="page">Blog</a>
+    <a class="nl nl-overflow" href="/about.html">About</a>
+    <div class="more">
+      <button class="morebtn" aria-expanded="false" aria-haspopup="true">More ▾</button>
+      <div class="menu">
+        <a href="/blog.html">Blog</a>
+        <a href="/blog.html#week">This week</a>
+        <a href="/about.html">About</a>
+      </div>
+    </div>
+    <a class="cta" href="/checker.html">Check your draft</a>
+  </div>
+</nav>
+
+<div class="band specimen">
+  <p class="specimen">"Meet the new Flow. <mark>Fast. Concise. Action-oriented.</mark> It <mark>gets to the point</mark> and does the work.…"</p>
+  <p class="cap">clipped, action-oriented fragments: this week's tell</p>
+</div>
+
+<main class="wrap-post">
+  <article>
+    <div class="kicker">This week in AI writing · December 14, 2026</div>
+    <h1>GPT-6.3 Astra Fixes Much of 6.2's Writing but Stays Very Brief</h1>
+    <p class="body">OpenAI released GPT-6.3 Astra on December 11, and <a href="https://beinsure.com/news/openai-launches-gpt-6-3-astra-with-native-audio-video-and-persistent-ai/" rel="noopener">Beinsure</a> notes that it arrived about a month after GPT-6.2 Astra drew complaints about its writing and its reading of instructions. Dan Shipper of Every <a href="https://x.com/danshipper/status/2131467108550905874" rel="noopener">wrote on X</a> that almost everyone on his team disliked 6.2 and that 6.3 corrects many of those problems. For an ordinary writer, the short version is that a model you gave up on in November has changed.</p>
+    <p class="body">The praise comes with a caveat. In the same post, Shipper says the model can be overly concise and concrete, and that even on tasks needing longer output it opted for brevity. A <a href="https://finance.biggo.com/podcast/b1117ab0567c63c0" rel="noopener">BigGo summary</a> of Every's podcast says it defaults to short, actionable answers even when a situation calls for length or a critical voice. Commenters in a <a href="https://news.ycombinator.com/item?id=50857431" rel="noopener">Hacker News thread</a> were warmer and praised its clarity. All of this is impression, not a count of tells, so none of our model fields changed.</p>
+    <p class="body">Numbers on the em dash arrived from a different direction. A <a href="https://truestandard.ai/blog/best-ai-model-for-writing" rel="noopener">TrueStandard test</a> run on November 20 found Claude Sonnet 5 writing 11.46 em dashes per 1,000 words, Fable 5.2 writing 0.30, and Opus 5.5 writing 0.12, while Sonnet 5.5 used none in 32,831 words. The same test counted 4.81 per 1,000 words for Gemini 4 Neon, though its Claude rows are not ranked against other vendors. <a href="https://x.com/ArtificialAnlys/status/2118025481962590485" rel="noopener">Artificial Analysis</a> separately reports Fable 5.1 at 6.4 per response. The dash now tracks the model version, not AI in general.</p>
+    <p class="body">The other trackers held still. <a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing" rel="noopener">Wikipedia's guide</a> still carries its October 2026 label, <a href="https://eqbench.com/slop-score.html" rel="noopener">EQ-Bench's Slop Score</a> keeps its 60, 25, and 15 percent weights, and we could not confirm a GPTZero vocabulary change. A brief answer can still be vague, so check that each sentence says something you could verify. Try the <a href="/checker.html" rel="noopener">draft checker</a> or the <a href="/fix-your-ai.html" rel="noopener">fix-your-ai guide</a>, and see the <a href="/trends.html" rel="noopener">trend board</a> for the updated em-dash row.</p>
+
+    <div class="card alsostrip">
+      <span class="label-caps">Also on the site</span>
+      <span class="n">Updated the em-dash row with TrueStandard's per-model counts; every other figure was re-verified and left as is.</span>
+    </div>
+
+    <div class="pn">
+      <a href="/blog/2026-12-07.html">‹ Measured: GPT-6.2 Astra Drops Most Em Dashes and Headings</a>
+      <a href="/blog.html#week">All editions ›</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site">
+  <div class="in">
+    <span>No cookies, no signup. Data updated every Monday, every figure cited.</span>
+    <button id="themeBtn" aria-label="Toggle dark mode">◐ Theme</button>
+  </div>
+</footer>
+
+<script src="/assets/site.js"></script>
+</body>
+</html>
