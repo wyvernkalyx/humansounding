@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://humansounding.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Do AI Writing Tells Actually Work? I Tested 15","description":"I measured all fifteen rules in my own AI writing checker against 959 documents written before ChatGPT existed. One rule cleared.","datePublished":"2026-09-04","dateModified":"2026-09-04","author":{"@type":"Organization","name":"HumanSounding","url":"https://humansounding.com/"},"mainEntityOfPage":"https://humansounding.com/do-ai-writing-tells-work.html"}
+{"@context":"https://schema.org","@type":"Article","headline":"Do AI Writing Tells Actually Work? I Tested 15","description":"I measured all fifteen rules in my own AI writing checker against 959 documents written before ChatGPT existed. One rule cleared.","datePublished":"2026-09-04","dateModified":"2026-12-17","author":{"@type":"Organization","name":"HumanSounding","url":"https://humansounding.com/"},"mainEntityOfPage":"https://humansounding.com/do-ai-writing-tells-work.html"}
 </script>
 <script>
 (function () {
@@ -79,7 +79,7 @@
 </nav>
 <main>
 <h1>Do AI writing tells actually work? I tested 15</h1>
-<p class="byline">September 4, 2026 · every figure below recomputes from two files in the repo</p>
+<p class="byline">September 4, 2026 · Updated December 17, 2026</p>
 
 <p>Every list of AI writing tells looks about the same. Em dashes. The word delve. Sentences shaped like "not just X, but Y." The lists circulate, grow a few entries each month, and end up quoted in arguments about whether a student wrote her own essay. Very few of them carry a number.</p>
 
@@ -96,10 +96,10 @@
 <p>Every rule gets a rate per thousand words and a confidence interval built by resampling documents, because one long article is one observation and not four hundred sentences. A rule counts as working when its interval clears the human interval with no overlap.</p>
 
 <div class="headline">
-<p><b>One rule out of fifteen cleared.</b> The em dash. And it only cleared for Claude.</p>
+<p><b>One rule out of fifteen cleared.</b> The em dash. Only Claude Opus 5 cleared that bar in this sample.</p>
 </div>
 
-<h2>Em dashes are a Claude fingerprint</h2>
+<h2>How often did Opus 5 use em dashes?</h2>
 
 <p>Raw em dashes per thousand words, same measurement across every corpus:</p>
 
@@ -118,7 +118,7 @@
 </table>
 </div>
 
-<p>GPT-5.5 uses fewer em dashes than Medium writers did. So does Gemini. If a heavy em-dash habit makes you suspicious, you are detecting Claude, and you are also detecting about one Medium article in seven.</p>
+<p>GPT-5.5 and Gemini 3.7 used fewer em dashes than the Medium writers did. Opus 5 used more in both runs. The checker also flagged 14.2% of the 959 pre-ChatGPT documents for em-dash density. The <a href="/why-does-ai-use-em-dashes.html#claude">results for other Claude versions</a> show why that flag cannot identify a model.</p>
 
 <h2>The other fourteen</h2>
 

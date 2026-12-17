@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Why Does AI Use So Many Em Dashes? The Data</title>
-<meta name="description" content="Em-dash rates measured across GPT-4.1, Claude, Gemini and humans, why models overuse them, the fix OpenAI shipped, and the one chatbot still doing it in 2026.">
+<meta name="description" content="How often four Claude models used em dashes in the same test, what changed in GPT-6.2 Astra, and why a dash cannot tell you who wrote a sentence.">
 <link rel="canonical" href="https://humansounding.com/why-does-ai-use-em-dashes.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HumanSounding">
 <meta property="og:title" content="Why Does AI Use So Many Em Dashes? The Data">
-<meta property="og:description" content="Em-dash rates measured across GPT-4.1, Claude, Gemini and humans, why models overuse them, the fix OpenAI shipped, and the one chatbot still doing it in 2026.">
+<meta property="og:description" content="How often four Claude models used em dashes in the same test, what changed in GPT-6.2 Astra, and why a dash cannot tell you who wrote a sentence.">
 <meta property="og:url" content="https://humansounding.com/why-does-ai-use-em-dashes.html">
 <meta property="og:image" content="https://humansounding.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Why Does AI Use So Many Em Dashes? The Data","description":"Em-dash rates measured across GPT-4.1, Claude, Gemini and humans, why models overuse them, the fix OpenAI shipped \u2014 and the one chatbot still doing it in 2026.","datePublished":"2026-08-10","dateModified":"2026-08-10","author":{"@type":"Organization","name":"HumanSounding","url":"https://humansounding.com/"},"mainEntityOfPage":"https://humansounding.com/why-does-ai-use-em-dashes.html"}
+{"@context":"https://schema.org","@type":"Article","headline":"Why Does AI Use So Many Em Dashes? The Data","description":"How often four Claude models used em dashes in the same test, what changed in GPT-6.2 Astra, and why a dash cannot tell you who wrote a sentence.","datePublished":"2026-08-10","dateModified":"2026-12-17","author":{"@type":"Organization","name":"HumanSounding","url":"https://humansounding.com/"},"mainEntityOfPage":"https://humansounding.com/why-does-ai-use-em-dashes.html"}
 </script>
 <script>
 (function () {
@@ -41,7 +41,7 @@
   td { padding:9px 14px; border-bottom:1px solid var(--grid); color:var(--ink-2); vertical-align:top; }
   td:first-child { color:var(--ink-1); font-weight:600; }
   tr:last-child td { border-bottom:none; }
-  @media (max-width:700px) { table, tbody, tr, td { display:block; width:100%; } thead { display:none; } tr { border-bottom:1px solid var(--grid); padding:10px 14px; } td { border:none; padding:2px 0; white-space:normal; } tr:last-child { border-bottom:none; } .btn { padding:13px 18px; } }
+  @media (max-width:700px) { table, tbody, tr, td, th[scope="row"], caption { display:block; width:100%; } thead { display:none; } td[data-label]::before { content:attr(data-label) " "; } th[scope="row"] { padding:2px 0; border:0; } tr { border-bottom:1px solid var(--grid); padding:10px 14px; } td { border:none; padding:2px 0; white-space:normal; } tr:last-child { border-bottom:none; } .btn { padding:13px 18px; } }
   .ex { background:var(--hl); border-left:3px solid var(--hl-border); padding:12px 16px; border-radius:0 8px 8px 0; margin:0 0 16px; color:var(--ink-2); font-size:15px; }
   .cta-box { background:var(--surface-1); border:1px solid var(--border); border-radius:12px; padding:20px 22px; margin:28px 0; }
   .cta-box p { margin:0 0 12px; }
@@ -77,9 +77,30 @@
 </nav>
 <main>
 <h1>Why does AI use so many em dashes?</h1>
-<p class="byline">Every rate below is a measured figure. Updated August 2026.</p>
+<p class="byline">Published August 2026. Updated December 17, 2026.</p>
 
-<p>The em dash became the internet's favorite AI tell for a simple reason: the gap was real and it was big. Here are the measured rates, per 1,000 words of default output, against a human baseline from essay corpora.</p>
+<p>Give two versions of Claude the same writing assignments and you can get very different punctuation. In one test, Sonnet 5 used an em dash about once every 87 words. Sonnet 5.5 went 32,831 words without one.</p>
+
+<h2 id="claude">How often does Claude use em dashes?</h2>
+<p>On November 20, 2026, <a href="https://truestandard.ai/blog/best-ai-model-for-writing">TrueStandard</a> gave each model 35 writing prompts across seven genres. Each prompt asked for about 300 words and specified no style. Three runs gave the researchers 105 drafts per model. A script counted the marks. The rates below are per 1,000 words.</p>
+
+<table>
+<thead><tr><th scope="col">Claude model</th><th scope="col">Em dashes / 1,000 words</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sonnet 5</th><td>11.46</td></tr>
+<tr><th scope="row">Fable 5.2</th><td>0.30</td></tr>
+<tr><th scope="row">Opus 5.5</th><td>0.12</td></tr>
+<tr><th scope="row">Sonnet 5.5</th><td>0 in 32,831 words</td></tr>
+</tbody>
+</table>
+
+<p>All three newer models used fewer em dashes than Sonnet 5 in every run. The zero describes this sample.</p>
+<p>TrueStandard ran all four through Claude Code on a subscription with a one-line system prompt. Claude Code adds instructions of its own. The researchers did not test the Claude app or API. They used APIs for GPT and Gemini, so they kept Claude out of that ranking.</p>
+<p>Even the same model gave different results across tests. Sonnet 5 averaged 9.55 per 1,000 words in September and 11.46 in November. That shift is why TrueStandard compares the four models within the November test. Our <a href="/blog/2026-12-14.html">December 14 column</a> also cites a separate count for Fable 5.1 in dashes per response. That figure depends on answer length.</p>
+
+<h2>Where did the reputation come from?</h2>
+
+<p>The historical figures below come from <a href="https://arxiv.org/html/2603.27006v1">E. M. Freeburg's March 2026 essay experiment</a>, which asked models to write 1,000-word essays. The human comparison is a weighted mean across eight published essays (57,232 words).</p>
 
 <table>
 <thead><tr><th>Writer</th><th>Em dashes / 1,000 words</th></tr></thead>
@@ -93,22 +114,34 @@
 </tbody>
 </table>
 
-<p>At its peak, ChatGPT's flagship produced em dashes at more than three times the human rate. That's not a subtle statistical signal; that's a punctuation mark waving a flag.</p>
+<p>GPT-4.1 used the mark about 3.3 times as often as the authors of those eight essays did. GPT-5.4 fell below their average.</p>
+
+<p>In <a href="/do-ai-writing-tells-work.html">our own tests</a>, Claude Opus 5 averaged 11.05 per 1,000 words in August and 10.21 in September. In a separate <a href="https://graphite.io/research/ai-tells">article study</a>, Graphite found Opus 5 close to the rate in human articles on the same topics. Each study used different writing assignments.</p>
+
+<h2>What changed in GPT-6.2?</h2>
+<p><a href="https://www.linkedin.com/pulse/how-gpt-62-astra-sols-personalities-changed-artificial-analysis-efx6c/">Artificial Analysis reported on November 19</a> that Astra's average answer went from 352 to 210 words and its average em-dash count per answer from 3.19 to 0.70. Our <a href="/blog/2026-12-07.html">December 7 research update</a> covered both models.</p>
+<table>
+<caption>Estimated em dashes per 1,000 words</caption>
+<thead><tr><th>Model comparison</th><th>Earlier model</th><th>GPT-6.2</th></tr></thead>
+<tbody>
+<tr><td>Astra</td><td data-label="Earlier">9.06</td><td data-label="GPT-6.2">3.33</td></tr>
+<tr><td>Sol</td><td data-label="Earlier">8.93</td><td data-label="GPT-6.2">2.29</td></tr>
+</tbody>
+</table>
+<p>Sol averaged 3.01 em dashes per answer before the update and 0.51 after it. Its average answer shrank from 337 words to 223. We divided the average count per answer by the average answer length and multiplied by 1,000. That estimates the rate across all words. Averaging individual rates would give a ten-word answer as much weight as a thousand-word answer. Even after accounting for length, Astra's rate fell about 63%.</p>
+<p><a href="https://artificialanalysis.ai/evaluations/aa-personalitybench">AA-PersonalityBench</a> uses 900 questions. The published averages are rounded, and the test had no matching set of human answers. Astra's estimate of 3.33 looks close to the essay average of 3.23. Comparing answers to essays cannot tell us how people would have answered those questions.</p>
 
 <h2>Why models do it</h2>
-<p>Nobody at a lab decided models should love dashes. The best evidence points at training style. A 2026 study, "The Last Fingerprint," traced the habit to the fine-tuning stage that teaches models to be helpful assistants: the same base model produced almost no em dashes before that stage and inherited the habit after it. The assistants were trained on heavily edited, markdown-flavored prose, and they learned its punctuation as a house style. The dash also genuinely suits how models write: it glues together the balanced, clause-stacking sentences they favor, one more symptom of the cadence problem rather than its cause.</p>
+<p>Freeburg's March 2026 preprint, "The Last Fingerprint," proposes that training on Markdown-heavy text contributes to the habit and that post-training can strengthen or suppress it. In the Llama 3.1 8B comparison, the base model used 0.49 em dashes per 1,000 words and the instruction-tuned model used none. The study does not isolate the cause for every provider.</p>
 
-<h2>The fix, and who shipped it</h2>
-<p>For years, telling ChatGPT "no em dashes" barely worked, which became its own running joke. In November 2025, Sam Altman announced the unglamorous breakthrough: custom instructions banning em dashes finally stick. The deeper fix arrived with newer models; GPT-5.4's default rate of 1.43 per 1,000 words sits comfortably <i>below</i> the human baseline. The same study found suppression still isn't equal everywhere: told explicitly to avoid dashes, GPT-4.1 kept producing 3.86 per 1,000 words, while Claude dropped to nearly zero on command.</p>
-
-<h2>The 2026 twist: one holdout</h2>
-<p>A July 2026 analysis delivered the punchline: among the major chatbots, only Claude still uses em dashes more often than professional human writers by default. The tell that once pointed at ChatGPT now points the other way. This is the general lesson of AI tells: they're generational. Each one gets measured, memed, and tuned away, and the detection value moves elsewhere, mostly into <a href="/how-to-tell-if-ai-wrote-it.html">structural patterns</a> that survive retuning.</p>
+<h2>Can you ask a model to leave them out?</h2>
+<p>In November 2025, <a href="https://techcrunch.com/2025/11/14/openai-says-its-fixed-chatgpts-em-dash-problem/">Sam Altman said</a> ChatGPT would follow a ban on em dashes in custom instructions. Freeburg tested a different approach. In a separate experiment, the prompt asked for plain paragraphs without Markdown and explicitly banned em dashes. GPT-4.1 still used 3.86 per 1,000 words. Claude Opus 4.6 used none.</p>
 
 <h2>Does an em dash mean AI wrote it?</h2>
-<p>No, and the accusation has collateral damage: plenty of humans, especially editors and fiction writers, dash liberally by choice, and the human literary corpus runs up to 10 per 1,000 words for some authors. The honest reading is about density and company. One dash in a paragraph is punctuation. Six dashes in a page that also contains "it's not just X" sentences, triplet adjectives, and a summary ending is a pattern.</p>
+<p>No. SlopDetector counted 10.13 em dashes per 1,000 words in its edition of Huckleberry Finn. Freeburg's eight human essays ranged from 0.33 to 17.12. Our own August 2026 sample of 40 pre-ChatGPT Medium articles had a median of 3.10 and a pooled rate of 3.83. In 25 pre-2022 email newsletters, the rate was 1.05. Genre and author affect the count. Even when dashes appear alongside <a href="/how-to-tell-if-ai-wrote-it.html">other writing habits</a>, they cannot establish authorship.</p>
 
 <h2>If your own drafts over-dash</h2>
-<p>The working rule from our style research: at most one em dash per 300 words, and only where a comma or parenthesis can't do the job. Our <a href="/checker.html">free draft checker</a> counts them for you and rewrites the excess with one click, in your browser, without your text going anywhere.</p>
+<p>For long drafts, we suggest at most one em dash per 300 words. Keep it where a comma or parentheses would change the meaning or rhythm. Our <a href="/checker.html">draft checker</a> uses a looser limit of one per 200 words. Neither rule tells you who wrote the draft.</p>
 
 <div class="cta-box">
 <p><b>Count your dashes.</b> Paste a draft; get every em dash, slop word, and structural tell highlighted with a fix.</p>
@@ -117,7 +150,7 @@
 
 <p class="srcs"><b>Sources:</b> <a href="https://slopdetector.org/blog/em-dash-ai-tell-data">SlopDetector em-dash measurements</a> · <a href="https://arxiv.org/html/2603.27006v1">"The Last Fingerprint" (2026)</a> · <a href="https://techcrunch.com/2025/11/14/openai-says-its-fixed-chatgpts-em-dash-problem/">TechCrunch, the em-dash fix</a> · <a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing">Wikipedia: Signs of AI writing</a></p>
 
-<p class="foot">Part of <a href="/">HumanSounding</a>, the live index of AI writing tells. Figures quoted from their sources without adjustment; the trend data behind this site updates weekly.</p>
+<p class="foot">Part of <a href="/">HumanSounding</a>, the live index of AI writing tells. We calculated the GPT-6.2 estimates from published averages.</p>
 </main>
 <footer class="site">
   <div class="in">
