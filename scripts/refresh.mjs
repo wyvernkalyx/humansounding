@@ -572,3 +572,12 @@ writeAllFiles(clean);
 
 console.log("Refresh complete. updated:", clean.updated, "| column:", column.title);
 console.log("Changed vs previous:", JSON.stringify(clean) === JSON.stringify(current) ? "no changes" : "data updated");
+
+// Keep editorial triage independent of publishing and the numeric drift check.
+try {
+  const { report } = await import("./evergreen-review.mjs");
+  report(clean, current);
+} catch (error) {
+  console.warn("::warning::Evergreen review incomplete. Check the refresh log.");
+  console.error(error);
+}

@@ -23,3 +23,16 @@ Shared shell lives in `assets/site.css` and `assets/site.js`. No build step; pla
 `scripts/refresh.mjs` runs every Monday in GitHub Actions: it researches the last two weeks with the Claude API (web search), validates hard, updates Supabase `site_data` (trend board, weekly note, hero specimen, direction history), and regenerates the committed files: `trending.txt`, the skill's trending section, the narrative weekly column at `blog/<date>.html`, the blog index, `changelog.html`, and `feed.xml`. Every live slot on the site renders embedded fallback content if the backend is paused.
 
 Data sources are cited on the About page. Updated weekly.
+
+### Evergreen review
+
+After the weekly files are generated, `scripts/refresh.mjs` compares the column,
+change notes, and changed trend evidence with broad claims on related topics.
+The GitHub Actions summary lists file and line references for editorial review.
+This keyword check can miss paraphrases and surface historical statements.
+Confirm each lead against the original study. Check the version, units, and
+writing task. Preserve historical findings and add a dated note when needed.
+The review cannot edit a guide or block publication. The separate
+`scripts/check-staleness.mjs` check tracks changes in our own measured rates.
+
+Run the offline tests with `node --test scripts/evergreen-review.test.mjs`.
