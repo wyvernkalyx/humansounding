@@ -1,6 +1,6 @@
 {
   "version": "2026-09-01",
-  "note": "Rules as the humansounding.com checker runs them, with measured rates per 1,000 words. Generated from checker.html; do not edit by hand.",
+  "note": "Rules as the humansounding.com checker runs them, with measured rates per 1,000 words. Generated from assets/checker.js; do not edit by hand.",
   "method": "Rates per 1,000 words. Intervals are 95% percentile bootstrap over 2000 resamples of whole documents, seeded (20260831) so a rerun reproduces these numbers exactly.",
   "corpora": [
     {
@@ -51,7 +51,7 @@
       "id": "negative_parallelism",
       "label": "Negative parallelism",
       "severity": 1,
-      "guidance": "State what it is; cut the contrast with what it isn't. Widely cited from 2023-24 ChatGPT transcripts (~6% of sampled messages). Our own August 2026 corpus found it more often in human long-form than in current model drafts, so treat it as a style note rather than evidence of anything.",
+      "guidance": "State what it is; cut the contrast with what it isn't. Widely cited from 2023-24 ChatGPT transcripts (~6% of sampled messages). In August 2026, ChatGPT had the highest rate in our sample, but its confidence interval overlapped human writing.",
       "pattern": "/\\b(?:it|this|that|she|he|[A-Z][a-z]+)?(?:'s|\\s+is|\\s+was)?\\s*n[o']t\\s+(?:just|only|merely|simply|about)\\s+[^.!?;]{2,60}?[,;—-]+\\s*(?:it'?s?|this is|but|that'?s?)\\b|\\bisn'?t\\s+(?:just|only|about)\\b/gi",
       "rates": {
         "ai": 0.05,
@@ -135,7 +135,7 @@
       "id": "slop_words",
       "label": "AI-favorite word",
       "severity": 1,
-      "guidance": "Swap for the plain word: use, help, improve, show, key. These words spiked 6-35x in 2023-24 AI text, and the labs have since tuned them out: in our August 2026 corpus they appear more often in human Medium articles than in current model drafts. Still worth cutting, but no longer a sign of anything.",
+      "guidance": "Swap for the plain word: use, help, improve, show, key. In our August 2026 study, Gemini Flash used these words 1.01 times per 1,000 words. Medium writers averaged 0.33. Keep any word that fits your meaning.",
       "pattern": "/\\b(?:delve[sd]?|delving|tapestry|multifaceted|meticulous(?:ly)?|underscor(?:e|es|ing)|showcas(?:e|es|ing)|intricate|intricacies|pivotal|holistic|myriad|plethora|seamless(?:ly)?|transformative|groundbreaking|game-chang(?:er|ing)|paradigm shift|unprecedented|cutting-edge|ever-evolving|synerg(?:y|ies|istic)|leverag(?:e|es|ing)|harness(?:es|ing)?|foster(?:s|ing)?|facilitat(?:e|es|ing)|streamlin(?:e|es|ing)|bolster(?:s|ing)?|elevat(?:e|es|ing)|empower(?:s|ing)?|boasts)\\b/gi",
       "rates": {
         "ai": 0.09,
@@ -639,7 +639,7 @@
       "id": "em_dash",
       "label": "Em-dash density",
       "severity": 2,
-      "guidance": "Measured on our own corpora: the median pre-ChatGPT Medium article runs 3.10 per 1,000 words (3.83 across that corpus of 40), current model drafts about 11. Human rates vary by genre: 25 pre-2022 email newsletters ran 1.05, so treat this as a long-form yardstick. Replace some with commas, parentheses, or a period.",
+      "guidance": "Measured on our own corpora: the median pre-ChatGPT Medium article runs 3.10 per 1,000 words (3.83 across that corpus of 40). Claude Opus 5 averaged 11.05 in our August 2026 sample. Human rates vary by genre: 25 pre-2022 email newsletters ran 1.05, so treat this as a long-form yardstick. Replace some with commas, parentheses, or a period.",
       "pattern": "/—|(?<!-)--(?!-)/g",
       "rates": {
         "ai": 11.05,

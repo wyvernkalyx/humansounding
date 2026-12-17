@@ -4,20 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HumanSounding: which AI writing tells actually hold up</title>
-<meta name="description" content="A free AI writing checker that shows the rate behind every flag. Fifteen rules measured against 959 documents written before ChatGPT existed, and one of them cleared. Your text never leaves your browser.">
+<meta name="description" content="Check a draft for familiar AI writing patterns. See what our study of 959 pre-ChatGPT documents found. Free, private, and entirely in your browser.">
 <link rel="canonical" href="https://humansounding.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HumanSounding">
 <meta property="og:title" content="HumanSounding: which AI writing tells actually hold up">
-<meta property="og:description" content="We measure AI writing tells, including our own. Fifteen rules checked against 959 documents written before ChatGPT existed; one cleared. Paste a draft and see the rate behind every flag.">
+<meta property="og:description" content="Check a draft for familiar AI writing patterns. See what our study of 959 pre-ChatGPT documents found. Free, private, and entirely in your browser.">
 <meta property="og:url" content="https://humansounding.com/">
 <meta property="og:image" content="https://humansounding.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HumanSounding: sound like yourself, not like a model">
-<meta name="twitter:description" content="The live index of AI writing tells. Check your draft free; your text never leaves your browser.">
+<meta name="twitter:title" content="HumanSounding: which AI writing tells actually hold up">
+<meta name="twitter:description" content="Check a draft for familiar AI writing patterns. See what our study of 959 pre-ChatGPT documents found. Free, private, and entirely in your browser.">
 <meta name="twitter:image" content="https://humansounding.com/og.png">
 <script type="application/ld+json">
 {
@@ -25,7 +25,7 @@
   "@type": "WebApplication",
   "name": "HumanSounding",
   "url": "https://humansounding.com/",
-  "description": "A live index of AI writing tells with a free in-browser draft checker. Tracks the words, phrases, and structures that mark text as AI-written, with every figure cited to published research.",
+  "description": "A private writing checker and original research on how often people and AI models use the same writing patterns.",
   "applicationCategory": "UtilityApplication",
   "operatingSystem": "Any",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -120,16 +120,16 @@
   <div class="hero">
     <span class="privacy">Private by design — your text never leaves your browser</span>
     <h1>We measure AI writing tells, including our own.</h1>
-    <p class="sub">Fifteen rules, checked against 959 documents written before ChatGPT existed. One of them cleared. Paste a draft and you get every flag with the rate behind it, so you know what it is worth. Free, no signup, and your text never leaves your browser.</p>
+    <p class="sub">Paste a draft to see which phrases stand out and how you could edit them. We tested 15 rules against 959 documents written before ChatGPT. People use many of the same patterns.</p>
     <div class="demo">
-      <span class="label-caps">A reader sees this</span>
-      <p class="specimen" id="heroSpecimen" style="margin-top:12px">"In <mark>today's fast-paced digital landscape</mark>, our team is <mark>thrilled to leverage</mark> cutting-edge solutions…"</p>
+      <span class="label-caps">Example from the checker</span>
+      <p class="specimen" id="heroSpecimen" style="margin-top:12px">In today's fast-paced world, we leverage new tools.</p>
       <div class="verdict">
-        <span class="n" id="heroCount">2 tells in 13 words</span>
-        <span class="s" id="heroReader">your reader noticed both — the highlights are the giveaways</span>
+        <span class="n" id="heroCount"></span>
+        <button type="button" class="btn2" id="tryExample">Try this example</button>
       </div>
       <form id="heroCheck">
-        <textarea id="heroDraft" rows="1" placeholder="Paste your own draft here — checked on this page, never uploaded" aria-label="Paste your draft"></textarea>
+        <textarea id="heroDraft" rows="1" placeholder="Paste your own draft here — checked in your browser" aria-label="Paste your draft"></textarea>
         <button class="btn" type="submit">Check it</button>
       </form>
     </div>
@@ -149,12 +149,12 @@
       <div class="step">
         <div class="num" aria-hidden="true">2</div>
         <b>The robot bits light up</b>
-        <p>Each <mark class="tell" data-tell="A tell is a word or habit readers recognize as AI-written.">highlight</mark> is a tell — a word or habit readers recognize as AI. Hover one to see why, with the research behind it.</p>
+        <p>Each <mark class="tell" data-tell="A tell is a writing habit readers associate with AI.">highlight</mark> marks a pattern to review. Follow the glossary links in the results to read the research.</p>
       </div>
       <div class="step">
         <div class="num" aria-hidden="true">3</div>
         <b>Swap in plainer words</b>
-        <p>One click per fix. Word swaps only — the structure, meaning, and voice stay yours.</p>
+        <p>Preview suggested word swaps and punctuation edits. Decide which ones to keep.</p>
       </div>
     </div>
   </div>
@@ -163,7 +163,7 @@
     <div class="below">
       <div class="card explain">
         <span class="label-caps">New here? What's a "tell"?</span>
-        <p>A tell is a word or writing habit that AI uses far more often than people do — so often that readers have learned to spot it. You don't need to know how AI works to fix them; you just need to know which ones you're sending.</p>
+        <p>A tell is a writing habit that readers associate with AI. People use these patterns too. The glossary shows how often each one appeared in the samples we measured.</p>
         <div class="chips">
           <a href="/ai-writing-tells.html#slop-words">"delve"</a>
           <a href="/ai-writing-tells.html#negative-parallelism">"not just X, but Y"</a>
@@ -192,6 +192,7 @@
 </footer>
 
 <script src="/assets/site.js"></script>
+<script src="/assets/checker.js"></script>
 <script>
 // Hero paste box: hand the draft to the checker via sessionStorage (never the network).
 document.getElementById("heroCheck").addEventListener("submit", (e) => {
@@ -200,21 +201,50 @@ document.getElementById("heroCheck").addEventListener("submit", (e) => {
   // sessionStorage, not localStorage: this survives the navigation to the
   // checker and dies with the tab. A draft left on disk because someone hit
   // back, or went offline mid-jump, is exactly what this site promises not to do.
-  if (d.trim()) { try { sessionStorage.setItem("hs_draft", d); } catch { /* storage blocked */ } }
+  if (d.trim()) {
+    try { sessionStorage.setItem("hs_draft", d); }
+    catch {
+      document.getElementById("heroCount").textContent = "Browser storage is blocked. Copy your draft before opening the checker.";
+      return;
+    }
+  }
   location.href = "/checker.html";
 });
 
 // Live slots: hero specimen and the rising-this-week card come from the weekly
 // data when available; the embedded content above is the fallback and the page
 // looks finished without it.
+const specimen = document.getElementById("heroSpecimen");
+function showExample(text) {
+  const {words, kept} = analyzeDraft(text);
+  let end = 0;
+  specimen.replaceChildren();
+  for (const hit of kept) {
+    const mark = document.createElement("mark");
+    mark.textContent = text.slice(hit.start, hit.end);
+    specimen.append(text.slice(end, hit.start), mark);
+    end = hit.end;
+  }
+  specimen.append(text.slice(end));
+  document.getElementById("heroCount").textContent =
+    kept.length + (kept.length === 1 ? " tell in " : " tells in ") + words + (words === 1 ? " word" : " words");
+}
+showExample(specimen.textContent);
+document.getElementById("tryExample").addEventListener("click", () => {
+  try { sessionStorage.setItem("hs_draft", specimen.textContent); }
+  catch {
+    document.getElementById("heroCount").textContent = "Copy this example into the checker. Browser storage is blocked.";
+    return;
+  }
+  location.href = "/checker.html";
+});
+
 (async () => {
   const d = await fetchSiteData();
   if (!d) return;
   if (d.specimen && Array.isArray(d.specimen.segments) && d.specimen.segments.length) {
-    document.getElementById("heroSpecimen").innerHTML =
-      '"' + d.specimen.segments.map(s => s.m ? "<mark>" + escHtml(s.m) + "</mark>" : escHtml(s.t || "")).join("") + '…"';
-    if (d.specimen.count) document.getElementById("heroCount").textContent = d.specimen.count;
-    if (d.specimen.reader) document.getElementById("heroReader").textContent = d.specimen.reader;
+    const sample = d.specimen.segments.map(s => s.m || s.t || "").join("").trim();
+    if (sample) showExample(sample);
   }
   const rising = (d.trends || []).find(t => t.dir === "rising");
   if (rising) {

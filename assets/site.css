@@ -113,7 +113,7 @@ a:hover { color: var(--accent-deep); text-decoration: underline; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 40px; }
 .wrap-narrow { max-width: 908px; margin: 0 auto; padding: 0 24px 40px; }
 .wrap-post { max-width: 768px; margin: 0 auto; padding: 0 24px 40px; }
-h2.page { font-size: 30px; margin: 40px 0 6px; letter-spacing: -0.6px; }
+h1.page, h2.page { font-size: 30px; margin: 40px 0 6px; letter-spacing: -0.6px; }
 .pagesub { color: var(--ink-2); font-size: 15px; margin: 0 0 22px; }
 
 .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; }

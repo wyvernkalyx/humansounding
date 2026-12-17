@@ -9,12 +9,12 @@ Everything runs client-side; the draft checker never transmits your text. Analyt
 ## Pages
 
 - `/` Home: the promise in one screen, routed to the Checker and Fix pages
-- `/checker.html` the in-browser draft checker (12 rules + em-dash density)
+- `/checker.html` the in-browser draft checker (14 phrase rules, em-dash density, and a separate cadence check)
 - `/trends.html` the trend board, per-model accents, the numbers, and this week's edition, in tabs
 - `/fix-your-ai.html` the instruction-file journey, routed by which AI you use
-- `/blog.html` the weekly column ("This week in AI writing") plus the four guides
-- `/about.html` honesty rules, privacy, and all 19 sources
-- `/changelog.html` all weekly editions (kept URL); `/feed.xml` RSS
+- `/blog.html` the weekly column ("This week in AI writing") plus the guides and full archive
+- `/about.html` honesty rules, privacy, and the source list
+- `/changelog.html` recent weekly editions (kept URL); `/feed.xml` RSS
 
 Shared shell lives in `assets/site.css` and `assets/site.js`. No build step; plain static HTML/CSS/JS on GitHub Pages.
 
@@ -36,3 +36,13 @@ The review cannot edit a guide or block publication. The separate
 `scripts/check-staleness.mjs` check tracks changes in our own measured rates.
 
 Run the offline tests with `node --test scripts/evergreen-review.test.mjs`.
+
+### Archive and sitemap
+
+The refresh runs `node scripts/build-discovery.mjs` after writing the weekly
+edition. Run it from the repository root after adding pages or changing the
+About reading list. It builds linked pages of 12 editions from dated files
+in `blog/`, keeps the full archive independent of the recent feed, and
+uses article metadata for sitemap dates. The unlisted reader study stays out.
+The homepage, checker, and measurement scripts share `assets/checker.js`.
+Run `node --test scripts/*.test.mjs` for offline regression checks.

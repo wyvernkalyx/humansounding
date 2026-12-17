@@ -3,7 +3,7 @@
 //
 // Counts every tell the live checker knows about across a corpus of plain-text
 // files, and reports a rate per 1,000 words with a bootstrap confidence
-// interval. The rules are parsed out of checker.html at runtime rather than
+// interval. The rules are parsed out of assets/checker.js at runtime rather than
 // copied, so the study and the site can never drift apart. If a rule changes,
 // rerun and the numbers change with it.
 //
@@ -20,8 +20,8 @@ import { fileURLToPath } from "node:url";
 // Resolved against this file, not the shell's cwd, so the study can be run
 // from anywhere and still measure the checker it ships beside. fileURLToPath
 // rather than URL.pathname, which on Windows returns "/D:/..." and produces
-// paths like D:\D:\repo\checker.html.
-const CHECKER = fileURLToPath(new URL("../checker.html", import.meta.url));
+// paths like D:\D:\repo\assets/checker.js.
+const CHECKER = fileURLToPath(new URL("../assets/checker.js", import.meta.url));
 const BOOTSTRAP = 2000;
 // Below this many documents per arm the script will still print rates, but it
 // will not print a separation verdict. A bootstrap over four documents produces
@@ -64,7 +64,7 @@ function docsIn(dir) {
 // markdown horizontal rule, not punctuation, and must not count.
 const EM_DASH = /—|(?<!-)--(?!-)/g;
 
-// Mirrors straighten() in checker.html. Every rule is written with straight
+// Mirrors straighten() in assets/checker.js. Every rule is written with straight
 // quotes, so a corpus full of curly ones would measure near zero on the rules
 // that hinge on a contraction, and the study would report as a finding what is
 // actually a typography mismatch.
@@ -211,7 +211,7 @@ if (BASELINE) {
     generated: new Date().toISOString(),
     what: "Per-document rule counts and word counts for the HumanSounding corpora. Counts only, no text.",
     why: "Every human rate this project publishes can be recomputed from this file. The documents themselves are other people's copyrighted prose and are not redistributable, so the counts are published instead.",
-    how: `Counts are produced by study/measure.mjs against the RULES array parsed out of checker.html at runtime, so this file and the live checker cannot drift. em_dash counts raw dashes, including the double hyphen the checker treats as one. cadenceCV is the coefficient of variation of sentence length within the document.`,
+    how: `Counts are produced by study/measure.mjs against the RULES array parsed out of assets/checker.js at runtime, so this file and the live checker cannot drift. em_dash counts raw dashes, including the double hyphen the checker treats as one. cadenceCV is the coefficient of variation of sentence length within the document.`,
     rules: ids,
     corpora: arms.map((a) => ({
       key: a.arm,

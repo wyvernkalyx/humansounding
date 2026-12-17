@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <style>
   .head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-top: 36px; }
-  .head h2 { font-size: 26px; margin: 0; letter-spacing: -0.4px; }
+  .head h1 { font-size: 26px; margin: 0; letter-spacing: -0.4px; }
   .head .meta { color: var(--ink-muted); font-size: 13px; }
   .head .meta b { color: var(--ink-2); }
   .tabs { display: flex; gap: 6px; margin: 20px 0 22px; flex-wrap: wrap; }
@@ -160,7 +160,7 @@
 
 <main class="wrap">
   <div class="head">
-    <h2>What's rising, what's fading</h2>
+    <h1>What's rising, what's fading</h1>
     <span class="meta">Data current as of <b id="updated">August 10, 2026</b> · updates every Monday · every figure cited</span>
   </div>
 
@@ -175,7 +175,7 @@
     <div class="card notestrip">
       <span class="label-caps">This week</span>
       <span class="n" id="weeklyNote">First week live: the trend board, the checker, and the instruction files launched together.</span>
-      <a href="/blog.html#week">All editions</a>
+      <a href="/archive.html">All editions</a>
     </div>
     <div class="legend">
       <b style="color:var(--ink-1)">How to read this:</b>
@@ -196,15 +196,15 @@
   </section>
 
   <section id="panel-models" role="tabpanel" aria-labelledby="tab-models" hidden>
-    <p class="pagesub" style="max-width:900px">Most "AI-isms" are shared across every model. But each one has habits distinct enough that a classifier can name the author. Confidence labels: <b>measured</b> = quantitative study · <b>documented</b> = widely reported, official acknowledgment, or dedicated tracking · <b>anecdotal</b> = community consensus without hard counts.</p>
+    <p class="pagesub" style="max-width:900px">These examples come from different model versions and tests. A writing habit alone cannot identify the author. Confidence labels: <b>measured</b> = quantitative study · <b>documented</b> = widely reported, official acknowledgment, or dedicated tracking · <b>anecdotal</b> = community consensus without hard counts.</p>
     <div class="models">
       <div class="card mcard">
         <h3><span class="mdot" style="background:var(--series-3)"></span>ChatGPT (OpenAI)</h3>
         <ul>
           <li><b>"It's not just X, it's Y."</b> Negative parallelism, in ~6% of sampled real messages. <span class="conf">measured</span></li>
-          <li><b>Em dashes as a brand.</b> Highest measured rate of the big models; Altman announced a fix in Nov 2025 that made custom instructions work, but defaults barely moved until GPT-5.4. <span class="conf">measured</span></li>
+          <li><b>Em dashes.</b> In the <a href="/why-does-ai-use-em-dashes.html">March 2026 essay study</a>, GPT-4.1 used 10.62 per 1,000 words and GPT-5.4 used 1.43. <span class="conf">measured</span></li>
           <li><b>The "delve" era vocabulary.</b> Delve, tapestry, underscore, showcase: the 2023–24 tells, now fading from new output while still spreading through human speech. Watch instead for "core" and "modern". <span class="conf">measured</span></li>
-          <li><b>Markdown maximalism.</b> Heaviest user of bold text, headers, and "Bold term: explanation" bullets. <span class="conf">measured</span></li>
+          <li><b>Headings.</b> Artificial Analysis counted 1.99 headings per answer for the earlier Astra and 0.11 for <a href="/blog/2026-12-07.html">GPT-6.2 Astra</a>. <span class="conf">measured</span></li>
           <li><b>Sycophancy spike.</b> The April 2025 GPT-4o update was rolled back within a week for being "overly flattering"; GPT-5 then overcorrected cold and was warmed back up. <span class="conf">documented</span></li>
         </ul>
       </div>
@@ -215,16 +215,16 @@
           <li><b>Affirmation, then reversal.</b> The praise often signals a correction or backpedal is coming next. <span class="conf">documented</span></li>
           <li><b>The apology cascade.</b> "Ah, I see the issue now" → "You're absolutely right" → "Apologies for the confusion", on loop in coding sessions. <span class="conf">anecdotal</span></li>
           <li><b>Prompt-referencing.</b> Leans on "based on the text", "according to the passage", a phrase family classifiers use to identify it. <span class="conf">measured</span></li>
-          <li><b>Counter-tell:</b> uses <i>less</i> bold and fewer headers than ChatGPT. The "wall of markdown" is a ChatGPT accent that gets misattributed to Claude. <span class="conf">measured</span></li>
+          <li><b>Em dashes.</b> In a November 2026 <a href="/why-does-ai-use-em-dashes.html#claude">Claude Code test</a>, Sonnet 5 used 11.46 per 1,000 words. Sonnet 5.5 used none in 32,831 words. <span class="conf">measured</span></li>
         </ul>
       </div>
       <div class="card mcard">
         <h3><span class="mdot" style="background:var(--series-1)"></span>Gemini (Google)</h3>
         <ul>
-          <li><b>Most agreeable model measured.</b> 62.5% sycophantic response rate in Stanford's SycEval, ahead of ChatGPT-4o's 56.7%. <span class="conf">measured</span></li>
+          <li><b>Agreement in SycEval.</b> 62.5% sycophantic response rate in Stanford's SycEval, ahead of ChatGPT-4o's 56.7%. <span class="conf">measured</span></li>
           <li><b>Plain-vocabulary preference.</b> Says "sugar" where ChatGPT says "glucose"; stylometric analysis attributes text to it by exactly this friendliness. <span class="conf">measured</span></li>
           <li><b>The self-loathing loop.</b> "I am a disgrace to my profession… to this planet", a 2025 failure-mode bug Google acknowledged, unique to Gemini. <span class="conf">documented</span></li>
-          <li><b>Fewest em dashes of the majors</b>: 3.5 per 1,000 words, close to the 3.83 we measure in pre-ChatGPT Medium articles. <span class="conf">measured</span></li>
+          <li><b>Em dashes.</b> Gemini 2.5 Pro used 3.53 per 1,000 words in the <a href="/why-does-ai-use-em-dashes.html">March 2026 essay study</a>. The researchers tested three topics for this model. <span class="conf">measured</span></li>
           <li><b>Phrase-level tells are thin.</b> Its fingerprint is statistical (word distributions, register) more than catchphrases, but strong enough that DeepSeek R1's training data was traced to Gemini output by style alone. <span class="conf">documented</span></li>
         </ul>
       </div>
@@ -421,7 +421,7 @@ function renderEditions(d) {
     }
     return `<div class="card edition${i === 0 ? " newest" : ""}">${head}${body}</div>`;
   });
-  cards.push(`<p class="weekfoot">Written each Monday by the research pipeline. <a href="/blog.html#week">All editions</a> · <a href="/feed.xml">RSS</a></p>`);
+  cards.push(`<p class="weekfoot">Written each Monday by the research pipeline. <a href="/archive.html">All editions</a> · <a href="/feed.xml">RSS</a></p>`);
   document.getElementById("editions").innerHTML = cards.join("");
 }
 function renderOverTime(d) {

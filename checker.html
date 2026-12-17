@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Check your draft for AI tells | HumanSounding</title>
-<meta name="description" content="Paste a draft and see every recognizable AI writing tell highlighted, with a plainer fix for each. Free, no signup, and the check runs entirely in your browser.">
+<meta name="description" content="Check your draft for common AI writing patterns. Review the evidence and preview suggested edits. Free, with no signup. Your text stays in your browser.">
 <link rel="canonical" href="https://humansounding.com/checker.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HumanSounding">
 <meta property="og:title" content="Check your draft for AI tells | HumanSounding">
-<meta property="og:description" content="Every recognizable AI tell highlighted with a plainer fix. Your text never leaves your browser.">
+<meta property="og:description" content="Check your draft for common AI writing patterns. Review the evidence and preview suggested edits. Free, with no signup. Your text stays in your browser.">
 <meta property="og:url" content="https://humansounding.com/checker.html">
 <meta property="og:image" content="https://humansounding.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,6 +22,7 @@
 </script>
 <link rel="stylesheet" href="/assets/site.css">
 <style>
+  #fixBtn[hidden] { display: none; }
   .samples { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
   .samples span.q { color: var(--ink-muted); font-size: 12.5px; }
   .chipbtn { background: none; border: 1px solid var(--menu-border); color: var(--ink-2); border-radius: 99px; padding: 5px 12px; font: inherit; font-size: 12.5px; cursor: pointer; }
@@ -84,7 +85,7 @@
 </nav>
 
 <main class="wrap-narrow">
-  <h2 class="page">Check your draft</h2>
+  <h1 class="page">Check your draft</h1>
   <p class="pagesub">Paste anything you're about to send. The check runs entirely in your browser: your text never leaves this page.</p>
 
   <div class="card" style="padding:20px 22px">
@@ -94,7 +95,7 @@
       <button class="chipbtn" data-sample="q2">Quarterly update</button>
       <button class="chipbtn" data-sample="li">LinkedIn post</button>
     </div>
-    <textarea id="draft" rows="7" placeholder="Paste your draft here…"></textarea>
+    <textarea aria-label="Paste your draft" id="draft" rows="7" placeholder="Paste your draft here…"></textarea>
     <div id="checkMarked" hidden tabindex="0" role="button" title="Click to edit your draft" aria-label="Checked draft with tells highlighted; activate to edit"></div>
     <div class="checkrow">
       <button class="btn" id="checkBtn">Check for tells</button>
@@ -131,86 +132,17 @@
 </footer>
 
 <script src="/assets/site.js"></script>
+<script src="/assets/checker.js"></script>
 <script>
-// ---- the checker (runs entirely client-side; logic unchanged from the original one-page site) ----
-// An em dash, or a double hyphen standing in for one. Deliberately does NOT
-// match a run of three or more hyphens, because that is a markdown horizontal
-// rule and not punctuation. Counting "---" dividers as em dashes inflated the
-// rate by 20% on the corpus study, and "apply fixes" was rewriting dividers
-// into commas.
-const EM_DASH = /—|(?<!-)--(?!-)/g;
-
-// Word, Google Docs, Medium and most CMSs emit curly quotes. Every rule here is
-// written with straight ones, so before this existed a single curly apostrophe
-// silently defeated the biggest tell on the list: "It isn't just a tool, it's a
-// mindset" flagged, and the identical sentence with a curly apostrophe flagged
-// nothing at all. Substitutions are strictly one character for one, so match
-// offsets still line up against the original text and the highlighting shows
-// the reader exactly what they typed.
-function straighten(t) {
-  return t.replace(/[\u2018\u2019\u201B]/g, "'").replace(/[\u201C\u201D\u201F]/g, '"');
-}
-
-const RULES = [
-  { id: "negative_parallelism", label: "Negative parallelism", sev: 1, re: /\b(?:it|this|that|she|he|[A-Z][a-z]+)?(?:'s|\s+is|\s+was)?\s*n[o']t\s+(?:just|only|merely|simply|about)\s+[^.!?;]{2,60}?[,;—-]+\s*(?:it'?s?|this is|but|that'?s?)\b|\bisn'?t\s+(?:just|only|about)\b/gi,
-    fix: "State what it is; cut the contrast with what it isn't. Widely cited from 2023-24 ChatGPT transcripts (~6% of sampled messages). Our own August 2026 corpus found it more often in human long-form than in current model drafts, so treat it as a style note rather than evidence of anything." },
-  { id: "stock_openers", label: "Stock opener", sev: 3, re: /\bin today'?s\s+(?:fast-paced|digital|ever-(?:changing|evolving)|modern|competitive)[^.!?,]{0,40}\b|\bin the ever-evolving\b|\blet'?s\s+(?:dive|delve|unpack)\b|\bhere'?s the kicker\b/gi,
-    fix: "Open with your actual point or a specific fact. 'Today's fast-paced world' is 107× more common in AI text." },
-  { id: "slop_words", label: "AI-favorite word", sev: 1, re: /\b(?:delve[sd]?|delving|tapestry|multifaceted|meticulous(?:ly)?|underscor(?:e|es|ing)|showcas(?:e|es|ing)|intricate|intricacies|pivotal|holistic|myriad|plethora|seamless(?:ly)?|transformative|groundbreaking|game-chang(?:er|ing)|paradigm shift|unprecedented|cutting-edge|ever-evolving|synerg(?:y|ies|istic)|leverag(?:e|es|ing)|harness(?:es|ing)?|foster(?:s|ing)?|facilitat(?:e|es|ing)|streamlin(?:e|es|ing)|bolster(?:s|ing)?|elevat(?:e|es|ing)|empower(?:s|ing)?|boasts)\b/gi,
-    fix: "Swap for the plain word: use, help, improve, show, key. These words spiked 6-35x in 2023-24 AI text, and the labs have since tuned them out: in our August 2026 corpus they appear more often in human Medium articles than in current model drafts. Still worth cutting, but no longer a sign of anything." },
-  { id: "testament", label: "Inflated symbolism", sev: 2, re: /\b(?:stands?|serves?|is)\s+as\s+a\s+testament\b|\ba testament to\b|\bwatershed moment\b|\b(?:enduring|lasting)\s+legacy\b|\brich cultural heritage\b|\bplays?\s+a\s+(?:crucial|vital|pivotal|significant)\s+role\s+in(?:\s+shaping)?\b/gi,
-    fix: "Say what it did, with a specific. 'Plays a significant role in shaping' appears 182× more often in AI text." },
-  { id: "editorializing", label: "Editorializing aside", sev: 2, re: /\bit(?:'s|\s+is)\s+(?:important|worth|essential|crucial)\s+(?:to\s+(?:note|remember|understand|consider)|noting)\b|\bneedless to say\b|\bno discussion .{0,30}complete without\b/gi,
-    fix: "If it matters, just say it. If it doesn't, cut the sentence." },
-  { id: "vague_attribution", label: "Vague attribution", sev: 2, re: /\b(?:experts?|studies|research(?:ers)?|industry reports?|observers|critics|many)\s+(?:say|says|show|shows|suggest|suggests|argue|agree|have noted|believe)\b/gi,
-    fix: "Name the source or own the claim yourself." },
-  { id: "trailing_participle", label: "Trailing '-ing' analysis", sev: 2, re: /,\s+(?:highlighting|underscoring|emphasizing|reflecting|showcasing|demonstrating|signaling|ensuring|reinforcing|solidifying|cementing)\s+[^.!?]{3,60}[.!?]/gi,
-    fix: "End the sentence at the fact. If the implication matters, give it its own sentence." },
-  { id: "summary_ending", label: "Summary phrase", sev: 2, re: /\b(?:in\s+conclusion|in\s+summary|to\s+summariz(?:e|se)|all\s+in\s+all|at\s+the\s+end\s+of\s+the\s+day)\b|(?:^|\.\s+)(?:overall|ultimately),/gi,
-    fix: "End on your last new point instead of restating." },
-  { id: "chatbot_artifact", label: "Chatbot artifact", sev: 3, re: /\bgreat question\b|\byou'?re absolutely right\b|\b(?:i\s+)?hope this (?:helps|message finds you well)\b|\blet me know if you (?:need|have|want)\b|\bcertainly!\b|\b(?:would you like me to|want me to|shall i)\b[^.!?]{0,70}\?/gi,
-    fix: "Copy-paste residue from a chat window. Delete it." },
-  // Retired 2026-08-19. Measured at 0.89 hits per 1,000 words in human Medium
-  // articles against 0.41 in current model drafts: it fires twice as often on
-  // human writing, and its hits are ordinary prose like "from fourteen
-  // questions to five". A rule that points the wrong way is not a tell.
-  // { id: "false_range", label: "Possible false range", sev: 1, re: /\bfrom\s+[a-z][^.,;:]{3,35}\s+to\s+[a-z][^.,;:]{3,35}\b/gi,
-  //   fix: "If the range doesn't inform (just gestures at breadth), name the actual things instead. Ignore if it's a real range (dates, numbers, places)." },
-  { id: "hedged_balance", label: "Hedged balance", sev: 1, re: /\bwhile\s+(?:challenges|there are|it'?s true)[^.!?]{3,60},|\bboth\s+sides\b|\bstrike[s]?\s+a\s+balance\b|\bwhether you'?re a\b/gi,
-    fix: "Commit to a position, or state exactly what's uncertain, once." },
-  { id: "rule_of_three", label: "Possible rule-of-three", sev: 1, re: /\b\w+(?:ive|ing|able|ant|ent|ful|ous|al|ed)\s*,\s*\w+(?:ive|ing|able|ant|ent|ful|ous|al|ed)\s*,?\s+and\s+\w+(?:ive|ing|able|ant|ent|ful|ous|al|ed)\b/gi,
-    fix: "Three near-synonyms for rhythm is an AI reflex. Keep the one precise word. Ignore if all three carry distinct meaning." },
-  { id: "bot_scaffolding", label: "Fake-drama scaffolding", sev: 3, re: /\bhere'?s (?:the part|the thing|what) (?:nobody|no one)\b|\bthe uncomfortable truth\b|\blet that sink in\b|\bplot twist\b|\bwhat (?:nobody|no one) tells you\b|\bhere'?s where it gets\b/gi,
-    fix: "Canned suspense wrapped around an ordinary point. Delete the wrapper and state the point." },
-  { id: "contrastive_negation", label: "Contrastive negation", sev: 3, re: /(?:^|[.!?]\s+)Not\s+[a-z][^.!?]{2,55}[.]|(?:^|[.!?]\s+)Not\s+[a-z][^.!?]{2,80}?,?\s+but\s+[^.!?]{2,110}[.]|,\s+not\s+[a-z][a-z'-]{1,18}(?:\s+[a-z][a-z'-]{1,18}){0,2}\s*[.!?]|\b(?:it|that|this|the\s+\w+|[A-Z][a-z]+)\b[^.!?]{0,40}?\b(?:isn'?t|is not|doesn'?t|does not|wasn'?t|aren'?t)\b[^.!?]{0,55}[.]\s+(?:It|That|This|They)'?s?\b[^.!?]{0,65}[.]/g,
-    fix: "Defining a thing by what it isn't. This is the 'not just X, it's Y' move with the intensifier removed, which is why it survives tuning. One is fine English; a run of them is a fingerprint. State what the thing is. Measured on our August 2026 corpus at 0.92 hits per 1,000 words in model drafts against 0.15 in published human articles, the widest proportional gap of any rule here." },
-  { id: "fragment_triplet", label: "Possible fragment triplet", sev: 1, re: /(?:^|[.!?]\s+)[A-Z][A-Za-z'-]*(?:\s+[a-z][A-Za-z'-]*)?\.\s+[A-Z][A-Za-z'-]*(?:\s+[a-z][A-Za-z'-]*)?\.\s+[A-Z][A-Za-z'-]*(?:\s+[a-z][A-Za-z'-]*)?\./g,
-    fix: "Three clipped fragments in a row borrow rhythm without adding meaning. Ignore if each one carries a distinct point." }
-];
-
-function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-
-// Document-level: sentence-length evenness. Unlike the other tells this has no
-// span to highlight, so it is reported alongside the list rather than inside it.
-// Coefficient of variation (spread relative to length) keeps it fair to writers
-// who are naturally terse or naturally long-winded.
-function cadenceFinding(text, words) {
-  const lens = text.split(/[.!?]+[\s"\')\]]*/).map(s => (s.match(/\S+/g) || []).length).filter(n => n > 0);
-  if (lens.length < 5 || words < 80) return null;
-  const mean = lens.reduce((a, b) => a + b, 0) / lens.length;
-  if (mean < 5) return null;
-  const sd = Math.sqrt(lens.reduce((a, b) => a + (b - mean) * (b - mean), 0) / lens.length);
-  if (sd / mean >= 0.35) return null;
-  return { id: "even_cadence", label: "Even cadence", sev: 2,
-    fix: `${lens.length} sentences running ${Math.min(...lens)} to ${Math.max(...lens)} words, averaging ${Math.round(mean)}. Little variation in length reads as machine-written. Break one sentence short, or run two together.` };
-}
-
 const draftEl = document.getElementById("draft");
 const markedEl = document.getElementById("checkMarked");
 function backToEdit() {
   if (markedEl.hidden) return;
   markedEl.hidden = true;
   draftEl.hidden = false;
+  document.getElementById("checkOut").hidden = true;
+  document.getElementById("checkSummary").textContent = "";
+  lastCheck = null;
   draftEl.focus();
 }
 markedEl.addEventListener("click", backToEdit);
@@ -229,54 +161,7 @@ document.getElementById("checkBtn").addEventListener("click", () => {
     text = text.slice(0, cut > 0 ? cut : MAX_CHECK_CHARS);
     capped = true;
   }
-  const words = (text.match(/\S+/g) || []).length;
-  // Rules run against the straightened copy; every offset below indexes the
-  // original `text`, which is what the reader sees highlighted.
-  const probe = straighten(text);
-  const hits = []; // {start,end,rule}
-  for (const rule of RULES) {
-    rule.re.lastIndex = 0;
-    let m;
-    while ((m = rule.re.exec(probe)) !== null) {
-      if (m.index === rule.re.lastIndex) rule.re.lastIndex++;
-      hits.push({ start: m.index, end: m.index + m[0].length, rule });
-      if (hits.length > 400) break;
-    }
-  }
-  // em-dash density: flag each dash beyond the threshold below
-  const dashes = [...probe.matchAll(EM_DASH)];
-  // Threshold measured, not assumed. On our August 2026 corpus: Claude Opus 5
-  // runs a median 11.06 em dashes per 1,000 words, human Medium articles from
-  // 2016-2022 run 3.10, and casual 2004 blogging runs 0.00. (Corrected
-  // 2026-08-31: these were published as 11.2 and 3.4, computed with
-  // sorted[n >> 1], which takes the upper of the two middle values rather than
-  // their mean. See changelog.html.)
-  // The old 1-per-300 line flagged 18 of 40 human Medium articles. At 1-per-200
-  // it flags 13, so about a third of genuine human long-form writing trips it.
-  // What it catches is 56 of all 154 machine documents: 38 of 40 from Claude,
-  // 7 of 40 Gemini, 7 of 39 GPT-5.5, 4 of 35 ChatGPT. (Corrected 2026-08-31:
-  // this line read "38 of 40 AI documents", which was Claude-only recall from
-  // when the AI arm was Claude alone.) The threshold is a Claude detector, and
-  // the distributions genuinely overlap, so nothing separates them cleanly.
-  // A short paste cannot produce a meaningful "nothing fired" result. Most rules
-  // span two or more sentences, cadence refuses to run under 80 words, and the
-  // dash rule cannot flag a single em dash below 400 words because `allowed`
-  // floors at 1. Reporting "clean" on a text message is a claim this site has
-  // always promised not to make. 150 is a judgement call, not a measurement,
-  // unlike the 1-per-200 dash line below it.
-  const MIN_VERDICT_WORDS = 150;
-  const tooShort = words < MIN_VERDICT_WORDS;
-  const allowed = Math.max(1, Math.floor(words / 200));
-  const emRule = { id: "em_dash", label: "Em-dash density", sev: 2,
-    fix: `${dashes.length} em dash${dashes.length === 1 ? "" : "es"} in ${words} words. Measured on our own corpora: the median pre-ChatGPT Medium article runs 3.10 per 1,000 words (3.83 across that corpus of 40), current model drafts about 11. Human rates vary by genre: 25 pre-2022 email newsletters ran 1.05, so treat this as a long-form yardstick. Replace some with commas, parentheses, or a period.` };
-  if (dashes.length > allowed) dashes.forEach(d => hits.push({ start: d.index, end: d.index + d[0].length, rule: emRule }));
-
-  // sort, drop overlaps (keep earliest/longest)
-  hits.sort((a, b) => a.start - b.start || b.end - a.end);
-  const kept = [];
-  let lastEnd = -1;
-  for (const h of hits) { if (h.start >= lastEnd) { kept.push(h); lastEnd = h.end; } }
-
+  const { words, kept, tooShort, cadence } = analyzeDraft(text);
   // render highlighted text in place of the paste box
   let out = "", pos = 0;
   for (const h of kept) {
@@ -293,7 +178,6 @@ document.getElementById("checkBtn").addEventListener("click", () => {
   const byRule = {};
   kept.forEach(h => { byRule[h.rule.id] = byRule[h.rule.id] || { rule: h.rule, n: 0 }; byRule[h.rule.id].n++; });
   const groups = Object.values(byRule).sort((a, b) => b.rule.sev - a.rule.sev || b.n - a.n);
-  const cadence = cadenceFinding(text, words);
   if (cadence) groups.push({ rule: cadence, n: 1 });
   document.getElementById("checkList").innerHTML = groups.length
     ? groups.map(g => {
@@ -310,15 +194,15 @@ document.getElementById("checkBtn").addEventListener("click", () => {
       }).join("")
     : tooShort
       ? `<b>Too short to measure</b><span>Nothing fired, but at ${words} words that is expected rather than reassuring. Most of these tells need several sentences to show up, and a single em dash is never flagged below 400 words. Paste 150 words or more for a result worth anything.</span>`
-      : `<b>Nothing fired</b><span>None of the ${RULES.length + 2} tells matched. Suspiciously human, even.</span>`;
+      : `<b>Nothing fired</b><span>No patterns matched. This cannot establish authorship.</span>`;
   const cadenceNote = cadence ? " Sentence lengths are unusually even, see below." : "";
   document.getElementById("checkSummary").innerHTML = (kept.length
-    ? `<b>${kept.length} tell${kept.length === 1 ? "" : "s"}</b> in ${words} words. Hover each highlight to see the fix.${cadenceNote}`
+    ? `<b>${kept.length} tell${kept.length === 1 ? "" : "s"}</b> in ${words} words. See each suggestion below.${cadenceNote}`
     : cadence
       ? `<b>No phrase-level tells</b> in ${words} words, but the cadence stands out. See below.`
       : tooShort
         ? `<b>Too short to measure:</b> ${words} words is below what these rules can judge. Nothing fired, which at this length tells you very little.`
-        : `<b>Clean:</b> none of the ${RULES.length + 2} tells fired in ${words} words.`)
+        : `<b>Clean:</b> no matches in ${words} words.`)
     + (capped ? ` (Long draft: checked the first ${words.toLocaleString()} words.)` : "");
   document.getElementById("checkOut").hidden = false;
 
@@ -329,6 +213,13 @@ document.getElementById("checkBtn").addEventListener("click", () => {
   ping({ event: "checker_used", tells });
   lastCheck = { words, count: kept.length };
   document.getElementById("fixedOut").hidden = true;
+  const preview = capped ? null : applyFixes(text);
+  const canFix = kept.length > 0 && preview && preview.changes > 0 && preview.out !== text && preview.out.trim().length > 0;
+  document.getElementById("fixBtn").hidden = !canFix;
+  document.querySelector("#checkOut .note").textContent = canFix
+    ? "Review the suggested edits before copying."
+    : capped ? "Check a shorter section to apply fixes."
+    : groups.length ? "These highlights need your judgment." : "";
   document.getElementById("actNote").textContent = "";
 });
 
@@ -415,9 +306,10 @@ function applyFixes(text) {
       return r;
     });
   }
-  const dashes = count(EM_DASH, out);
+  const dashes = count(EM_DASH, text) > dashAllowance((text.match(/\S+/g) || []).length) ? count(EM_DASH, out) : 0;
   if (dashes) { changes += dashes; out = out.replace(/\s*(?:—|(?<!-)--(?!-))\s*/g, ", "); }
-  out = out.replace(/,\s*,/g, ",").replace(/([.!?])\s*,\s*/g, "$1 ").replace(/\s{2,}/g, " ")
+  if (!changes) return {out: text, changes};
+  out = out.replace(/,\s*,/g, ",").replace(/([.!?])\s*,\s*/g, "$1 ").replace(/[ \t]{2,}/g, " ")
            .replace(/(^|[.!?]\s+)([a-z])/g, (m, p, c) => p + c.toUpperCase());
   return { out, changes };
 }
@@ -451,7 +343,7 @@ document.getElementById("shareBtn").addEventListener("click", () => {
   if (!lastCheck) return;
   const t = lastCheck.count === 0
     ? `0 AI tells found in my ${lastCheck.words}-word draft. Checked at humansounding.com`
-    : `My draft had ${lastCheck.count} AI tell${lastCheck.count === 1 ? "" : "s"} in ${lastCheck.words} words, found and fixed at humansounding.com`;
+    : `My draft had ${lastCheck.count} AI tell${lastCheck.count === 1 ? "" : "s"} in ${lastCheck.words} words, checked at humansounding.com`;
   shareText(t, document.getElementById("actNote"), "share_badge");
 });
 

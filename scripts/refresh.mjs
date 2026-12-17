@@ -5,8 +5,9 @@
 //   - trending.txt + the fenced section in skill/SKILL.md (skill stays current)
 //   - blog/<iso>.html          the narrative weekly column (new post per week)
 //   - blog.html                featured card + archive cards (marker sections)
-//   - changelog.html           the all-editions list (marker section)
+//   - changelog.html           the recent editions list (marker section)
 //   - feed.xml                 RSS, items pointing at the column posts
+//   - archive*.html + sitemap.xml from all published editions, plus source counts
 // The workflow zips the skill and commits everything.
 // On ANY failure it exits nonzero and changes nothing.
 
@@ -183,7 +184,7 @@ ${paragraphs}
 
     <div class="pn">
       ${prev}
-      <a href="/blog.html#week">All editions ›</a>
+      <a href="/archive.html">All editions ›</a>
     </div>
   </article>
 </main>
@@ -308,6 +309,7 @@ function writeAllFiles(d) {
 if (process.env.LOCAL_TEST === "1") {
   const d = JSON.parse(readFileSync("data.json", "utf8"));
   writeAllFiles(d);
+  await import("./build-discovery.mjs");
   process.exit(0);
 }
 
@@ -569,6 +571,7 @@ if (!w.ok) { console.error("Supabase write failed:", w.status, await w.text()); 
 
 // ---------- 7. regenerate committed files (skill, column post, indexes, feed) ----------
 writeAllFiles(clean);
+await import("./build-discovery.mjs");
 
 console.log("Refresh complete. updated:", clean.updated, "| column:", column.title);
 console.log("Changed vs previous:", JSON.stringify(clean) === JSON.stringify(current) ? "no changes" : "data updated");

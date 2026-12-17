@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the tells glossary, the public rules.json, and the measured snapshot
 // the staleness check reads. Everything here is generated. Nothing about a rule
-// is typed twice: the definitions come out of checker.html and the numbers come
+// is typed twice: the definitions come out of assets/checker.js and the numbers come
 // out of the same measurement the study publishes, so the page cannot drift
 // away from the tool it describes.
 //
@@ -17,7 +17,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const CHECKER = join(ROOT, "checker.html");
+const CHECKER = join(ROOT, "assets/checker.js");
 const CORPUS = join(ROOT, "study", "corpus");
 
 // arm directory -> how it is named to a reader, and whether it is a human set.
@@ -40,7 +40,7 @@ const ARMS = [
 function loadRules() {
   const src = readFileSync(CHECKER, "utf8");
   const m = src.match(/const RULES = \[[\s\S]*?\n\];/);
-  if (!m) throw new Error("Could not find RULES in checker.html");
+  if (!m) throw new Error("Could not find RULES in assets/checker.js");
   const rules = eval(m[0].replace(/^const RULES = /, ""));
   // The em-dash rule is built separately in the checker because its threshold
   // depends on document length. The study measures raw density, so it is added
@@ -177,7 +177,7 @@ writeFileSync(join(ROOT, "study", "rates.json"), JSON.stringify({
 
 writeFileSync(join(ROOT, "rules.json"), JSON.stringify({
   version: measured,
-  note: "Rules as the humansounding.com checker runs them, with measured rates per 1,000 words. Generated from checker.html; do not edit by hand.",
+  note: "Rules as the humansounding.com checker runs them, with measured rates per 1,000 words. Generated from assets/checker.js; do not edit by hand.",
   method: raw.seed == null ? undefined : `Rates per 1,000 words. Intervals are 95% percentile bootstrap over ${raw.bootstrap} resamples of whole documents, seeded (${raw.seed}) so a rerun reproduces these numbers exactly.`,
   corpora: arms,
   rules: entries.map((e) => ({ id: e.id, label: e.label, severity: e.sev,
