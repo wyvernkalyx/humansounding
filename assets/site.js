@@ -12,18 +12,72 @@ document.addEventListener("DOMContentLoaded", () => {
     hsSetTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
   });
 
-  // mobile "More" dropdown
-  const more = document.querySelector("#topnav .morebtn");
-  const menu = document.querySelector("#topnav .menu");
-  if (more && menu) {
-    more.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const open = menu.classList.toggle("open");
-      more.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    document.addEventListener("click", () => { menu.classList.remove("open"); more.setAttribute("aria-expanded", "false"); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { menu.classList.remove("open"); more.setAttribute("aria-expanded", "false"); } });
+  // Keep existing static links usable without JS, including older columns.
+  const nav = document.querySelector("#topnav .in");
+  if (!nav) return;
+  const path = location.pathname;
+  const pages = [
+    ["/blog.html", "Research"], ["/trends.html", "Trends"],
+    ["/ai-writing-tells.html", "Glossary"], ["/fix-your-ai.html", "Writing tools"],
+    ["/about.html", "About"]
+  ];
+  const research = path.startsWith("/blog/") || /^\/(archive(-\d+)?|changelog)\.html$/.test(path);
+  const links = pages.map(([url, name]) => {
+    const current = path === url ? ' aria-current="page"' :
+      research && url === "/blog.html" ? ' aria-current="location"' : "";
+    return '<a href="' + url + '"' + current + '>' + name + '</a>';
+  }).join("");
+  nav.classList.add("mast");
+  nav.innerHTML = '<a href="/" class="wordmark"><span aria-hidden="true"></span>HumanSounding</a>' +
+    '<button class="nav-toggle" aria-expanded="false" aria-controls="destinations">Menu</button>' +
+    '<div id="destinations">' + links + '</div>' +
+    '<a class="draft-link" href="/checker.html">Check a draft</a>';
+  const toggle = nav.querySelector(".nav-toggle");
+  const menu = nav.querySelector("#destinations");
+  const close = () => {
+    menu.classList.remove("expanded");
+    toggle.setAttribute("aria-expanded", "false");
+  };
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", String(menu.classList.toggle("expanded")));
+  });
+  document.addEventListener("click", e => { if (!toggle.contains(e.target)) close(); });
+  document.addEventListener("focusin", e => { if (!nav.contains(e.target)) close(); });
+  nav.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.classList.contains("expanded")) {
+      close();
+      toggle.focus();
+    }
+  });
+  const main = document.querySelector("main");
+  if (main) {
+    const skip = document.createElement("a");
+    skip.href = "#" + (main.id ||= "main-content");
+    skip.className = "skip-link";
+    skip.textContent = "Skip to content";
+    document.body.prepend(skip);
   }
+  // Preserve all published prose. Add a compact reading aid to long articles.
+  if (main && document.querySelector('script[type="application/ld+json"]') &&
+      document.querySelector('meta[property="og:type"][content="article"]')) {
+    main.classList.add("reading");
+    const headings = [...main.querySelectorAll("h2")];
+    if (headings.length >= 3 && !main.querySelector(".toc")) {
+      const contents = document.createElement("details");
+      contents.className = "contents";
+      const summary = document.createElement("summary");
+      summary.textContent = "In this article";
+      contents.append(summary);
+      headings.forEach((heading, index) => {
+        const link = document.createElement("a");
+        link.href = "#" + (heading.id ||= "section-" + (index + 1));
+        link.textContent = heading.textContent;
+        contents.append(link);
+      });
+      headings[0].before(contents);
+    }
+  }
+
 });
 
 // ---- analytics (aggregate-only; no text, no IPs stored) ----

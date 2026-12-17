@@ -46,6 +46,11 @@ test("structural flags offer no automatic edit, word swaps remain available", ()
   element("draft").value = sample;
   element("checkBtn").click();
   assert.equal(element("fixBtn").hidden,true);
+  assert.ok(element("checkMarked").innerHTML.includes('href="#note-fragment_triplet"'));
+  assert.ok(element("checkList").innerHTML.includes('id="note-fragment_triplet"'));
+  element("editDraft").click();
+  assert.equal(element("draft").value,sample);
+  assert.equal(element("checkOut").hidden,true);
   element("draft").value = "We leverage a tool.";
   element("checkBtn").click();
   assert.equal(element("fixBtn").hidden,false);
@@ -73,6 +78,22 @@ test("a refresh keeps every earlier edition, even outside the recent log", () =>
       assert.equal(sitemap.split('/blog/'+file+'</loc>').length,2,file);
     }
     assert.ok(all.includes("Test &amp; verify"));
+    const home = read(join(cwd,"index.html"));
+    assert.ok(home.includes('href="/blog/'+iso+'.html"'));
+    assert.ok(home.includes("Test &amp; verify"));
     assert.ok(read(join(cwd,"blog.html")).includes('href="/archive.html"'));
   } finally { rmSync(cwd, {recursive:true,force:true}); }
+});
+
+test("homepage chart reproduces all six samples from the published study", () => {
+  const home = read("index.html");
+  const table = home.match(/const comparisons = (\{[\s\S]+?\n\});/)[1];
+  const rows = vm.runInNewContext("(" + table + ")");
+  const study = JSON.parse(read("rules.json"));
+  for (const [id, values] of Object.entries(rows)) {
+    const rule = study.rules.find(r => r.id === id);
+    assert.deepEqual(Array.from(values), study.corpora.map(c => rule.rates[c.key]));
+    assert.ok(read("ai-writing-tells.html").includes('id="' + id.replaceAll("_","-") + '"'));
+  }
+  assert.ok(study.corpora.slice(0,4).every(c => c.name.endsWith("Aug 2026")));
 });

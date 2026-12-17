@@ -124,12 +124,28 @@
     .charts2, .weekgrid { grid-template-columns: 1fr; }
     .brow { grid-template-columns: 140px 1fr 60px; }
   }
-  @media (max-width: 700px) {
+  @media (max-width: 930px) {
     /* trend rows collapse to stacked cards, never scrolling tables */
     .brow2 { grid-template-columns: 1fr; gap: 4px; padding: 14px 16px; }
     .brow2.h { display: none; }
     .brow2 .chip { justify-self: start; order: -1; }
     .pill { padding: 10px 16px; }
+  }
+  .tabs .pill,.boardbar .fchip { font-size:15px; padding:9px 15px; }
+  .tabs .pill[aria-selected="true"] { background:var(--btnbg); color:#fff; border-color:var(--btnbg); }
+  .notestrip .label-caps { color:var(--accent-deep); }
+  .notestrip .n,.brow2:not(.h),.mcard li,.boardnote,.legend { font-size:15.5px; }
+  .brow2 { grid-template-columns: minmax(132px,1fr) 2fr minmax(104px,.7fr) minmax(142px,1fr); overflow-wrap:anywhere; }
+  .brow2 .chip { white-space:normal; }
+  .mcard h3 { font:normal 23px/1.2 var(--serif); }
+  @media(max-width:930px) {
+    .brow2,.models { grid-template-columns:1fr; }
+    .brow2 b { font-size:18px; }
+    .boardbar #boardSearch { margin-left:0; width:100%; }
+  }
+  @media(max-width:480px) {
+    .tabs { display:grid; grid-template-columns:1fr 1fr; }
+    .tabs .pill,.boardbar .fchip { padding:10px; font-size:14px; }
   }
 </style>
 </head>

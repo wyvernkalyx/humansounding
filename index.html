@@ -45,49 +45,83 @@
 </script>
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-  .hero { padding: 54px 24px 20px; text-align: center; }
-  .hero .privacy { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-soft); color: var(--accent-deep); font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 99px; }
-  .hero .privacy::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-  .hero h1 { font-size: 44px; line-height: 1.15; letter-spacing: -1px; font-weight: 800; margin: 22px auto 12px; max-width: 640px; }
-  .hero .sub { color: var(--ink-2); font-size: 17px; line-height: 1.6; margin: 0 auto; max-width: 560px; text-wrap: pretty; }
-  .demo { max-width: 720px; margin: 30px auto 0; background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 26px 32px 24px; text-align: left; box-shadow: 0 3px 14px rgba(34, 48, 42, .07); }
-  .demo .specimen { font-size: 21px; line-height: 1.7; font-weight: 600; color: var(--ink-1); margin: 0; }
-  .demo .verdict { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 13.5px; flex-wrap: wrap; }
-  .demo .verdict .n { font-weight: 700; color: var(--delta-down); }
-  .demo .verdict .s { color: var(--ink-muted); }
-  .demo form { display: flex; gap: 10px; align-items: stretch; margin-top: 18px; border-top: 1px solid var(--band); padding-top: 18px; }
-  .demo textarea { flex: 1; background: var(--codebg); border: 1.5px dashed var(--menu-border); border-radius: 10px; padding: 12px 16px; font: inherit; font-size: 14.5px; color: var(--ink-1); resize: none; min-height: 48px; }
-  .demo textarea::placeholder { color: var(--ink-muted); }
-  .demo .btn { flex: none; align-self: stretch; }
-  .howlink { display: inline-block; margin-top: 16px; font-size: 13.5px; font-weight: 600; }
-  .how { background: var(--surface-1); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 44px 24px; margin-top: 36px; }
-  .how h2 { text-align: center; font-size: 26px; letter-spacing: -.5px; margin: 0 0 6px; }
-  .how .hsub { text-align: center; font-size: 15px; color: var(--ink-muted); margin: 0 0 30px; }
-  .how .steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; max-width: 960px; margin: 0 auto; }
-  .how .step { background: var(--page); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; }
-  /* --btnbg, not --accent: --accent lightens to #57a583 in dark mode, which puts
-     white text at 2.95:1 and fails WCAG even for large text. --btnbg holds
-     #2f7d5d in both themes, giving 4.99:1. Matches fix-your-ai.html. */
-  .how .num { width: 30px; height: 30px; border-radius: 50%; background: var(--btnbg); color: #fff; font-weight: 700; font-size: 15px; display: grid; place-items: center; }
-  .how .step b { display: block; font-size: 16.5px; margin: 14px 0 6px; }
-  .how .step p { font-size: 14px; line-height: 1.6; color: var(--ink-2); margin: 0; }
-  .below { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: start; margin-top: 36px; }
-  .explain, .rising { padding: 24px 28px; }
-  .explain .label-caps { color: var(--accent); display: block; margin-bottom: 8px; }
-  .explain p { font-size: 15px; line-height: 1.65; color: var(--ink-2); margin: 0; }
-  .explain .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-  .explain .chips span, .explain .chips a { background: var(--page); border: 1px solid var(--border); border-radius: 99px; padding: 5px 14px; font-size: 13px; color: var(--ink-1); text-decoration: none; }
-  .explain .chips a:hover { border-color: var(--ink-2); }
-  .rising .label-caps { color: var(--delta-down); display: block; margin-bottom: 8px; }
-  .rising .tell { font-size: 18px; font-weight: 700; }
-  .rising .dir { display: block; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); margin: 6px 0 12px; }
-  .rising .link { font-size: 13.5px; font-weight: 600; }
-  @media (max-width: 860px) {
-    .hero h1 { font-size: 30px; letter-spacing: -.6px; }
-    .how .steps, .below { grid-template-columns: 1fr; }
-    .demo { padding: 20px; }
-    .demo .specimen { font-size: 17px; }
-    .demo form { flex-direction: column; }
+  .home { max-width:1192px; margin:auto; padding:0 32px; }
+  .lead { display:grid; grid-template-columns: .91fr 1.09fr; align-items:center; gap:6%; padding:clamp(48px,6vw,84px) 0; }
+  .lead h1 { font:normal clamp(60px,6.2vw,82px)/.99 var(--serif); letter-spacing:-.056em; margin:20px 0 24px; }
+  .lead h1 em { color:var(--accent-deep); display:inline-block; position:relative; white-space:nowrap; }
+  .lead h1 svg { position:absolute; width:100%; height:16%; left:0; bottom:-9%; color:#dbab36; }
+  .lead p { max-width:41ch; font-size:19px; line-height:1.54; margin:0; color:var(--ink-2); }
+  .lead .eyebrow,.field-note { display:flex; gap:9px; align-items:center; }
+  .lead .eyebrow::before { content:""; width:26px; height:2px; background:var(--accent); }
+  .pad { padding:22px 26px; background:var(--surface-1); border:1px solid var(--menu-border); border-radius:15px; box-shadow:0 10px 28px #173f3110, 6px 6px 0 var(--accent-soft); min-width:0; }
+  .pad:focus-within { border-color:var(--accent); }
+  .pad-head,.pad-tools,.section-head,.feature-end { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+  .pad-head label { font-weight:700; font-size:17px; }
+  .pad output { color:var(--ink-muted); font-size:14px; font-variant-numeric:tabular-nums; }
+  .pad textarea { width:100%; display:block; resize:vertical; margin:10px 0 14px; padding:4px 2px; font:18px/1.52 "Source Sans 3",sans-serif; min-height:135px; border:none; background:none; color:inherit; }
+  .pad textarea::placeholder { color:var(--ink-muted); }
+  .pad textarea:focus { outline:0; }
+  .pad-tools { border-top:1px solid var(--grid); padding-top:17px; flex-wrap:wrap; }
+  .pad-tools .btn { padding:12px 22px; }
+  .field-note { color:var(--ink-muted); font-size:14px; }
+  .field-note svg { width:16px; height:18px; flex:none; }
+  .pad-alert { color:var(--ink-2); font-size:15px; }
+  .pad-alert:not(:empty) { margin-top:10px; }
+  .example { display:grid; grid-template-columns:145px 1fr auto; gap:26px; align-items:center; padding:25px 0; border-block:1px solid var(--menu-border); }
+  .example .specimen { font:normal 21px/1.55 var(--serif); margin:0; overflow-wrap:anywhere; }
+  .example small { display:block; margin-top:4px; color:var(--ink-muted); font-size:15px; }
+  .example .btn2 { background:transparent; }
+  .research { padding-top:54px; }
+  .research h2 { font:normal clamp(34px,3.4vw,46px)/1.1 var(--serif); letter-spacing:-.04em; margin:0; }
+  .section-head a,.feature-end a,.further a { font-weight:700; }
+  .research-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:26px; }
+  .feature,.comparison { border-radius:14px; padding:clamp(22px,3vw,36px); display:flex; flex-direction:column; min-width:0; }
+  .feature { background:#103e32; color:#fffef6; position:relative; isolation:isolate; overflow:hidden; }
+  .feature .eyebrow { color:#c4e4d0; }
+  .feature h3,.comparison h3 { font:normal clamp(26px,2.4vw,34px)/1.15 var(--serif); letter-spacing:-.025em; margin:14px 0; text-wrap:pretty; }
+  .feature h3 a,.feature-end a { color:inherit; }
+  .feature p { font-size:17px; color:#e0ede5; margin:0 0 32px; }
+  .feature-end { margin-top:auto; border-top:1px solid #ffffff42; padding-top:16px; }
+  .feature-end a { color:#ffdd8c; }
+  .feature-end a+a { color:#fff; font-weight:400; }
+  .comparison { border:1px solid var(--border); background:var(--surface-1); }
+  .comparison h3 { margin-bottom:16px; }
+  .comparison select { max-width:100%; width:fit-content; font:600 15px "Source Sans 3",sans-serif; background:var(--page); color:var(--ink-1); padding:9px; border:1px solid var(--menu-border); border-radius:6px; }
+  .comparison .units { font-size:14px; color:var(--ink-muted); margin:12px 0 5px; }
+  .barline { display:grid; grid-template-columns:122px 1fr 42px; gap:9px; align-items:center; font-size:15px; line-height:1.35; padding:4px 0; }
+  .barline b { font-variant-numeric:tabular-nums; text-align:right; }
+  .track { background:var(--band); border-radius:3px; }
+  .track i { display:block; height:11px; border-radius:3px; background:var(--accent); }
+  .human .track i { background:#cf932b; }
+  .comparison p:last-child { font-size:14px; margin:14px 0 0; color:var(--ink-2); }
+  .comparison a { text-decoration:underline; }
+  .further { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin:42px 0 64px; }
+  .further a { padding-top:18px; border-top:1px solid var(--menu-border); font-size:19px; }
+  .further span { color:var(--ink-2); font-size:16px; font-weight:400; display:block; margin-top:6px; line-height:1.5; }
+  @media(max-width:960px) {
+    .lead { gap:4%; grid-template-columns: .85fr 1.15fr; }
+    .lead h1 { font-size:clamp(49px,6.3vw,60px); }
+    .pad { padding:18px; }
+    .example { gap:14px; grid-template-columns:125px 1fr auto; }
+    .example .specimen { font-size:18px; }
+  }
+  @media(max-width:760px) {
+    .home { padding:0 20px; }
+    .lead,.research-grid,.further { grid-template-columns:1fr; }
+    .lead { gap:24px; padding:36px 0; }
+    .lead h1 { margin:12px 0 17px; font-size:clamp(44px,12vw,66px); }
+    .lead p { font-size:17px; max-width:52ch; }
+    .pad textarea { height:106px; min-height:100px; }
+    .pad-tools { padding-top:12px; }
+    .pad-tools .btn { padding:11px 15px; }
+    .example { grid-template-columns:1fr auto; }
+    .example .specimen { grid-area:2/1/3/3; }
+    .example .btn2 { font-size:14px; padding:9px 12px; }
+    .research { padding-top:32px; }
+    .section-head { align-items:start; flex-direction:column; }
+    .research-grid { margin-top:18px; gap:18px; }
+    .barline { grid-template-columns:111px 1fr 39px; font-size:14px; }
+    .further { gap:18px; margin:30px 0; }
   }
 </style>
 </head>
@@ -116,73 +150,62 @@
   </div>
 </nav>
 
-<main>
-  <div class="hero">
-    <span class="privacy">Private by design — your text never leaves your browser</span>
-    <h1>We measure AI writing tells, including our own.</h1>
-    <p class="sub">Paste a draft to see which phrases stand out and how you could edit them. We tested 15 rules against 959 documents written before ChatGPT. People use many of the same patterns.</p>
-    <div class="demo">
-      <span class="label-caps">Example from the checker</span>
-      <p class="specimen" id="heroSpecimen" style="margin-top:12px">In today's fast-paced world, we leverage new tools.</p>
-      <div class="verdict">
-        <span class="n" id="heroCount"></span>
-        <button type="button" class="btn2" id="tryExample">Try this example</button>
-      </div>
-      <form id="heroCheck">
-        <textarea id="heroDraft" rows="1" placeholder="Paste your own draft here — checked in your browser" aria-label="Paste your draft"></textarea>
-        <button class="btn" type="submit">Check it</button>
-      </form>
+<main class="home">
+  <section class="lead" aria-labelledby="title">
+    <div>
+      <div class="eyebrow">Free writing checker</div>
+      <h1 id="title">Does this<br>sound <em>like AI?<svg viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12Q98 -3 236 7Q142 5 26 15Z" fill="currentColor"/></svg></em></h1>
+      <p>Find phrases that sound familiar, see why they stand out, and decide what to change. A writing habit alone can’t tell you who wrote it.</p>
     </div>
-    <a class="howlink" href="#how">See how it works ↓</a>
-    <p class="privacy" style="margin-top:14px"><a href="/do-ai-writing-tells-work.html">Read the study: 14 of our 15 rules did not survive it</a></p>
-  </div>
-
-  <div class="how" id="how">
-    <h2>Here's what happens when you paste</h2>
-    <p class="hsub">No account, no upload, nothing to install. Three steps, all on your own computer.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="num" aria-hidden="true">1</div>
-        <b>Paste anything you're about to send</b>
-        <p>An email, a post, a memo. It stays on your screen — the check runs in your browser, not on a server.</p>
+    <form class="pad" id="heroCheck">
+      <div class="pad-head"><label for="heroDraft">Your draft</label><output id="wordCount" for="heroDraft">0 words</output></div>
+      <textarea id="heroDraft" rows="5" required placeholder="Paste an email, a post, or a few paragraphs…"></textarea>
+      <div class="pad-tools">
+        <span class="field-note"><svg viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="8" width="14" height="10" rx="2"/><path d="M5 8V6a4 4 0 0 1 8 0v2M9 12v3"/></svg>Stays in your browser</span>
+        <button class="btn" type="submit">Check draft &nbsp;<span aria-hidden="true">→</span></button>
       </div>
-      <div class="step">
-        <div class="num" aria-hidden="true">2</div>
-        <b>The robot bits light up</b>
-        <p>Each <mark class="tell" data-tell="A tell is a writing habit readers associate with AI.">highlight</mark> marks a pattern to review. Follow the glossary links in the results to read the research.</p>
-      </div>
-      <div class="step">
-        <div class="num" aria-hidden="true">3</div>
-        <b>Swap in plainer words</b>
-        <p>Preview suggested word swaps and punctuation edits. Decide which ones to keep.</p>
-      </div>
+      <div class="pad-alert" role="status" id="padAlert"></div>
+    </form>
+  </section>
+  <section class="example" id="how" aria-label="Example from the checker">
+    <div><div class="eyebrow">Live example</div><small id="heroCount"></small></div>
+    <p class="specimen" id="heroSpecimen">In today's fast-paced world, we leverage new tools.</p>
+    <button type="button" class="btn2" id="tryExample">Try this example</button>
+  </section>
+  <section class="research" aria-labelledby="researchTitle">
+    <div class="section-head">
+      <h2 id="researchTitle">What the research says</h2>
+      <a href="/blog.html">All research and guides →</a>
     </div>
-  </div>
-
-  <div class="wrap" style="padding-bottom:0">
-    <div class="below">
-      <div class="card explain">
-        <span class="label-caps">New here? What's a "tell"?</span>
-        <p>A tell is a writing habit that readers associate with AI. People use these patterns too. The glossary shows how often each one appeared in the samples we measured.</p>
-        <div class="chips">
-          <a href="/ai-writing-tells.html#slop-words">"delve"</a>
-          <a href="/ai-writing-tells.html#negative-parallelism">"not just X, but Y"</a>
-          <a href="/ai-writing-tells.html#em-dash">em dashes everywhere</a>
-          <a href="/ai-writing-tells.html#stock-openers">"in today's fast-paced world"</a>
-        </div>
-        <p class="explain-more"><a href="/ai-writing-tells.html">All the tells, defined and measured &rsaquo;</a><br>
-        <a href="/why-does-ai-writing-sound-like-ai.html">Why does AI writing sound like AI? &rsaquo;</a></p>
-      </div>
-      <div class="card rising">
-        <span class="label-caps">Rising this week</span>
-        <span class="tell" id="risingTell">"not just X, but Y"</span>
-        <span class="dir" id="risingDir">▲ in ~6% of sampled ChatGPT messages</span>
-        <a class="link" id="risingLink" href="/blog.html#week">This week in AI writing ›</a>
-      </div>
+    <div class="research-grid">
+      <article class="feature">
+        <!-- LATEST:START -->
+        <div class="eyebrow">Weekly column · Dec 14, 2026</div>
+        <h3><a href="/blog/2026-12-14.html">GPT-6.3 Astra Fixes Much of 6.2's Writing but Stays Very Brief</a></h3>
+        <p>Early reviewers say GPT-6.3 Astra repairs 6.2's writing yet stays very brief, and a new test shows em-dash use depends heavily on the Claude model version.</p>
+        <div class="feature-end"><a href="/blog/2026-12-14.html">Read the column →</a><a href="/archive.html">Archive</a></div>
+        <!-- LATEST:END -->
+      </article>
+      <section class="comparison" aria-labelledby="compareTitle">
+        <div class="eyebrow">Our study · August 2026</div>
+        <h3 id="compareTitle">How often did each pattern appear?</h3>
+        <select aria-label="Choose a writing pattern" id="metric">
+          <option value="em_dash">Em dashes</option>
+          <option value="slop_words">AI-favorite words</option>
+          <option value="negative_parallelism">Negative parallelism</option>
+        </select>
+        <p class="units">Matches per 1,000 words in each sample</p>
+        <div id="rates" aria-live="polite"></div>
+        <p>Gold bars show human writing from before ChatGPT. These are historical samples. <a id="rateSource" href="/ai-writing-tells.html#em-dash">See the study intervals</a>.</p>
+      </section>
     </div>
-  </div>
+  </section>
+  <nav class="further" aria-label="Explore the evidence">
+    <a href="/do-ai-writing-tells-work.html">Do writing tells work? →<span>See how 15 rules held up against 959 documents written before ChatGPT.</span></a>
+    <a href="/why-does-ai-use-em-dashes.html">Why so many em dashes? →<span>Compare Sonnet 5 and Sonnet 5.5 on the same writing assignments.</span></a>
+    <a href="/trends.html">What’s changing? →<span>Track the words, punctuation, and sentence patterns in the weekly research.</span></a>
+  </nav>
 </main>
-
 <footer class="site">
   <div class="in">
     <span class="privacy-badge">No cookies · No signup</span>
@@ -194,26 +217,26 @@
 <script src="/assets/site.js"></script>
 <script src="/assets/checker.js"></script>
 <script>
-// Hero paste box: hand the draft to the checker via sessionStorage (never the network).
-document.getElementById("heroCheck").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const d = document.getElementById("heroDraft").value;
-  // sessionStorage, not localStorage: this survives the navigation to the
-  // checker and dies with the tab. A draft left on disk because someone hit
-  // back, or went offline mid-jump, is exactly what this site promises not to do.
-  if (d.trim()) {
-    try { sessionStorage.setItem("hs_draft", d); }
-    catch {
-      document.getElementById("heroCount").textContent = "Browser storage is blocked. Copy your draft before opening the checker.";
-      return;
-    }
+const draft = document.getElementById("heroDraft");
+const countWords = () => {
+  const n = (draft.value.match(/\S+/g) || []).length;
+  document.getElementById("wordCount").textContent = n + (n === 1 ? " word" : " words");
+};
+draft.addEventListener("input", countWords);
+window.addEventListener("pageshow", countWords);
+function openChecker(text) {
+  try { sessionStorage.setItem("hs_draft", text); }
+  catch {
+    document.getElementById("padAlert").textContent = "Browser storage is blocked. Copy the text and open Check a draft above.";
+    return;
   }
   location.href = "/checker.html";
+}
+document.getElementById("heroCheck").addEventListener("submit", event => {
+  event.preventDefault();
+  if (!draft.value.trim()) { draft.focus(); return; }
+  openChecker(draft.value);
 });
-
-// Live slots: hero specimen and the rising-this-week card come from the weekly
-// data when available; the embedded content above is the fallback and the page
-// looks finished without it.
 const specimen = document.getElementById("heroSpecimen");
 function showExample(text) {
   const {words, kept} = analyzeDraft(text);
@@ -230,31 +253,34 @@ function showExample(text) {
     kept.length + (kept.length === 1 ? " tell in " : " tells in ") + words + (words === 1 ? " word" : " words");
 }
 showExample(specimen.textContent);
-document.getElementById("tryExample").addEventListener("click", () => {
-  try { sessionStorage.setItem("hs_draft", specimen.textContent); }
-  catch {
-    document.getElementById("heroCount").textContent = "Copy this example into the checker. Browser storage is blocked.";
-    return;
+document.getElementById("tryExample").addEventListener("click", () => openChecker(specimen.textContent));
+fetchSiteData().then(data => {
+  const segments = data?.specimen?.segments;
+  if (Array.isArray(segments)) {
+    const text = segments.map(s => s.m || s.t || "").join("").trim();
+    if (text) showExample(text);
   }
-  location.href = "/checker.html";
 });
 
-(async () => {
-  const d = await fetchSiteData();
-  if (!d) return;
-  if (d.specimen && Array.isArray(d.specimen.segments) && d.specimen.segments.length) {
-    const sample = d.specimen.segments.map(s => s.m || s.t || "").join("").trim();
-    if (sample) showExample(sample);
-  }
-  const rising = (d.trends || []).find(t => t.dir === "rising");
-  if (rising) {
-    document.getElementById("risingTell").textContent = rising.tell;
-    document.getElementById("risingDir").textContent = "▲ " + (rising.dirLabel && rising.dirLabel !== "rising" ? rising.dirLabel : rising.evidence);
-  }
-  if (Array.isArray(d.log) && d.log[0] && d.log[0].slug) {
-    document.getElementById("risingLink").href = "/blog/" + d.log[0].slug + ".html";
-  }
-})();
+// Snapshot from rules.json. The tests verify both the numbers and their vintage.
+const comparisons = {
+  em_dash: [11.05,1.63,3.30,2.70,3.83,1.05],
+  slop_words: [0.09,0.11,0.09,1.01,0.33,0.57],
+  negative_parallelism: [0.05,0.22,0.55,0.37,0.22,0.10]
+};
+const samples = ["Claude Opus 5","GPT-5.5","ChatGPT","Gemini Flash","Medium articles","Newsletters"];
+const metric = document.getElementById("metric");
+function compare() {
+  const values = comparisons[metric.value];
+  const max = Math.max(...values);
+  document.getElementById("rates").innerHTML = values.map((v,i) =>
+    '<div class="barline' + (i >= 4 ? ' human' : '') + '"><span>' + samples[i] +
+    '</span><div class="track" aria-hidden="true"><i style="width:' + (v/max*100) +
+    '%"></i></div><b>' + v.toFixed(2) + '</b></div>').join("");
+  document.getElementById("rateSource").href = "/ai-writing-tells.html#" + metric.value.replaceAll("_","-");
+}
+metric.addEventListener("change", compare);
+compare();
 </script>
 </body>
 </html>

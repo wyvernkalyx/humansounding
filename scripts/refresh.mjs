@@ -203,6 +203,11 @@ function shortDate(entry) {
 }
 function updateBlogIndex(log) {
   const newest = log[0];
+  const home = `        <div class="eyebrow">Weekly column · ${escHtml(shortDate(newest))}, ${newest.iso.slice(0, 4)}</div>
+        <h3><a href="/blog/${newest.slug}.html">${escHtml(newest.title)}</a></h3>
+        <p>${escHtml(newest.deck || "")}</p>
+        <div class="feature-end"><a href="/blog/${newest.slug}.html">Read the column →</a><a href="/archive.html">Archive</a></div>`;
+  replaceMarked("index.html", "<!-- LATEST:START -->", "<!-- LATEST:END -->", home);
   const featured = `  <a class="featured" data-kind="week" href="/blog/${newest.slug}.html">
     <span class="kicker">This week · ${escHtml(shortDate(newest))}</span>
     <h3>${escHtml(newest.title)}</h3>

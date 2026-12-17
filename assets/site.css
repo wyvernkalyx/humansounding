@@ -158,3 +158,104 @@ footer.site .privacy-badge { display: inline-flex; align-items: center; gap: 7px
 .chips a { color: inherit; text-decoration: none; }
 .chips a:hover { text-decoration: underline; }
 .explain-more { margin: 12px 0 0; font-size: 13.5px; line-height: 1.9; }
+
+/* Editorial shell. The static navigation above also serves archived HTML. */
+:root {
+  --paper:#faf9f4; --page:var(--paper); --ink-1:#162f29; --ink-2:#40564f;
+  --ink-muted:#586e66; --border:#d7ded6; --grid:#dfe4db;
+  --accent:#14664c; --accent-deep:#0c513c; --btnbg:#11593f;
+  --accent-soft:#e5efe6; --hl:#ffe7a1; --hl-border:#ddab37;
+  --serif: Georgia, "Times New Roman", serif;
+}
+:root[data-theme="dark"] {
+  --paper:#131c17; --ink-muted:#a0b7ac; --accent:#8fd5ad;
+  --border:#394d44; --hl:#58451f;
+}
+html { scroll-padding-top:92px; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+.skip-link { position:fixed; top:-120px; left:12px; background:var(--surface-1); padding:12px; z-index:80; }
+.skip-link:focus { top:12px; }
+#topnav { background:var(--page); backdrop-filter:none; }
+#topnav .in.mast {
+  max-width:1192px; padding:0 32px; height:76px; gap:32px; flex-wrap:nowrap;
+  justify-content:space-between; position:relative;
+}
+.wordmark { color:var(--ink-1); font-size:23px; font-weight:800; letter-spacing:-1px; display:flex; align-items:center; gap:10px; }
+.wordmark span { width:26px; height:27px; position:relative; display:inline-block; transform:skew(-11deg); }
+.wordmark span::before,.wordmark span::after { content:""; position:absolute; background:var(--accent); }
+.wordmark span::before { inset:1px 0; border-inline:7px solid var(--accent); background:none; }
+.wordmark span::after { inset:11px -2px 10px; background:#e6b741; }
+#destinations { display:flex; align-items:center; gap:clamp(18px,2.6vw,38px); }
+#destinations a,.nav-toggle { color:var(--ink-2); font-size:16px; font-weight:600; padding:8px 0; }
+#destinations a:is(:hover,[aria-current]) { box-shadow:inset 0 -2px var(--accent); color:var(--accent-deep); }
+#topnav .mast a:hover { text-decoration:none; }
+.nav-toggle { display:none; background:transparent; border:0; cursor:pointer; font-family:inherit; }
+.draft-link,.draft-link:hover { padding:9px 18px; background:var(--btnbg); color:white; font-size:15px; font-weight:700; border-radius:7px; }
+.draft-link:hover { filter:brightness(1.14); }
+@media(max-width:920px) {
+  #topnav .in.mast { gap:15px; height:64px; padding:0 20px; }
+  .nav-toggle { display:block; order:3; padding:10px 0 10px 5px; }
+  .draft-link { margin-left:auto; font-size:14px; padding:9px 13px; }
+  #destinations { display:none; position:absolute; inset:100% 0 auto; padding:10px 22px 18px; background:var(--surface-1); box-shadow:0 16px 24px #102d251c; border-block:1px solid var(--border); }
+  #destinations.expanded { display:grid; gap:0; }
+  #destinations a { padding:12px 0; }
+}
+@media(max-width:480px) {
+  #topnav .in.mast { padding:0 14px; gap:11px; }
+  .wordmark { font-size:19px; gap:7px; }
+  .wordmark span { width:20px; height:22px; }
+  .wordmark span::before { border-width:5px; }
+  .wordmark span::after { inset:9px -1px 8px; }
+  .draft-link { font-size:13px; padding:9px 10px; }
+  .nav-toggle { font-size:14px; }
+}
+@media(max-width:355px) { .wordmark span { display:none; } }
+body main h1.page,body main .head h1,body main.reading h1,body main.wrap-post h1 {
+  font:normal clamp(35px,4.3vw,54px)/1.09 var(--serif); letter-spacing:-.04em; text-wrap:balance;
+}
+body main h1.page { margin:46px 0 12px; }
+body main .pagesub { font-size:17px; max-width:70ch; }
+body main.reading h1 { margin-block:24px 16px; }
+body main.reading h2 { font:normal clamp(26px,3vw,33px)/1.18 var(--serif); letter-spacing:-.025em; margin:1.5em 0 .5em; }
+body main.reading :is(p.body, p:not([class])) { font-size:18px; line-height:1.72; }
+body main.reading :is(p,li) a:not(.btn) { text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--baseline); }
+body main.reading aside { border-left:3px solid var(--accent); background:var(--accent-soft); padding:16px 22px; margin:24px 0; }
+body main.reading aside p.body { font-size:16px; margin:0; }
+body main.reading .kicker, .eyebrow {
+  font:700 12px/1.4 "Source Sans 3",sans-serif; text-transform:uppercase;
+  letter-spacing:.13em; color:var(--accent-deep);
+}
+.contents { border-block:1px solid var(--border); margin:30px 0; padding:14px 0; }
+.contents summary { font-weight:700; cursor:pointer; }
+.contents a { display:block; padding:6px 0; }
+body main.reading table { font-size:16px; font-variant-numeric:tabular-nums; }
+body main.reading thead { background:var(--accent-soft); }
+body main.reading tbody tr:nth-child(even) { background:var(--band); }
+body main.reading tbody th[scope="row"] { font-size:15px; color:var(--ink-1); text-transform:none; }
+body main.reading caption { margin-bottom:10px; font-weight:600; }
+body .btn,body .btn2 { border-radius:7px; font-size:16px; }
+body .card { border-radius:12px; }
+body footer.site .in { max-width:1192px; padding:24px 32px; font-size:14px; }
+@media(max-width:660px) {
+  body main:is(.wrap-post,.wrap,.wrap-narrow,.reading) { padding-inline:18px; }
+  body main h1.page { margin-top:30px; }
+  body main.reading :is(p.body,p:not([class])) { font-size:17px; }
+  body footer.site .in { gap:12px; padding:20px; }
+}
+
+/* A consistent body face even on guides with their own older type rules. */
+html body { font-family:"Source Sans 3",system-ui,sans-serif; }
+body main.reading { overflow-wrap:anywhere; }
+body main.reading .toc a { padding:9px 13px; font-size:15px; }
+body main.reading .term h2 { margin-top:12px; }
+body main.reading .term .plain { font-size:18px; }
+body main.reading .term .rates { font-size:15px; }
+body main.reading .term caption { font-size:14px; line-height:1.45; }
+body .band.specimen { padding:26px 22px; background:var(--accent-soft); }
+body .band p.specimen { font:normal clamp(20px,2.2vw,27px)/1.45 var(--serif); }
+@media(max-width:520px) {
+  body main.reading .term .rates :is(td,th) { padding:8px 4px; font-size:14px; }
+  body main.reading .term .rates .ci { white-space:nowrap; }
+  body main.reading .term { padding-inline:0; }
+  body main.reading .term .rates th[scope="row"] { white-space:normal; }
+}

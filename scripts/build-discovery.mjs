@@ -71,7 +71,7 @@ for (let n = 1; n <= total; n++) {
     '<span aria-current="page">Page ' + n + ' of ' + total + '</span>',
     n < total && '<a class="btn2" rel="next" href="/' + page(n+1) + '">Older editions</a>'
   ].filter(Boolean).join("\n    ");
-  writeFileSync(page(n), head.replace(".post h3", ".post h2") +
+  writeFileSync(page(n), head.replaceAll(".post h3", ".post h2") +
     '<main class="wrap-narrow" style="max-width:1028px">\n' +
     '  <h1 class="page">Weekly archive</h1>\n' +
     '  <p class="pagesub">' + range + ' &middot; <a href="/blog.html">Latest research and guides</a></p>\n' +

@@ -23,21 +23,30 @@
 </script>
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-  .filters { display: flex; gap: 6px; margin-bottom: 22px; flex-wrap: wrap; }
-  .filters .pill { font-size: 13px; padding: 7px 14px; }
-  .featured { display: block; border: 1px solid var(--hl-border); border-radius: 12px; background: var(--surface-1); padding: 24px 26px; margin-bottom: 14px; color: inherit; }
-  .featured:hover { text-decoration: none; filter: brightness(1.04); }
-  .kicker { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
-  .featured .kicker { color: var(--hl-border); }
-  .featured h3 { margin: 8px 0 6px; font-size: 20px; color: var(--ink-1); }
-  .featured p { color: var(--ink-2); font-size: 14.5px; margin: 0; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .post { display: block; padding: 20px 22px; color: inherit; }
-  .post:hover { text-decoration: none; filter: brightness(1.04); }
-  .post h3 { margin: 6px 0 6px; font-size: 16.5px; color: var(--ink-1); }
-  .post p { color: var(--ink-2); font-size: 13.5px; margin: 0; }
-  .post.old { opacity: .75; }
-  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } .filters .pill { padding: 10px 16px; } }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:26px 0 22px; }
+  .filters .pill { font-size:15px; padding:9px 17px; }
+  .filters [aria-pressed="true"] { background:var(--btnbg); border-color:var(--btnbg); color:white; }
+  .filters input { margin-left:auto; font:inherit; color:inherit; background:var(--surface-1); border:1px solid var(--menu-border); border-radius:7px; padding:9px 14px; max-width:100%; }
+  .featured { display:block; background:#103e32; color:#fffef6; padding:clamp(24px,4vw,46px); margin-bottom:22px; border-radius:14px; }
+  .featured:hover { background:#164e3e; text-decoration:none; color:white; }
+  .featured h3,.post h3 { font:normal clamp(24px,2.2vw,29px)/1.15 var(--serif); letter-spacing:-.025em; margin:12px 0; text-wrap:pretty; }
+  .featured h3 { max-width:34ch; font-size:clamp(30px,3.8vw,46px); }
+  .kicker { font-size:12px; font-weight:700; letter-spacing:.10em; text-transform:uppercase; color:var(--accent-deep); }
+  .featured .kicker { color:#ffdc86; }
+  .featured p { color:#e1eee4; margin:0; max-width:75ch; font-size:17px; }
+  .featured::after { content:"Read the column →"; display:block; margin-top:24px; font-weight:700; color:#ffdc86; }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+  .post { display:block; padding:clamp(20px,2.5vw,28px); color:inherit; }
+  .post:hover { text-decoration:none; border-color:var(--accent); color:var(--accent-deep); }
+  .post p { font-size:16px; line-height:1.5; color:var(--ink-2); margin:0; }
+  .post.old { background:transparent; }
+  #found { color:var(--ink-muted); margin-bottom:12px; font-size:15px; }
+  .more-posts { margin-top:32px; padding-top:22px; border-top:1px solid var(--border); font-weight:600; }
+  @media(max-width:780px) {
+    .filters input { margin:5px 0 0; width:100%; }
+    .filters .pill { font-size:14px; padding:9px 13px; }
+    .grid { grid-template-columns:1fr; }
+  }
 </style>
 </head>
 <body>
@@ -67,13 +76,16 @@
 
 <main class="wrap-narrow" style="max-width:1028px">
   <h1 class="page">AI writing research and guides</h1>
-  <p class="pagesub">Read the latest findings or <a href="/archive.html">browse the full weekly archive</a>.</p>
+  <p class="pagesub">Explore our studies, writing guides, and the 12 most recent columns. <a href="/archive.html">Browse the full weekly archive →</a></p>
 
-  <div class="filters" role="tablist" aria-label="Filter posts">
-    <button class="pill" role="tab" aria-selected="true" data-filter="all">All</button>
-    <button class="pill" role="tab" aria-selected="false" data-filter="week">This week in AI writing</button>
-    <button class="pill" role="tab" aria-selected="false" data-filter="guide">Guides</button>
+  <div class="filters" role="group" aria-label="Filter articles">
+    <button class="pill" aria-pressed="true" data-filter="all">All</button>
+    <button class="pill" aria-pressed="false" data-filter="study">Studies</button>
+    <button class="pill" aria-pressed="false" data-filter="guide">Guides &amp; essays</button>
+    <button class="pill" aria-pressed="false" data-filter="week">Weekly</button>
+    <input type="search" id="postSearch" aria-label="Search these articles" placeholder="Search these articles">
   </div>
+  <div id="found" role="status"></div>
 
   <!-- FEATURED:START (regenerated weekly by the research pipeline) -->
   <a class="featured" data-kind="week" href="/blog/2026-12-14.html">
@@ -207,6 +219,7 @@
     </a>
   <!-- ARCHIVE:END -->
   </div>
+  <p class="more-posts"><a href="/archive.html">Browse every weekly edition →</a></p>
 </main>
 
 <footer class="site">
@@ -218,21 +231,35 @@
 
 <script src="/assets/site.js"></script>
 <script>
-// filter pills; state in the hash so links are shareable (/blog.html#week)
-const FILTERS = ["all", "week", "guide"];
-function applyFilter(f, push) {
-  if (!FILTERS.includes(f)) f = "all";
-  document.querySelectorAll(".filters .pill").forEach(b =>
-    b.setAttribute("aria-selected", b.dataset.filter === f ? "true" : "false"));
-  document.querySelectorAll("[data-kind]").forEach(el => {
-    el.style.display = (f === "all" || el.dataset.kind === f) ? "" : "none";
-  });
-  if (push) history.replaceState(null, "", f === "all" ? location.pathname : "#" + f);
+// filter pills; keep old #week and #guide links working
+const filters = [...document.querySelectorAll("[data-filter]")];
+const posts = [...document.querySelectorAll("[data-kind]")];
+const search = document.getElementById("postSearch");
+function applyFilter(filter) {
+  const active = filters.some(b => b.dataset.filter === filter) ? filter : "all";
+  const term = search.value.trim().toLowerCase();
+  filters.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === active)));
+  let count = 0;
+  for (const post of posts) {
+    const study = /Study/i.test(post.querySelector(".kicker").textContent);
+    const kind = study ? "study" : post.dataset.kind;
+    const show = (active === "all" || kind === active) && post.textContent.toLowerCase().includes(term);
+    post.style.display = show ? "" : "none";
+    if (show) count++;
+  }
+  document.getElementById("found").textContent = count
+    ? count + (count === 1 ? " article" : " articles")
+    : "No matching articles here. Clear the search or check the full weekly archive.";
 }
-document.querySelectorAll(".filters .pill").forEach(b =>
-  b.addEventListener("click", () => applyFilter(b.dataset.filter, true)));
-window.addEventListener("hashchange", () => applyFilter(location.hash.slice(1), false));
-applyFilter(location.hash.slice(1) || "all", false);
+filters.forEach(b => b.addEventListener("click", () => {
+  const f = b.dataset.filter;
+  history.replaceState(null, "", f === "all" ? location.pathname : "#" + f);
+  applyFilter(f);
+}));
+const refreshFilter = () => applyFilter(location.hash.slice(1));
+search.addEventListener("input", refreshFilter);
+window.addEventListener("hashchange", refreshFilter);
+refreshFilter();
 </script>
 </body>
 </html>
