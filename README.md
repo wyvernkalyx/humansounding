@@ -46,3 +46,21 @@ in `blog/`, keeps the full archive independent of the recent feed, and
 uses article metadata for sitemap dates. The unlisted reader study stays out.
 The homepage, checker, and measurement scripts share `assets/checker.js`.
 Run `node --test scripts/*.test.mjs` for offline regression checks.
+
+### Model research
+
+Run `node scripts/build-models.mjs`, then `node scripts/build-discovery.mjs`
+and `node --test scripts/*.test.mjs`. Both refresh modes regenerate the
+directory, comparisons and profile pages before sitemap discovery. Published
+column dates and exact version mentions supply the reading links. The job
+summary flags matching profiles and potential new releases for source review.
+Generic product mentions cannot identify the August samples.
+
+Edit reviewed rows in `scripts/model-evidence.mjs` and chart definitions in
+`scripts/build-models.mjs`. Keep old observations, units, protocols and
+source links. Add a separate panel when the method changes. The verification
+date records an editorial check of the underlying evidence. Never advance it
+just because a column mentions a version. The August panels use the September
+1 release of rules.json, pinned in scripts/august-sample.json so a new
+checker release cannot silently rewrite historical comparisons. Generated HTML should
+never be edited by hand.

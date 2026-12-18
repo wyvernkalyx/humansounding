@@ -314,6 +314,8 @@ function writeAllFiles(d) {
 if (process.env.LOCAL_TEST === "1") {
   const d = JSON.parse(readFileSync("data.json", "utf8"));
   writeAllFiles(d);
+  const {reportModels} = await import("./build-models.mjs");
+  reportModels(d);
   await import("./build-discovery.mjs");
   process.exit(0);
 }
@@ -365,6 +367,8 @@ const today = new Date().toLocaleDateString("en-US", { year: "numeric", month: "
 const prompt = `You maintain the data behind HumanSounding (humansounding.com), a public dashboard of AI-writing tells with a weekly column for non-technical writers. Below is the current data JSON. Research developments from roughly the last two weeks and return the updated JSON.
 
 Research (use web search, be efficient): GPTZero's AI vocabulary page, new arXiv papers on LLM stylometry/excess vocabulary, Wikipedia:Signs of AI writing changes, EQ-Bench slop score, and tech press on model writing-style changes (new model releases, em-dash/markdown tuning, newly memed tell phrases).
+
+Check for new model versions and follow-up studies of writing habits. When reporting measurements in the column, cite the original source and give the exact version, task, sample size, interface and units when available. Distinguish observations and estimates from counts. Compare releases only under matched conditions. Preserve uncertainty. Never transfer a rate to a successor.
 
 Rules — these are hard constraints:
 - Return ONLY the complete updated JSON object, no commentary, no code fences.
@@ -576,6 +580,8 @@ if (!w.ok) { console.error("Supabase write failed:", w.status, await w.text()); 
 
 // ---------- 7. regenerate committed files (skill, column post, indexes, feed) ----------
 writeAllFiles(clean);
+const {reportModels} = await import("./build-models.mjs");
+reportModels(clean, current);
 await import("./build-discovery.mjs");
 
 console.log("Refresh complete. updated:", clean.updated, "| column:", column.title);

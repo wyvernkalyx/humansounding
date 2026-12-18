@@ -17,13 +17,14 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!nav) return;
   const path = location.pathname;
   const pages = [
-    ["/blog.html", "Research"], ["/trends.html", "Trends"],
+    ["/blog.html", "Research"], ["/models.html", "Models"], ["/trends.html", "Trends"],
     ["/ai-writing-tells.html", "Glossary"], ["/fix-your-ai.html", "Writing tools"],
     ["/about.html", "About"]
   ];
   const research = path.startsWith("/blog/") || /^\/(archive(-\d+)?|changelog)\.html$/.test(path);
   const links = pages.map(([url, name]) => {
     const current = path === url ? ' aria-current="page"' :
+      path.startsWith("/model-") && url === "/models.html" ? ' aria-current="location"' :
       research && url === "/blog.html" ? ' aria-current="location"' : "";
     return '<a href="' + url + '"' + current + '>' + name + '</a>';
   }).join("");

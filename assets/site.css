@@ -192,7 +192,7 @@ html { scroll-padding-top:92px; }
 .nav-toggle { display:none; background:transparent; border:0; cursor:pointer; font-family:inherit; }
 .draft-link,.draft-link:hover { padding:9px 18px; background:var(--btnbg); color:white; font-size:15px; font-weight:700; border-radius:7px; }
 .draft-link:hover { filter:brightness(1.14); }
-@media(max-width:920px) {
+@media(max-width:1020px) {
   #topnav .in.mast { gap:15px; height:64px; padding:0 20px; }
   .nav-toggle { display:block; order:3; padding:10px 0 10px 5px; }
   .draft-link { margin-left:auto; font-size:14px; padding:9px 13px; }
