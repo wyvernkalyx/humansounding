@@ -165,7 +165,7 @@ function page(file,title,description,content,modified=checked) {
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(data)}</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("hs_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch{}</script>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261218">
 <link rel="stylesheet" href="/assets/models.css">
 </head><body>
 <nav id="topnav" aria-label="Site"><div class="in"><a href="/">HumanSounding</a> <a href="/models.html">Models</a> <a href="/blog.html">Research</a> <a href="/checker.html">Check a draft</a></div></nav>
@@ -173,7 +173,7 @@ function page(file,title,description,content,modified=checked) {
 ${content}
 </main>
 <footer class="site"><div class="in"><a href="/about.html">About our research</a><a href="/archive.html">All columns</a><button id="themeBtn" aria-label="Toggle dark mode">◐ Theme</button></div></footer>
-<script src="/assets/site.js"></script>
+<script src="/assets/site.js?v=20261218"></script>
 ${file==="models.html"?'<script src="/assets/models.js"></script>':""}
 </body></html>
 `);

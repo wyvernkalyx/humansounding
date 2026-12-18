@@ -106,7 +106,7 @@ const FOOTER = `<footer class="site">
   </div>
 </footer>
 
-<script src="/assets/site.js"><\/script>`;
+<script src="/assets/site.js?v=20261218"><\/script>`;
 
 // ---------- weekly column post page (blog/<iso>.html) ----------
 function specimenHtml(spec) {
@@ -150,7 +150,7 @@ ${JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headlin
   document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 })();
 </script>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261218">
 <style>
   .band { background: var(--band); border-bottom: 1px solid var(--border); padding: 44px 24px 36px; text-align: center; }
   .band .specimen { font-size: 26px; line-height: 1.6; font-weight: 600; max-width: 860px; margin: 0 auto; color: var(--ink-1); }
