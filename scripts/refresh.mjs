@@ -310,6 +310,17 @@ function writeAllFiles(d) {
   }
 }
 
+// Keep search reporting independent of editorial publication. No private
+// search queries or webmaster credentials belong in public Actions output.
+async function searchHealth() {
+  try {
+    const {reportSeo} = await import("./seo-audit.mjs");
+    await reportSeo();
+  } catch {
+    console.warn("::warning::Search audit incomplete. Re-run node scripts/seo-audit.mjs.");
+  }
+}
+
 // ---------- local test mode: regenerate files from a JSON snapshot, no API ----------
 if (process.env.LOCAL_TEST === "1") {
   const d = JSON.parse(readFileSync("data.json", "utf8"));
@@ -317,6 +328,7 @@ if (process.env.LOCAL_TEST === "1") {
   const {reportModels} = await import("./build-models.mjs");
   reportModels(d);
   await import("./build-discovery.mjs");
+  await searchHealth();
   process.exit(0);
 }
 
@@ -382,7 +394,7 @@ Rules — these are hard constraints:
 - "column": the weekly column, written as a short narrative for casual readers, NOT a changelog. An object:
   - "title": a short, specific headline under 80 characters. Never clickbait.
   - "deck": one sentence under 180 characters summarizing the week.
-  - "paragraphs": 3 or 4 paragraphs of plain narrative prose, each 40-120 words. Explain what changed and why a normal writer should care. Cite sources inline as HTML links (<a href="URL">source name</a>) using only URLs you actually found this run. You may link site pages: /checker.html, /trends.html, /fix-your-ai.html. Plain text otherwise; no other HTML tags, no markdown.
+  - "paragraphs": 3 or 4 paragraphs of plain narrative prose, each 40-120 words. Explain what changed and why a normal writer should care. Cite sources inline as HTML links (<a href="URL">source name</a>) using only URLs you actually found this run. Link a relevant guide only when it helps explain the finding. Available pages include /checker.html, /models.html, /trends.html, /fix-your-ai.html, /make-ai-writing-sound-human.html, /edit-ai-written-email.html, /remove-corporate-jargon.html, /can-ai-detectors-prove-authorship.html, and /chatgpt-vs-claude-vs-gemini-writing.html. Plain text otherwise; no other HTML tags, no markdown.
   - "site_note": one sentence under 180 characters on what changed on the site itself this week (data updates count). If nothing did: "No site changes this week."
   - Quiet-week fallback, used honestly and without padding: if nothing material changed, title the column plainly (e.g. "Quiet week; nothing material changed"), say so in one short paragraph, and spend the remaining 2-3 paragraphs on one existing sourced figure worth understanding. Never manufacture news.
 - "specimen": a short display example for the home page and column header, showing this week's most notable tell in action. An object:
@@ -583,6 +595,7 @@ writeAllFiles(clean);
 const {reportModels} = await import("./build-models.mjs");
 reportModels(clean, current);
 await import("./build-discovery.mjs");
+await searchHealth();
 
 console.log("Refresh complete. updated:", clean.updated, "| column:", column.title);
 console.log("Changed vs previous:", JSON.stringify(clean) === JSON.stringify(current) ? "no changes" : "data updated");

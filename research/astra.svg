@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 364" width="1024" height="364" role="img" aria-labelledby="title desc">
+<title id="title">GPT-6.2 Astra and its predecessor</title><desc id="desc">Estimated em dashes per 1,000 words. Average length fell from 352 to 210 words. Average em dashes per answer fell from 3.19 to 0.70. We divided each dash average by the corresponding word average and multiplied by 1,000. Rounded inputs make these estimates approximate. Artificial Analysis, November 19, 2026 · Reported averages · AA-PersonalityBench uses 900 questions. No matching human answers were available.</desc>
+<rect width="100%" height="100%" fill="#faf9f4"/>
+<g fill="#18382d" font-family="Arial,sans-serif" font-size="20">
+<text x="36" y="44" font-size="18" font-weight="bold">HumanSounding   /   Calculated   /   2026-12-18</text>
+<text x="36" y="92" font-size="29" font-weight="bold">GPT-6.2 Astra and its predecessor</text>
+<text x="36" y="132">Estimated em dashes per 1,000 words</text>
+<text x="36" y="185">Earlier release</text><text x="282" y="185" font-size="16"></text><rect x="446" y="170" width="460.00" height="16" fill="#176048"/><text x="982" y="185" text-anchor="end">9.06</text>
+<text x="36" y="227">GPT-6.2 Astra</text><text x="282" y="227" font-size="16"></text><rect x="446" y="212" width="169.20" height="16" fill="#176048"/><text x="982" y="227" text-anchor="end">3.33</text>
+<text x="36" y="294" font-size="17">Artificial Analysis, November 19, 2026</text>
+<text x="36" y="332" font-size="17">Method and sources at https://humansounding.com/models.html#astra</text></g></svg>

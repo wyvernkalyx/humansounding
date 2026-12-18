@@ -65,12 +65,16 @@ test("structural flags offer no automatic edit, word swaps remain available", ()
 test("a refresh keeps every earlier edition, even outside the recent log", () => {
   const cwd = mkdtempSync(join(tmpdir(), "hs-refresh-"));
   try {
-    for (const path of ["scripts", "blog", "skill", "rules.json", ...readdirSync(".").filter(f=>f.endsWith(".html"))])
+    for (const path of ["scripts", "blog", "skill", "rules.json", "robots.txt", "assets", ...readdirSync(".").filter(f=>f.endsWith(".html"))])
       cpSync(path,join(cwd,path),{recursive:true});
     const iso = "2099-01-05";
     const entry = {slug:iso, iso, week:"January 5, 2099", title:"Test & verify", deck:"An offline test edition.", items:[], paragraphs:["Claude Sonnet 5.5 received a new test."]};
     writeFileSync(join(cwd,"data.json"), JSON.stringify({log:[entry], trends:[], updated:entry.week}));
-    execFileSync(process.execPath,["scripts/refresh.mjs"],{cwd,env:{...process.env, LOCAL_TEST:"1"}});
+    const log = execFileSync(process.execPath,["scripts/refresh.mjs"],{cwd,encoding:"utf8",env:{...process.env, LOCAL_TEST:"1", GITHUB_STEP_SUMMARY:join(cwd,"report.md")}});
+    assert.match(log,/Weekly search health/);
+    assert.match(read(join(cwd,"report.md")),/Weekly search health/);
+    assert.ok(read(join(cwd,"blog.html")).includes('href="/edit-ai-written-email.html"'));
+    assert.equal(read(join(cwd,"research/comparisons.json")),read("research/comparisons.json"));
     const sitemap = read(join(cwd,"sitemap.xml"));
     const updated = read(join(cwd,"model-claude-sonnet-5-5.html"));
     assert.ok(updated.includes("/blog/"+iso+".html"));

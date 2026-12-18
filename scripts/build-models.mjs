@@ -1,5 +1,6 @@
 // Build from the repository root, including after each new column.
 import {readFileSync, readdirSync, writeFileSync, appendFileSync} from "node:fs";
+import {downloads} from "./research-downloads.mjs";
 import {checked, trueStandard, freeburg, analysis, recap, claude, pairs, essays, answers, guidance} from "./model-evidence.mjs";
 
 const read = path => readFileSync(path,"utf8");
@@ -44,7 +45,7 @@ ${paired?'<p class="legend">Upper bar · Standard prompt &nbsp; / &nbsp; Lower b
 ${bars}
 <p class="source">${source}</p>
 </section>`;
-  panels.push({id,title,panel});
+  panels.push({id,title,panel,metric,method,source,label,rows});
   return panel;
 }
 const ts = `<a href="${trueStandard}">TrueStandard, November 20, 2026</a>. Each model wrote 105 drafts from 35 prompts across seven genres. The researchers requested about 300 words and left the style open. This study has no human sample.`;
@@ -166,7 +167,7 @@ function page(file,title,description,content,modified=checked) {
 <script type="application/ld+json">${JSON.stringify(data)}</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("hs_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch{}</script>
 <link rel="stylesheet" href="/assets/site.css?v=20261218">
-<link rel="stylesheet" href="/assets/models.css">
+<link rel="stylesheet" href="/assets/models.css${file==="models.html"?"?v=4":""}">
 </head><body>
 <nav id="topnav" aria-label="Site"><div class="in"><a href="/">HumanSounding</a> <a href="/models.html">Models</a> <a href="/blog.html">Research</a> <a href="/checker.html">Check a draft</a></div></nav>
 <main class="atlas">
@@ -174,7 +175,7 @@ ${content}
 </main>
 <footer class="site"><div class="in"><a href="/about.html">About our research</a><a href="/archive.html">All columns</a><button id="themeBtn" aria-label="Toggle dark mode">◐ Theme</button></div></footer>
 <script src="/assets/site.js?v=20261218"></script>
-${file==="models.html"?'<script src="/assets/models.js"></script>':""}
+${file==="models.html"?'<script src="/assets/models.js?v=4"></script>':""}
 </body></html>
 `);
 }
@@ -203,18 +204,23 @@ ${related?`<h2>Weekly columns mentioning ${name}</h2><p>${related}</p>`:""}
 }
 const family = name=>name.startsWith("GPT")||name==="ChatGPT"?"OpenAI":name.split(" ")[0];
 const families = [...new Set(entries.map(([name])=>family(name)))];
+downloads(panels);
 const directory = families.map(f=>`<section><h3>${f}</h3>${entries.filter(([n])=>family(n)===f).map(([n])=>link(n)).join("\n")}</section>`).join("\n");
 page("models.html","Compare AI writing habits by model and version",
   "Explore Claude, GPT, Gemini, Llama and DeepSeek writing samples. Compare punctuation, vocabulary and sentence patterns within the same study.",
   `<div class="eyebrow">Research library · ${entries.length} profiles</div>
 <h1>How do AI models write?</h1>
 <p class="lead">Sonnet 5 used an em dash about once every 87 words. Sonnet 5.5 wrote 32,831 words without one. Both answered the same prompts.</p>
-<p><a href="#directory">Find a model ↓</a> &nbsp; <a href="#evidence">How to read the evidence</a></p>
+<p><a href="#directory">Find a model ↓</a> &nbsp; <a href="#evidence">How to read the evidence</a> &nbsp; <a href="#downloads">Download data</a></p>
 <div class="columns">
 <div>
 <label hidden id="chooser">Choose a comparison
 <select>${panels.map(p=>`<option value="${p.id}">${p.title}</option>`).join("")}</select></label>
-<div id="studies" aria-live="polite">${panels.map(p=>p.panel).join("\n")}</div>
+<div id="studies" aria-live="polite">${panels.map(p=>p.panel.replace("</section>",`<div class="share">
+<a href="/models.html#${p.id}">Chart link</a>
+<button type="button" hidden data-copy="${p.id}">Copy link</button>
+<a href="/research/${p.id}.svg" download>Download chart (SVG)</a>
+<span role="status"></span></div></section>`)).join("\n")}</div>
 </div>
 <aside><span class="eyebrow">Reading the chart</span>
 <h2>Compare like with like</h2>
@@ -224,6 +230,12 @@ page("models.html","Compare AI writing habits by model and version",
 <hr>${badge("Superseded")}
 <p>Our August description of frequent em dashes as a Claude habit was too broad. We tested Opus 5. The <a href="/blog/every-tell-belongs-to-one-model.html">original study and dated note</a> explain the correction.</p>
 </aside></div>
+<div class="dataset" id="downloads">
+<div><h2>Download the comparison data</h2>
+<p>Each row includes the unit, method, and source. Compare rows with the same comparison ID. Keep the prompt condition with each essay result. When citing a chart, link to the original research and the chart.</p></div>
+<div><a download href="/research/comparisons.csv">Download CSV</a>
+<a download href="/research/comparisons.json">Download JSON</a></div></div>
+<p>Choosing a model? <a href="/chatgpt-vs-claude-vs-gemini-writing.html">Compare ChatGPT, Claude, and Gemini on an email you could send</a>.</p>
 <h2 id="directory">Find a model</h2>
 <div class="directory">${directory}</div>
 <h2 id="evidence">How to read the evidence</h2>

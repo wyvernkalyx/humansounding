@@ -64,3 +64,33 @@ just because a column mentions a version. The August panels use the September
 1 release of rules.json, pinned in scripts/august-sample.json so a new
 checker release cannot silently rewrite historical comparisons. Generated HTML should
 never be edited by hand.
+
+### Search health and research exports
+
+The weekly refresh rebuilds the 13 comparison graphics and CSV and JSON files
+from the same study groups as models.html. Use the comparison ID, unit and
+condition together. An earlier release in one pair is specific to that pair.
+Use the chart link to cite the method. Reported rates are rounded for display.
+
+Run `node scripts/seo-audit.mjs` from a full checkout. Both refresh modes run
+this audit after sitemap discovery. The Actions summary lists broken internal
+links, missing assets and anchors, orphan pages, duplicate metadata, sitemap
+gaps, excluded pages, and invalid JSON-LD. The research review covers source
+changes. External references are counted locally without contacting those sites.
+Run `node --test scripts/*.test.mjs` for offline checks.
+
+Keep private search data out of the public repository and CI. The Monday
+review can use authorized dashboards. For a private API report, run
+`node scripts/search-performance.mjs` outside Actions with a short-lived
+GSC_ACCESS_TOKEN scoped to webmasters.readonly and/or a BING_WEBMASTER_KEY
+from your credential manager. GSC_PROPERTY defaults to the HTTPS URL prefix
+and also accepts sc-domain:humansounding.com. Never commit credentials or
+report output. Use only a property already verified for your account.
+
+The report compares two seven-day periods ending four days before the run,
+shows coverage, and samples queries with ten or more impressions. Review
+zero-click queries and positions 4 through 15 as leads. Check the landing
+page and query intent before editing. Missing days, anonymized queries and
+provider limits can affect coverage. Google URL inspection is separate from
+performance. Use Bing Webmaster Tools for Bing indexing. Keep the two
+providers separate. A sitemap entry does not establish index coverage.

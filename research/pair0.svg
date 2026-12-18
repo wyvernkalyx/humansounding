@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 364" width="1024" height="364" role="img" aria-labelledby="title desc">
+<title id="title">GPT-6.2 Astra and Gemini 4 Carbon</title><desc id="desc">Em dashes per 1,000 words. The researchers used the providers’ APIs at low reasoning effort. Models spent different amounts of time reasoning. Compare these two models only within this test. TrueStandard, November 20, 2026. Each model wrote 105 drafts from 35 prompts across seven genres. The researchers requested about 300 words and left the style open. This study has no human sample.</desc>
+<rect width="100%" height="100%" fill="#faf9f4"/>
+<g fill="#18382d" font-family="Arial,sans-serif" font-size="20">
+<text x="36" y="44" font-size="18" font-weight="bold">HumanSounding   /   Independently measured   /   2026-12-18</text>
+<text x="36" y="92" font-size="29" font-weight="bold">GPT-6.2 Astra and Gemini 4 Carbon</text>
+<text x="36" y="132">Em dashes per 1,000 words</text>
+<text x="36" y="185">GPT-6.2 Astra</text><text x="282" y="185" font-size="16"></text><rect x="446" y="170" width="56.44" height="16" fill="#176048"/><text x="982" y="185" text-anchor="end">0.53</text>
+<text x="36" y="227">Gemini 4 Carbon</text><text x="282" y="227" font-size="16"></text><rect x="446" y="212" width="460.00" height="16" fill="#176048"/><text x="982" y="227" text-anchor="end">4.32</text>
+<text x="36" y="294" font-size="17">TrueStandard, November 20, 2026</text>
+<text x="36" y="332" font-size="17">Method and sources at https://humansounding.com/models.html#pair0</text></g></svg>

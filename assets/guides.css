@@ -1,0 +1,13 @@
+main.guide { max-width:760px;margin:auto;padding:clamp(32px,5vw,64px) 24px;color:var(--ink-2);overflow-wrap:anywhere }
+.guide :is(h1,h2,strong) { color:var(--ink-1) }
+.guide time { font-variant-numeric:tabular-nums }
+.guide.reading time + p { font-size:21px;line-height:1.55;margin-block:30px }
+.guide blockquote { margin:24px 0;padding:18px 24px;background:var(--accent-soft);border-left:4px solid var(--accent);font-size:18px;color:var(--ink-1) }
+.guide .example { background:var(--surface-1);padding:24px;border:1px solid var(--border);border-radius:12px }
+.guide .example p { margin:4px 0 20px }
+.guide .example p:last-child { margin-bottom:0 }
+.guide .example strong { color:var(--accent-deep) }
+.guide nav { display:grid;gap:8px;padding:28px 0;border-top:1px solid var(--baseline);margin-top:38px }
+.guide nav a { font:normal 26px/1.25 var(--serif) }
+.guide h2 { scroll-margin-top:100px }
+@media(max-width:600px){main.guide { padding-inline:18px }.guide .example { padding:16px }}

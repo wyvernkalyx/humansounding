@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 364" width="1024" height="364" role="img" aria-labelledby="title desc">
+<title id="title">Fable 5.1 and Fable 5.2</title><desc id="desc">Em dashes per answer. Artificial Analysis reported 43% shorter answers from Fable 5.2. It counted about one dash every twenty answers, or 0.05 per answer. Length affects the count. This chart uses answers as the denominator. Artificial Analysis, November 16, 2026 · AA-PersonalityBench uses 900 prompts. No human reference. Keep these results separate from the Claude Code drafts.</desc>
+<rect width="100%" height="100%" fill="#faf9f4"/>
+<g fill="#18382d" font-family="Arial,sans-serif" font-size="20">
+<text x="36" y="44" font-size="18" font-weight="bold">HumanSounding   /   Independently measured   /   2026-12-18</text>
+<text x="36" y="92" font-size="29" font-weight="bold">Fable 5.1 and Fable 5.2</text>
+<text x="36" y="132">Em dashes per answer</text>
+<text x="36" y="185">Claude Fable 5.1</text><text x="282" y="185" font-size="16"></text><rect x="446" y="170" width="460.00" height="16" fill="#176048"/><text x="982" y="185" text-anchor="end">6.40</text>
+<text x="36" y="227">Claude Fable 5.2</text><text x="282" y="227" font-size="16"></text><rect x="446" y="212" width="3.59" height="16" fill="#176048"/><text x="982" y="227" text-anchor="end">0.05</text>
+<text x="36" y="294" font-size="17">Artificial Analysis, November 16, 2026</text>
+<text x="36" y="332" font-size="17">Method and sources at https://humansounding.com/models.html#fable</text></g></svg>

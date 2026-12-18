@@ -14,6 +14,19 @@
       label.scrollIntoView();
     } else if (!location.hash) display(panels[0].id);
   }
+  for(const button of document.querySelectorAll("[data-copy]")) {
+    if (!navigator.clipboard?.writeText) continue;
+    button.hidden=false;
+    button.addEventListener("click",async () => {
+      const status=button.parentElement.querySelector('[role="status"]');
+      try {
+        await navigator.clipboard.writeText(new URL("/models.html#"+button.dataset.copy,location.origin).href);
+        status.textContent="Link copied";
+      } catch {
+        status.textContent="Use the chart link to copy its address.";
+      }
+    });
+  }
   label.hidden = false;
   display(panels[0].id);
   fromLink();

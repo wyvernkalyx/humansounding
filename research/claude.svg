@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 448" width="1024" height="448" role="img" aria-labelledby="title desc">
+<title id="title">Claude through Claude Code</title><desc id="desc">Em dashes per 1,000 words. Claude Code added its own instructions. The four models ran on the same day. The study did not test the Claude app or API. TrueStandard, November 20, 2026. Each model wrote 105 drafts from 35 prompts across seven genres. The researchers requested about 300 words and left the style open. This study has no human sample.</desc>
+<rect width="100%" height="100%" fill="#faf9f4"/>
+<g fill="#18382d" font-family="Arial,sans-serif" font-size="20">
+<text x="36" y="44" font-size="18" font-weight="bold">HumanSounding   /   Independently measured   /   2026-12-18</text>
+<text x="36" y="92" font-size="29" font-weight="bold">Claude through Claude Code</text>
+<text x="36" y="132">Em dashes per 1,000 words</text>
+<text x="36" y="185">Claude Sonnet 5</text><text x="282" y="185" font-size="16"></text><rect x="446" y="170" width="460.00" height="16" fill="#176048"/><text x="982" y="185" text-anchor="end">11.46</text>
+<text x="36" y="227">Claude Fable 5.2</text><text x="282" y="227" font-size="16"></text><rect x="446" y="212" width="12.04" height="16" fill="#176048"/><text x="982" y="227" text-anchor="end">0.30</text>
+<text x="36" y="269">Claude Opus 5.5</text><text x="282" y="269" font-size="16"></text><rect x="446" y="254" width="4.82" height="16" fill="#176048"/><text x="982" y="269" text-anchor="end">0.12</text>
+<text x="36" y="311">Claude Sonnet 5.5</text><text x="282" y="311" font-size="16"></text><rect x="446" y="296" width="0.00" height="16" fill="#176048"/><text x="982" y="311" text-anchor="end">0.00</text>
+<text x="36" y="378" font-size="17">TrueStandard, November 20, 2026</text>
+<text x="36" y="416" font-size="17">Method and sources at https://humansounding.com/models.html#claude</text></g></svg>
