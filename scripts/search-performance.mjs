@@ -36,7 +36,7 @@ async function json(url,options={}) {
   if(!r.ok) throw Error("Provider unavailable");
   return r.json();
 }
-async function google(windows,env) {
+export async function google(windows,env) {
   if(!env.GSC_ACCESS_TOKEN) return {status:"No Google access token"};
   const siteUrl=env.GSC_PROPERTY||site;
   if(![site,"sc-domain:humansounding.com"].includes(siteUrl)) throw Error("Wrong property");
@@ -44,18 +44,18 @@ async function google(windows,env) {
   const query=(period,dimensions)=>post("https://www.googleapis.com/webmasters/v3/sites/"+encodeURIComponent(siteUrl)+"/searchAnalytics/query",{...period,type:"web",dataState:"final",dimensions,rowLimit:2500});
   const reports=await Promise.all(windows.map(async period=>{
     const [days,queries,urls]=await Promise.all([query(period,["date"]),query(period,["query"]),query(period,["page"])]);
-    return {...period,daysReturned:days.rows?.length||0,metrics:summarize(days.rows),queries:opportunities(queries.rows),topPages:urls.rows?.slice(0,10)||[]};
+    return {...period,daysReturned:days.rows?.length||0,metrics:summarize(days.rows),queries:opportunities(queries.rows),topQueries:queries.rows?.slice(0,10)||[],topPages:urls.rows?.slice(0,10)||[]};
   }));
   const inspection=[];
   const urls=[...readFileSync("sitemap.xml","utf8").matchAll(/<loc>(https:\/\/humansounding\.com\/[^<]*)<\/loc>/g)].map(m=>m[1]);
-  for(const inspectionUrl of urls){
+  for(const inspectionUrl of urls.slice(0,150)){
     try {
       const result=await post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",{inspectionUrl,siteUrl});
       const status=result.inspectionResult.indexStatusResult;
       inspection.push({inspectionUrl,verdict:status.verdict,coverage:status.coverageState});
     } catch { inspection.push({inspectionUrl,error:"Inspection incomplete"}); break; }
   }
-  return {scope:"Google web, final data, Pacific dates",reports,inspection};
+  return {scope:"Google web, final data, Pacific dates",reports,inspection,requested:urls.length};
 }
 export function bingDate(s) {
   const match=/^\/Date\((\d+)([+-]\d{2})?(\d{2})?\)\/$/.exec(s);

@@ -79,7 +79,7 @@ gaps, excluded pages, and invalid JSON-LD. The research review covers source
 changes. External references are counted locally without contacting those sites.
 Run `node --test scripts/*.test.mjs` for offline checks.
 
-Keep private search data out of the public repository and CI. The Monday
+Keep private search data out of the public repository and CI logs. The Monday
 review can use authorized dashboards. For a private API report, run
 `node scripts/search-performance.mjs` outside Actions with a short-lived
 GSC_ACCESS_TOKEN scoped to webmasters.readonly and/or a BING_WEBMASTER_KEY
@@ -94,3 +94,38 @@ page and query intent before editing. Missing days, anonymized queries and
 provider limits can affect coverage. Google URL inspection is separate from
 performance. Use Bing Webmaster Tools for Bing indexing. Keep the two
 providers separate. A sitemap entry does not establish index coverage.
+
+### Private Monday Search Console report
+
+The search-console job runs after the weekly job, even if editorial research
+fails. It reads the initiating commit's sitemap. Manual dispatch with
+search_only checked skips paid research and publishing. Until GSC_PROVIDER is
+set the scheduled job skips reporting. Errors never print Google responses.
+No report goes into Pages, an Actions artifact, or the research model.
+
+One-time setup for the property owner:
+
+1. In a fresh dedicated Google Cloud project, run
+   `bash scripts/setup-gsc.sh YOUR_PROJECT_ID` in Google Cloud Shell from a
+   reviewed checkout. It enables the APIs and creates a service account
+   with no project role. Its dedicated identity pool trusts this repository's
+   Monday workflow and manual runs on main only. Keep this pool exclusive.
+   Never generate or upload a service account key.
+2. In Search Console settings, add the printed service account email as a
+   restricted user on humansounding.com. The job prefers the HTTPS prefix
+   and falls back to the domain. Set the optional GSC_PROPERTY variable to
+   the exact property to force one. Inspection may be incomplete with
+   restricted permission. The report flags gaps without escalating access.
+3. Use a new private Google spreadsheet with general access Restricted.
+   Share only this empty report workbook with the service account as Editor.
+   Reserve tabs named GSC YYYY-MM-DD for reports. Reruns replace columns
+   A through G on that week's generated tab. Keep personal notes elsewhere.
+4. In GitHub Settings > Secrets and variables > Actions put the spreadsheet ID
+   (between /d/ and /edit) in the repository secret GSC_SHEET_ID. Add
+   GSC_SERVICE_ACCOUNT and then GSC_PROVIDER as repository variables using
+   the printed values. Allow time for IAM changes to propagate.
+5. In Actions > Weekly trend refresh > Run workflow on main select search_only.
+   Check the private tab for reported dates, missing days and inspection
+   coverage (up to 150 URLs). Protect write access to main. To disconnect,
+   remove the provider variable and revoke the service account's access
+   to the sheet, property and workload identity pool.

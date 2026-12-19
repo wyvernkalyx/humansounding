@@ -3,7 +3,12 @@ name: Weekly trend refresh
 on:
   schedule:
     - cron: "0 12 * * 1"   # Mondays 12:00 UTC (~8am ET)
-  workflow_dispatch: {}     # allows manual "Run workflow" button for testing
+  workflow_dispatch:
+    inputs:
+      search_only:
+        description: "Run only the private Search Console report"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -14,6 +19,7 @@ concurrency:
 
 jobs:
   refresh:
+    if: ${{ !inputs.search_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -82,3 +88,45 @@ jobs:
           git add -A
           git commit -m "Weekly refresh: trend data, trending.txt, skill package" || echo "nothing to commit"
           git push || echo "nothing to push"
+
+  search-console:
+    name: Private Google Search Console report
+    needs: refresh
+    if: >-
+      ${{ !cancelled() && github.repository == 'wyvernkalyx/humansounding' &&
+          github.ref == 'refs/heads/main' &&
+          (inputs.search_only || vars.GSC_PROVIDER != '') }}
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check private report configuration
+        env:
+          SHEET: ${{ secrets.GSC_SHEET_ID }}
+          PROVIDER: ${{ vars.GSC_PROVIDER }}
+          ACCOUNT: ${{ vars.GSC_SERVICE_ACCOUNT }}
+        run: |
+          if [[ -z "$SHEET" || -z "$PROVIDER" || -z "$ACCOUNT" ]]; then
+            echo "::error::Complete the Search Console setup in the README."
+            exit 1
+          fi
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          workload_identity_provider: ${{ vars.GSC_PROVIDER }}
+          service_account: ${{ vars.GSC_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: 'https://www.googleapis.com/auth/webmasters.readonly,https://www.googleapis.com/auth/spreadsheets'
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Write private weekly report
+        env:
+          GSC_SHEET_ID: ${{ secrets.GSC_SHEET_ID }}
+          GSC_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
+        run: node scripts/gsc-weekly.mjs
