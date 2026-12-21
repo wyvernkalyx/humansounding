@@ -68,14 +68,13 @@ Evidence: hypothesis about training dynamics, not a frequency finding. Measured 
 Evidence for 15 (second half), 17 and 18, and the sentence-level half of 5: a single observed case, not a frequency finding. On 2026-09-25 an in-document AI detector (almost certainly Grammarly's, running in Google Docs) flagged the first two body paragraphs of an offboarding draft: a generic institutional opener with an imperative run and a wry aside, and an invented salesperson vignette ending on a stinger. The next paragraph, a first-person account naming Microsoft Cloud App Security, a USB DLP policy and a call to HR, was not flagged. Gregg agreed by eye with every flag. The detector does not report its features, so which of these patterns it actually weighed is inference. The rules stand on the reader's reaction, not on the detector.
 
 <!-- TRENDING:START -->
-## Trending tells right now (auto-updated December 14, 2026)
+## Trending tells right now (auto-updated December 21, 2026)
 
 This section is data, refreshed weekly from sourced research at humansounding.com. Check drafts against these patterns with the same force as Tier 1.
 
 - "this matters" / "why X matters" significance statements: Graphite: "this matters" is 116x the human rate in Opus 5.5 text, "why X matters" 92x, "looking ahead the" 40x; "dependable" 23x per TechCrunch and Inc., 26x per Gizmodo (Graphite, Oct 2026)
 - corrective framing ("not simply X", "rather than relying on X"): Graphite: over 100x the human rate in GPT-6 Astra text; "does not establish" runs 275x more common than in Claude, with hedges like "may provide" (TechCrunch, Gizmodo, Oct 2026)
 - "not just X, but Y": Wikipedia names it negative parallelism; EQ-Bench weights it 25% of Slop Score; "rather than" ran 0.99 per 1,000 words in 2026 NLP papers vs 0.13 in 2019 (Zamaraeva et al., arXiv, Oct 2026; EQ-Bench; Wikipedia)
-- Hassid's post-em-dash tics (contrast openers, mirrored triads): A widely shared file of nine writing habits is circulating as the internet's next em-dash-style tell, posted after models were tuned to avoid the dash itself (Ruben Hassid via X, Aug 2026)
 - vague indirect abstraction ("widely associated with" instead of a defined relationship): Wikipedia's guide now lists vague expressions of connection or association among the most common signs of newly AI-generated text on the site, beside Markdown and canned media-coverage emphasis (Wikipedia, Oct 2026)
 - light punctuation / long, comma-light sentences: The Economist's 1.2m-word comparison of ChatGPT, Claude, Gemini, and Grok found AI text uses fewer commas, semicolons and parentheses than humans, with longer sentences and overuse of "and" (The Economist, Aug 2026)
 - underscore: ~30% of 2025 PMC papers use it, vs ~3% in 2022; Wikipedia's guide notes Grok continues to overuse it as of 2026 (Wikipedia, Aug 2026)

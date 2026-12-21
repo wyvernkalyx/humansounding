@@ -5,6 +5,13 @@
   <description>The weekly column on AI's accent: what's rising, what's fading, and what changed in the machine vernacular.</description>
   <language>en-us</language>
   <item>
+    <title>GPT-6.3 Astra Used 8 Semicolons in 400 Stories; 6.2 Used 977</title>
+    <link>https://humansounding.com/blog/2026-12-21.html</link>
+    <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-12-21</guid>
+    <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+    <description>A creative-writing benchmark found the new model writes far shorter paragraphs and almost no semicolons, alongside a very small rise in its quality score.</description>
+  </item>
+  <item>
     <title>GPT-6.3 Astra Fixes Much of 6.2's Writing but Stays Very Brief</title>
     <link>https://humansounding.com/blog/2026-12-14.html</link>
     <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-12-14</guid>
@@ -89,13 +96,6 @@
     <description>Graphite's study of 13,000 AI tells says the em dash is nearly gone from top models, and that new habits like announcing importance are filling the gap.</description>
   </item>
   <item>
-    <title>GPT-6 Astra Brings Bullets Back, Even as ChatGPT Cuts Them</title>
-    <link>https://humansounding.com/blog/2026-09-21.html</link>
-    <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-09-21</guid>
-    <pubDate>Mon, 21 Sep 2026 12:00:00 GMT</pubDate>
-    <description>OpenAI's own docs admit its newest flagship model defaults to bulleted, Markdown-heavy answers, undoing a plainer-prose fix from weeks earlier.</description>
-  </item>
-  <item>
     <title>Why do AI-writing checkers miss the most obvious AI writing?</title>
     <link>https://humansounding.com/blog/why-ai-checkers-miss-ai-writing.html</link>
     <guid isPermaLink="true">https://humansounding.com/blog/why-ai-checkers-miss-ai-writing.html</guid>
@@ -121,7 +121,7 @@
     <link>https://humansounding.com/blog/every-tell-belongs-to-one-model.html</link>
     <guid isPermaLink="true">https://humansounding.com/blog/every-tell-belongs-to-one-model.html</guid>
     <pubDate>Thu, 27 Aug 2026 12:00:00 GMT</pubDate>
-    <description>160 documents, four models, one pre-ChatGPT human baseline. Em dashes are a Claude habit, the delve vocabulary is a Gemini habit, and no rule describes AI writing in general.</description>
+    <description>In 160 documents from four models, Claude Opus 5 stood out for em dashes. How much did the gap shrink when I changed the human comparison?</description>
   </item>
   <item>
     <title>I had an AI build a website that catches AI writing</title>
