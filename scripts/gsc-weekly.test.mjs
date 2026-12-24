@@ -41,6 +41,7 @@ test("weekly report writes literal query data and a single dated tab",async t=>{
   assert.ok(cells.includes('"stringValue":"=private"'));
   assert.doesNotMatch(cells,/formulaValue|fake-token/);
   assert.match(cells,/Week over week/);
+  assert.match(cells,/Growth experiment/);
 });
 test("rerun reuses tab and preserves analytics if inspection is unavailable",async t=>{
   const writes=mock(t,{existing:true,blocked:true});

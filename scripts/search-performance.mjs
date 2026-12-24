@@ -7,6 +7,31 @@ export function periods(today=new Intl.DateTimeFormat("sv-SE",{timeZone:"America
   // Allow three complete days for processing. Never fill a missing day with zeros.
   return [4,11].map(n=>({startDate:shift(today,-n-6),endDate:shift(today,-n)}));
 }
+// Fixed launch cohort; the release day is excluded. A partial post-launch
+// period is shown as such, never compared as though it were a full 28 days.
+export const growthCohort = [
+  "why-does-chatgpt-say-not-just.html", "why-does-ai-use-rule-of-three.html",
+  "for-teachers-and-editors.html", "words-ai-overuses.html",
+  "why-does-ai-writing-sound-like-ai.html", "make-ai-writing-sound-human.html",
+  "edit-ai-written-email.html", "why-does-ai-use-em-dashes.html"
+];
+export function growthPeriods(lastFinalDate) {
+  const baseline={label:"Baseline (28 days)",startDate:"2026-11-26",endDate:"2026-12-23"};
+  const post={label:"After launch (28 days)",startDate:"2026-12-25",endDate:"2027-01-21"};
+  const windows=[];
+  if(lastFinalDate>=baseline.endDate) windows.push(baseline);
+  if(lastFinalDate>=post.startDate) windows.push(lastFinalDate>=post.endDate?post:
+    {...post,label:"After launch (partial)",endDate:lastFinalDate});
+  return windows;
+}
+export function cohortRows(window,dayRows,pageRows) {
+  const expectedDays=Math.round((Date.parse(window.endDate)-Date.parse(window.startDate))/86400000)+1;
+  const returnedDays=new Set((dayRows||[]).map(r=>r.keys?.[0]).filter(d=>d>=window.startDate&&d<=window.endDate)).size;
+  return {...window,expectedDays,returnedDays,metrics:summarize(dayRows),pages:growthCohort.map(path=>{
+    const matches=(pageRows||[]).filter(r=>r.keys?.[0]===site+path);
+    return {path,metrics:summarize(matches)};
+  })};
+}
 export function summarize(rows) {
   if(!rows?.length) return null;
   let clicks=0,impressions=0,weighted=0;
@@ -46,6 +71,13 @@ export async function google(windows,env) {
     const [days,queries,urls]=await Promise.all([query(period,["date"]),query(period,["query"]),query(period,["page"])]);
     return {...period,daysReturned:days.rows?.length||0,metrics:summarize(days.rows),queries:opportunities(queries.rows),topQueries:queries.rows?.slice(0,10)||[],topPages:urls.rows?.slice(0,10)||[]};
   }));
+  // Read the fixed campaign windows only in the existing private report.
+  // Analytics may omit rows: absent page data or days are not invented zeros.
+  const growth=await Promise.all(growthPeriods(windows[0].endDate).map(async period=>{
+    const {label,...dates}=period;
+    const [days,pages]=await Promise.all([query(dates,["date"]),query(dates,["page"])]);
+    return cohortRows(period,days.rows,pages.rows);
+  }));
   const inspection=[];
   const urls=[...readFileSync("sitemap.xml","utf8").matchAll(/<loc>(https:\/\/humansounding\.com\/[^<]*)<\/loc>/g)].map(m=>m[1]);
   for(const inspectionUrl of urls.slice(0,150)){
@@ -55,7 +87,7 @@ export async function google(windows,env) {
       inspection.push({inspectionUrl,verdict:status.verdict,coverage:status.coverageState});
     } catch { inspection.push({inspectionUrl,error:"Inspection incomplete"}); break; }
   }
-  return {scope:"Google web, final data, Pacific dates",reports,inspection,requested:urls.length};
+  return {scope:"Google web, final data, Pacific dates",reports,growth,inspection,requested:urls.length};
 }
 export function bingDate(s) {
   const match=/^\/Date\((\d+)([+-]\d{2})?(\d{2})?\)\/$/.exec(s);

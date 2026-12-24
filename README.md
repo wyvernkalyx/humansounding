@@ -129,3 +129,46 @@ One-time setup for the property owner:
    coverage (up to 150 URLs). Protect write access to main. To disconnect,
    remove the provider variable and revoke the service account's access
    to the sheet, property and workload identity pool.
+
+### Audience growth experiment (December 24, 2026)
+
+The goal is to help more writers find the existing research and practical
+editing tools. Do not equate traffic with accuracy or make claims that a
+pattern detects AI. No paid advertising, new model-generation experiment,
+browser extension or detector feature is part of this phase.
+
+- **Launch:** two focused guides (contrast sentences and three-part lists),
+  a teacher/editor resource, and practical additions to existing guides.
+  Use the linked chart, its source and limitations, and the illustrative
+  before/after card. Avoid creating overlapping pages for the same intent.
+- **Discovery:** verify canonical URLs and local links with the SEO audit.
+  Review indexing and query/page rows in the owner's private Search Console.
+  A sitemap or a passing local audit does not prove Google indexed a page.
+- **Distribution pilot:** prepare one chart plus one useful edit each Monday.
+  Share manually on a small number of relevant channels only with owner
+  approval, use source links and optional campaign tags, and record which
+  framing was used. Do not mass-post or solicit backlinks.
+- **Measurement:** the private weekly GSC report tracks the eight launch
+  and comparison pages over November 26–December 23 (baseline) and December
+  25–January 21 (first full post-release 28-day period). Exclude launch day.
+  Partial windows are labeled and never treated as 28-day results. Missing
+  page rows or dates are unknown, not zeros. Use property totals separately:
+  page-level impressions can count more than one result from the same site.
+  No query or performance data belongs in this public repository.
+- **Review each Monday:** check coverage for these eight pages; distinguish
+  unindexed URLs from indexed pages with low impressions. Check high-impression
+  and low-click queries for intent and snippets. If impressions are low, test
+  relevant outreach or improve distinctive examples, not dozens of tiny
+  keyword pages. If impressions increase without clicks, review result titles
+  and descriptions; if clicks increase, verify the landing page delivers the
+  promised answer. Log changes and dates privately.
+- **January review:** compare complete equal-length windows once final data
+  is available, and also inspect non-brand queries and referral channels.
+  New guide URLs had no pre-launch history: evaluate them separately from
+  established comparison pages. Treat changes as observational; seasonality,
+  model news and indexing delays affect the results. Continue, revise or
+  discontinue based on evidence rather than a guaranteed traffic target.
+
+The report requires the approved Search Console integration documented
+above. Until configured, use the owner's exports and private notes. No
+automated social publishing is connected to the weekly research refresh.

@@ -11,3 +11,8 @@ main.guide { max-width:760px;margin:auto;padding:clamp(32px,5vw,64px) 24px;color
 .guide nav a { font:normal 26px/1.25 var(--serif) }
 .guide h2 { scroll-margin-top:100px }
 @media(max-width:600px){main.guide { padding-inline:18px }.guide .example { padding:16px }}
+
+.guide .share-figure { margin:24px 0; }
+.guide .share-figure img { display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px }
+.guide .share-figure figcaption { margin-top:8px;font-size:.9rem;color:var(--ink-2) }
+.guide .takeaway-note { font-size:14px;line-height:1.5;color:var(--ink-muted) }

@@ -31,6 +31,15 @@ export function reportRows(property,result) {
     for(const q of r.queries) summary.push([q.query,"",q.clicks,q.impressions,q.ctrPercent??"",q.position??"",q.review]);
     if(!r.queries.length)summary.push(["No qualifying rows returned"]);
   }
+  summary.push([],["Growth experiment","Launch December 24, 2026. Missing rows are not zeros."]);
+  for(const g of result.growth||[]) {
+    summary.push([g.label,g.startDate,g.endDate,"Days returned",g.returnedDays,"Expected",g.expectedDays],
+      ["Landing page","","Clicks","Impressions","CTR (%)","Mean position","Coverage"]);
+    const cells=m=>["clicks","impressions","ctrPercent","position"].map(k=>m?.[k]??"Unavailable");
+    summary.push(["Property total","",...cells(g.metrics),g.returnedDays===g.expectedDays?"All dates returned":"Partial dates"]);
+    for(const p of g.pages) summary.push(["https://humansounding.com/"+p.path,"",...cells(p.metrics),p.metrics?"Page row returned":"No page row returned"]);
+  }
+  if(!result.growth?.length) summary.push(["No completed baseline or post-launch date available yet"]);
   summary.push([],["URL inspection at run time","Sitemap URLs",requested,"Inspected",completed.length,"Pass",completed.filter(x=>x.verdict==="PASS").length],
     ["URL","Verdict","Coverage"]);
   for(const x of inspection)summary.push([x.inspectionUrl,x.verdict||"Unavailable",x.coverage||x.error||""]);

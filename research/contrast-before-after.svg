@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-labelledby="title desc">
+<title id="title">The hallway test: a contrast sentence</title>
+<desc id="desc">Before: It's not just a training session, it's an opportunity to build a more connected team. After: The training session gives new team members a chance to meet their colleagues. An illustrative edit assuming the purpose was introductions. Keep contrasts that clarify actual differences.</desc>
+<rect width="1080" height="1080" fill="#faf9f4"/>
+<g font-family="Arial, sans-serif" fill="#18382d">
+<text x="64" y="85" font-size="31" font-weight="bold">HumanSounding</text>
+<text x="64" y="160" font-size="55" font-weight="bold">The hallway test</text>
+<text x="64" y="220" font-size="32">When a contrast adds no useful difference</text>
+<rect x="64" y="270" width="952" height="276" rx="16" fill="#f8ecd7" stroke="#c9a46c" stroke-width="2"/>
+<text x="96" y="327" font-size="26" font-weight="bold" fill="#7e5418">BEFORE</text>
+<text x="96" y="390" font-size="40"><tspan x="96">It's not just a training session,</tspan><tspan x="96" dy="52">it's an opportunity to build a</tspan><tspan x="96" dy="52">more connected team.</tspan></text>
+<rect x="64" y="574" width="952" height="260" rx="16" fill="#e3efe7" stroke="#176048" stroke-width="2"/>
+<text x="96" y="632" font-size="26" font-weight="bold" fill="#176048">AFTER</text>
+<text x="96" y="695" font-size="40"><tspan x="96">The training session gives new</tspan><tspan x="96" dy="52">team members a chance to meet</tspan><tspan x="96" dy="52">their colleagues.</tspan></text>
+<text x="64" y="891" font-size="27"><tspan x="64">Illustrative edit. Assumes the purpose was introductions.</tspan><tspan x="64" dy="39">Keep contrasts that clarify real differences.</tspan><tspan x="64" dy="39">A writing habit does not establish authorship.</tspan></text>
+<text x="64" y="1032" font-size="25" font-weight="bold">humansounding.com/why-does-chatgpt-say-not-just.html</text>
+</g></svg>
