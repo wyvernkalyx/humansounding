@@ -40,17 +40,24 @@ test("structural flags offer no automatic edit, word swaps remain available", ()
     });
     return nodes.get(id);
   }
-  vm.runInNewContext(engine + "\n" + script, {
-    document: {getElementById:element, querySelector:element, querySelectorAll:()=>[]}, ping() {}
+  const pings = [];
+  vm.runInNewContext(engine + "\n" + read("assets/draft-structure.js") + "\n" + script, {
+    document: {getElementById:element, querySelector:element, querySelectorAll:()=>[]}, ping(value) { pings.push(value); }
   });
   element("draft").value = sample;
   element("checkBtn").click();
   assert.equal(element("fixBtn").hidden,true);
+  assert.equal(element("draftStructure").hidden,false);
+  assert.match(element("structureResults").innerHTML,/Typical paragraph length/);
+  assert.doesNotMatch(element("structureResults").innerHTML,/Meet the new Flow/);
+  assert.deepEqual(Object.keys(pings[0]).sort(),["event","tells"]);
   assert.ok(element("checkMarked").innerHTML.includes('href="#note-fragment_triplet"'));
   assert.ok(element("checkList").innerHTML.includes('id="note-fragment_triplet"'));
   element("editDraft").click();
   assert.equal(element("draft").value,sample);
   assert.equal(element("checkOut").hidden,true);
+  assert.equal(element("draftStructure").hidden,true);
+  assert.equal(element("structureResults").innerHTML,"");
   element("draft").value = "We leverage a tool.";
   element("checkBtn").click();
   assert.equal(element("fixBtn").hidden,false);
@@ -90,6 +97,9 @@ test("a refresh keeps every earlier edition, even outside the recent log", () =>
     const home = read(join(cwd,"index.html"));
     assert.ok(home.includes('href="/blog/'+iso+'.html"'));
     assert.ok(home.includes("Test &amp; verify"));
+    for (const file of ["index.html","blog.html","feed.xml","sitemap.xml"]) {
+      assert.ok(read(join(cwd,file)).includes("/blog/gpt-6-3-astra-writing-structure.html"), file);
+    }
     assert.ok(read(join(cwd,"blog.html")).includes('href="/archive.html"'));
   } finally { rmSync(cwd, {recursive:true,force:true}); }
 });

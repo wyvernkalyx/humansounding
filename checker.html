@@ -106,6 +106,20 @@
     #draft { min-height:185px; }
     #checkOut .actrow { padding:15px; }
   }
+
+  .draft-structure { margin-top:22px; border-top:1px solid var(--border); padding-top:16px; }
+  .draft-structure > summary { font-size:19px; font-weight:700; cursor:pointer; color:var(--ink-1); }
+  .structure-info { font-size:15px; line-height:1.5; color:var(--ink-2); margin:10px 0 16px; }
+  .structure-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:0 0 14px; }
+  .structure-stat { background:var(--page); border:1px solid var(--border); border-radius:9px; padding:12px; min-width:0; }
+  .structure-stat dt { font-size:14px; color:var(--ink-2); line-height:1.3; font-weight:600; }
+  .structure-stat dd { margin:5px 0 0; font-size:20px; font-weight:700; line-height:1.25; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+  .structure-stat dd.structure-detail { font-size:13px; color:var(--ink-2); font-weight:400; margin:4px 0 0; }
+  .structure-more { margin-top:10px; }
+  .structure-more > summary { font-size:15px; font-weight:600; color:var(--accent); cursor:pointer; }
+  .structure-secondary { margin:12px 0; }
+  .structure-secondary .structure-stat dd { font-size:17px; }
+  @media(max-width:360px) { .structure-grid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -134,7 +148,7 @@
 
 <main class="workspace">
   <h1 class="page">Check your draft</h1>
-  <p class="pagesub">Review familiar writing patterns and decide what to keep. Your draft stays in this browser.</p>
+  <p class="pagesub">Start with common writing patterns, then look at how your sentences and paragraphs flow. Your draft stays in this browser.</p>
 
   <div class="review-space">
   <div class="card draft-panel">
@@ -151,9 +165,14 @@
     <textarea aria-label="Paste your draft" id="draft" rows="8" placeholder="Paste your draft here…"></textarea>
     <div id="checkMarked" hidden tabindex="0" role="region" aria-label="Checked draft. Select a highlight to read the suggestion."></div>
     <div class="checkrow">
-      <button class="btn" id="checkBtn">Check for tells</button>
+      <button class="btn" id="checkBtn">Check draft</button>
       <span id="checkSummary" aria-live="polite"></span>
     </div>
+    <details class="draft-structure" id="draftStructure" hidden open>
+      <summary>Draft structure</summary>
+      <div id="structureResults"></div>
+      <p class="footlink">Want to know why we measure these? <a href="/blog/gpt-6-3-astra-writing-structure.html">Read the Astra writing study.</a></p>
+    </details>
     <p class="footlink" id="liveStat" hidden></p>
   </div>
 
@@ -188,6 +207,7 @@
 
 <script src="/assets/site.js"></script>
 <script src="/assets/checker.js"></script>
+<script src="/assets/draft-structure.js?v=20261224"></script>
 <script>
 const draftEl = document.getElementById("draft");
 const markedEl = document.getElementById("checkMarked");
@@ -199,6 +219,8 @@ function backToEdit() {
   draftEl.hidden = false;
   document.getElementById("checkOut").hidden = true;
   document.getElementById("checkSummary").textContent = "";
+  document.getElementById("draftStructure").hidden = true;
+  document.getElementById("structureResults").innerHTML = "";
   lastCheck = null;
   draftEl.focus();
 }
@@ -278,9 +300,18 @@ document.getElementById("checkBtn").addEventListener("click", () => {
       ? `<b>No phrase-level tells</b> in ${words} words, but the cadence stands out. See the editing notes.`
       : tooShort
         ? `<b>Too short to measure:</b> ${words} words is below what these rules can judge. Try a longer passage.`
-        : `<b>Clean:</b> no matches in ${words} words.`)
+        : `<b>No patterns matched</b> in ${words} words.`)
     + (capped ? ` (Long draft: checked the first ${words.toLocaleString()} words.)` : "");
   document.getElementById("checkOut").hidden = false;
+  // Separate descriptive view. No values flow into findings, fixes, or analytics.
+  if (typeof DraftStructure !== "undefined") {
+    try {
+      document.getElementById("structureResults").innerHTML = DraftStructure.render(text, {capped});
+      document.getElementById("draftStructure").hidden = false;
+    } catch {
+      document.getElementById("draftStructure").hidden = true;
+    }
+  }
 
   // aggregate ping: counts only, never text
   const tells = {};
