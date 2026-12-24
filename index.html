@@ -3,29 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HumanSounding: which AI writing tells actually hold up</title>
-<meta name="description" content="Check a draft for familiar AI writing patterns. See what our study of 959 pre-ChatGPT documents found. Free, private, and entirely in your browser.">
+<title>HumanSounding | Improve AI writing with a free draft checker</title>
+<meta name="description" content="Make AI-assisted writing sound more like you. Check a draft, get writing instructions for your AI, and explore independent research. Free, with no signup.">
 <link rel="canonical" href="https://humansounding.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HumanSounding">
-<meta property="og:title" content="HumanSounding: which AI writing tells actually hold up">
-<meta property="og:description" content="Check a draft for familiar AI writing patterns. See what our study of 959 pre-ChatGPT documents found. Free, private, and entirely in your browser.">
+<meta property="og:title" content="HumanSounding | Improve AI writing with a free draft checker">
+<meta property="og:description" content="Make AI-assisted writing sound more like you. Check a draft, get writing instructions for your AI, and explore independent research. Free, with no signup.">
 <meta property="og:url" content="https://humansounding.com/">
-<meta property="og:image" content="https://humansounding.com/og.png">
+<meta property="og:image" content="https://humansounding.com/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HumanSounding: which AI writing tells actually hold up">
-<meta name="twitter:description" content="Check a draft for familiar AI writing patterns. See what our study of 959 pre-ChatGPT documents found. Free, private, and entirely in your browser.">
-<meta name="twitter:image" content="https://humansounding.com/og.png">
+<meta name="twitter:title" content="HumanSounding | Improve AI writing with a free draft checker">
+<meta name="twitter:description" content="Make AI-assisted writing sound more like you. Check a draft, get writing instructions for your AI, and explore independent research. Free, with no signup.">
+<meta name="twitter:image" content="https://humansounding.com/og-home.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "HumanSounding",
   "url": "https://humansounding.com/",
-  "description": "A private writing checker and original research on how often people and AI models use the same writing patterns.",
+  "description": "A free, private draft checker, writing instructions for AI assistants, and independent research on writing habits.",
   "applicationCategory": "UtilityApplication",
   "operatingSystem": "Any",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -46,35 +46,42 @@
 <link rel="stylesheet" href="/assets/site.css?v=20261218">
 <style>
   .home { max-width:1192px; margin:auto; padding:0 32px; }
-  .lead { display:grid; grid-template-columns: .91fr 1.09fr; align-items:center; gap:6%; padding:clamp(48px,6vw,84px) 0; }
-  .lead h1 { font:normal clamp(60px,6.2vw,82px)/.99 var(--serif); letter-spacing:-.056em; margin:20px 0 24px; }
-  .lead h1 em { color:var(--accent-deep); display:inline-block; position:relative; white-space:nowrap; }
-  .lead h1 svg { position:absolute; width:100%; height:16%; left:0; bottom:-9%; color:#dbab36; }
-  .lead p { max-width:41ch; font-size:19px; line-height:1.54; margin:0; color:var(--ink-2); }
-  .lead .eyebrow,.field-note { display:flex; gap:9px; align-items:center; }
-  .lead .eyebrow::before { content:""; width:26px; height:2px; background:var(--accent); }
-  .pad { padding:22px 26px; background:var(--surface-1); border:1px solid var(--menu-border); border-radius:15px; box-shadow:0 10px 28px #173f3110, 6px 6px 0 var(--accent-soft); min-width:0; }
+  .lead { padding:clamp(32px,4.5vw,62px) 0 26px; }
+  .lead h1 { max-width:920px; font:normal clamp(43px,5.25vw,72px)/1.04 var(--serif); letter-spacing:-.048em; margin:0 0 17px; text-wrap:balance; }
+  .lead h1 em { font-style:normal; color:var(--accent-deep); text-decoration:underline; text-decoration-color:var(--hl-border); text-decoration-thickness:.085em; text-underline-offset:.13em; }
+  .lead-intro { max-width:74ch; font-size:20px; line-height:1.5; margin:0; color:var(--ink-2); }
+  .paths { display:grid; grid-template-columns:1fr 1fr; align-items:stretch; gap:18px; margin-top:28px; }
+  .path { display:flex; flex-direction:column; align-items:flex-start; min-width:0; border:1px solid var(--border); border-radius:13px; background:var(--surface-1); padding:clamp(21px,2.6vw,28px); }
+  .path.primary { border-color:var(--accent); box-shadow:inset 0 3px 0 var(--accent); }
+  .path h2 { font:normal clamp(26px,2.7vw,35px)/1.14 var(--serif); letter-spacing:-.025em; margin:0 0 10px; }
+  .path p { color:var(--ink-2); font-size:17px; line-height:1.48; margin:0 0 20px; max-width:53ch; }
+  .path .btn,.path .btn2 { margin-top:auto; padding:11px 19px; text-align:center; }
+  .trust { display:flex; align-items:baseline; gap:6px 16px; flex-wrap:wrap; color:var(--ink-muted); margin:18px 0 0; font-size:15px; }
+  .trust strong { color:var(--ink-1); font-weight:700; }
+  .quick-paste { border-top:1px solid var(--border); margin-top:22px; padding:13px 0 0; }
+  .quick-paste > summary { width:fit-content; font-weight:700; color:var(--accent); cursor:pointer; padding:4px 0; }
+  .quick-paste[open] > summary { margin-bottom:14px; }
+  .pad { max-width:820px; padding:22px 26px; background:var(--surface-1); border:1px solid var(--menu-border); border-radius:12px; }
   .pad:focus-within { border-color:var(--accent); }
   .pad-head,.pad-tools,.section-head,.feature-end { display:flex; justify-content:space-between; gap:12px; align-items:center; }
   .pad-head label { font-weight:700; font-size:17px; }
   .pad output { color:var(--ink-muted); font-size:14px; font-variant-numeric:tabular-nums; }
-  .pad textarea { width:100%; display:block; resize:vertical; margin:10px 0 14px; padding:4px 2px; font:18px/1.52 "Source Sans 3",sans-serif; min-height:135px; border:none; background:none; color:inherit; }
+  .pad textarea { width:100%; display:block; resize:vertical; margin:10px 0 14px; padding:10px 12px; font:18px/1.52 "Source Sans 3",sans-serif; min-height:130px; border:1px solid var(--border); border-radius:7px; background:var(--page); color:var(--ink-1); }
   .pad textarea::placeholder { color:var(--ink-muted); }
-  .pad textarea:focus { outline:0; }
   .pad-tools { border-top:1px solid var(--grid); padding-top:17px; flex-wrap:wrap; }
   .pad-tools .btn { padding:12px 22px; }
   .field-note { color:var(--ink-muted); font-size:14px; }
-  .field-note svg { width:16px; height:18px; flex:none; }
   .pad-alert { color:var(--ink-2); font-size:15px; }
   .pad-alert:not(:empty) { margin-top:10px; }
-  .example { display:grid; grid-template-columns:145px 1fr auto; gap:26px; align-items:center; padding:25px 0; border-block:1px solid var(--menu-border); }
-  .example .specimen { font:normal 21px/1.55 var(--serif); margin:0; overflow-wrap:anywhere; }
+  .example { display:grid; grid-template-columns:170px 1fr auto; gap:26px; align-items:center; padding:21px 0; border-block:1px solid var(--menu-border); }
+  .example .specimen { font:normal 20px/1.55 var(--serif); margin:0; overflow-wrap:anywhere; }
   .example small { display:block; margin-top:4px; color:var(--ink-muted); font-size:15px; }
   .example .btn2 { background:transparent; }
-  .research { padding-top:54px; }
+  .research { padding-top:38px; }
+  .research-intro { max-width:73ch; font-size:17px; line-height:1.5; margin:10px 0 0; color:var(--ink-2); }
   .research h2 { font:normal clamp(34px,3.4vw,46px)/1.1 var(--serif); letter-spacing:-.04em; margin:0; }
   .section-head a,.feature-end a,.further a { font-weight:700; }
-  .research-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:26px; }
+  .research-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:22px; }
   .feature,.comparison { border-radius:14px; padding:clamp(22px,3vw,36px); display:flex; flex-direction:column; min-width:0; }
   .feature { background:#103e32; color:#fffef6; position:relative; isolation:isolate; overflow:hidden; }
   .feature .eyebrow { color:#c4e4d0; }
@@ -99,29 +106,42 @@
   .further a { padding-top:18px; border-top:1px solid var(--menu-border); font-size:19px; }
   .further span { color:var(--ink-2); font-size:16px; font-weight:400; display:block; margin-top:6px; line-height:1.5; }
   @media(max-width:960px) {
-    .lead { gap:4%; grid-template-columns: .85fr 1.15fr; }
-    .lead h1 { font-size:clamp(49px,6.3vw,60px); }
+    .lead h1 { font-size:clamp(43px,6.7vw,62px); }
     .pad { padding:18px; }
-    .example { gap:14px; grid-template-columns:125px 1fr auto; }
+    .example { gap:14px; grid-template-columns:145px 1fr auto; }
     .example .specimen { font-size:18px; }
   }
   @media(max-width:760px) {
     .home { padding:0 20px; }
-    .lead,.research-grid,.further { grid-template-columns:1fr; }
-    .lead { gap:24px; padding:36px 0; }
-    .lead h1 { margin:12px 0 17px; font-size:clamp(44px,12vw,66px); }
-    .lead p { font-size:17px; max-width:52ch; }
-    .pad textarea { height:106px; min-height:100px; }
+    .paths,.research-grid,.further { grid-template-columns:1fr; }
+    .lead { padding:32px 0 23px; }
+    .lead h1 { margin:0 0 16px; font-size:clamp(39px,8.3vw,58px); text-wrap:pretty; }
+    .lead-intro { font-size:17px; }
+    .paths { margin-top:21px; gap:12px; }
+    .path { padding:19px 20px; }
+    .path h2 { font-size:26px; margin-bottom:8px; }
+    .path p { font-size:16px; margin-bottom:14px; }
+    .path .btn,.path .btn2 { padding:10px 16px; min-height:44px; }
+    .trust { gap:3px 10px; margin-top:15px; }
+    .quick-paste { margin-top:17px; }
+    .pad textarea { min-height:106px; }
     .pad-tools { padding-top:12px; }
     .pad-tools .btn { padding:11px 15px; }
     .example { grid-template-columns:1fr auto; }
     .example .specimen { grid-area:2/1/3/3; }
     .example .btn2 { font-size:14px; padding:9px 12px; }
-    .research { padding-top:32px; }
+    .research { padding-top:28px; }
     .section-head { align-items:start; flex-direction:column; }
     .research-grid { margin-top:18px; gap:18px; }
     .barline { grid-template-columns:111px 1fr 39px; font-size:14px; }
     .further { gap:18px; margin:30px 0; }
+  }
+  @media(max-width:360px) {
+    .home { padding:0 16px; }
+    .lead h1 { font-size:36px; }
+    .example .btn2 { padding:9px 10px; }
+    .comparison { padding:18px; }
+    .barline { grid-template-columns:100px 1fr 37px; gap:6px; }
   }
 </style>
 </head>
@@ -152,31 +172,45 @@
 
 <main class="home">
   <section class="lead" aria-labelledby="title">
-    <div>
-      <div class="eyebrow">Free writing checker</div>
-      <h1 id="title">Does this<br>sound <em>like AI?<svg viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12Q98 -3 236 7Q142 5 26 15Z" fill="currentColor"/></svg></em></h1>
-      <p>Find phrases that sound familiar, see why they stand out, and decide what to change. A writing habit alone can’t tell you who wrote it.</p>
+    <h1 id="title">Make AI-assisted writing <em>sound more like you.</em></h1>
+    <p class="lead-intro">Get help with a draft you already have, or give your AI better writing instructions before it starts. You decide what to change.</p>
+    <div class="paths">
+      <section class="path primary" aria-labelledby="cleanDraftTitle">
+        <h2 id="cleanDraftTitle">Clean up a draft</h2>
+        <p>Start with familiar phrases and punctuation, then look at how your sentences and paragraphs flow. Review suggestions without rewriting your voice.</p>
+        <a class="btn" href="/checker.html">Check my draft <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="path" aria-labelledby="improveDraftTitle">
+        <h2 id="improveDraftTitle">Improve future AI drafts</h2>
+        <p>Give ChatGPT, Claude, or Gemini simple writing instructions for clearer first drafts. Follow the setup steps and copy the instructions for free.</p>
+        <a class="btn2" href="/fix-your-ai.html">Get writing instructions <span aria-hidden="true">→</span></a>
+      </section>
     </div>
-    <form class="pad" id="heroCheck">
-      <div class="pad-head"><label for="heroDraft">Your draft</label><output id="wordCount" for="heroDraft">0 words</output></div>
-      <textarea id="heroDraft" rows="5" required placeholder="Paste an email, a post, or a few paragraphs…"></textarea>
-      <div class="pad-tools">
-        <span class="field-note"><svg viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="8" width="14" height="10" rx="2"/><path d="M5 8V6a4 4 0 0 1 8 0v2M9 12v3"/></svg>Stays in your browser</span>
-        <button class="btn" type="submit">Check draft &nbsp;<span aria-hidden="true">→</span></button>
-      </div>
-      <div class="pad-alert" role="status" id="padAlert"></div>
-    </form>
+    <p class="trust"><strong>Free. No signup. Draft text stays in your browser.</strong><span>A writing aid, not an AI detector.</span></p>
+    <details class="quick-paste" id="quickPaste">
+      <summary>Or paste a draft right here</summary>
+      <form class="pad" id="heroCheck">
+        <div class="pad-head"><label for="heroDraft">Your draft</label><output id="wordCount" for="heroDraft">0 words</output></div>
+        <textarea id="heroDraft" rows="5" required placeholder="Paste an email, a post, or a few paragraphs…"></textarea>
+        <div class="pad-tools">
+          <span class="field-note">Draft text stays in your browser.</span>
+          <button class="btn" type="submit">Check draft <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="pad-alert" role="status" id="padAlert"></div>
+      </form>
+    </details>
   </section>
   <section class="example" id="how" aria-label="Example from the checker">
-    <div><div class="eyebrow">Live example</div><small id="heroCount"></small></div>
+    <div><strong>See how it works</strong><small id="heroCount"></small></div>
     <p class="specimen" id="heroSpecimen">In today's fast-paced world, we leverage new tools.</p>
     <button type="button" class="btn2" id="tryExample">Try this example</button>
   </section>
   <section class="research" aria-labelledby="researchTitle">
     <div class="section-head">
-      <h2 id="researchTitle">What the research says</h2>
+      <h2 id="researchTitle">Backed by independent research</h2>
       <a href="/blog.html">All research and guides →</a>
     </div>
+    <p class="research-intro">We measure how people and AI models write. The same patterns can occur in human writing, so we explain what the evidence means and where it falls short.</p>
     <div class="research-grid">
       <article class="feature">
         <!-- LATEST:START -->
@@ -231,7 +265,11 @@ window.addEventListener("pageshow", countWords);
 function openChecker(text) {
   try { sessionStorage.setItem("hs_draft", text); }
   catch {
-    document.getElementById("padAlert").textContent = "Browser storage is blocked. Copy the text and open Check a draft above.";
+    document.getElementById("quickPaste").open = true;
+    draft.value = text;
+    countWords();
+    draft.focus();
+    document.getElementById("padAlert").textContent = "Browser storage is blocked. Copy the text and select Check my draft above.";
     return;
   }
   location.href = "/checker.html";
@@ -254,7 +292,7 @@ function showExample(text) {
   }
   specimen.append(text.slice(end));
   document.getElementById("heroCount").textContent =
-    kept.length + (kept.length === 1 ? " tell in " : " tells in ") + words + (words === 1 ? " word" : " words");
+    kept.length + (kept.length === 1 ? " pattern in " : " patterns in ") + words + (words === 1 ? " word" : " words");
 }
 showExample(specimen.textContent);
 document.getElementById("tryExample").addEventListener("click", () => openChecker(specimen.textContent));

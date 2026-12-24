@@ -97,6 +97,9 @@ test("a refresh keeps every earlier edition, even outside the recent log", () =>
     const home = read(join(cwd,"index.html"));
     assert.ok(home.includes('href="/blog/'+iso+'.html"'));
     assert.ok(home.includes("Test &amp; verify"));
+    assert.match(home,/Clean up a draft/);
+    assert.match(home,/Improve future AI drafts/);
+    assert.match(home,/id="quickPaste"/);
     for (const file of ["index.html","blog.html","feed.xml","sitemap.xml"]) {
       assert.ok(read(join(cwd,file)).includes("/blog/gpt-6-3-astra-writing-structure.html"), file);
     }
@@ -143,4 +146,69 @@ test("model directory links every profile, with separate protocols and units", (
     if(!hub.includes('id="aug-'+rule.id+'"')) continue;
     assert.deepEqual([...panel("aug-"+rule.id).matchAll(/<b>([\d.]+)<\/b>/g)].map(m=>+m[1]),Object.values(rule.rates));
   }
+});
+
+test("homepage exposes the two writing paths and preserves the private draft handoff", () => {
+  const html = read("index.html");
+  const paths = html.split('<div class="paths">')[1].split('<p class="trust">')[0];
+  assert.match(paths,/Clean up a draft/);
+  assert.match(paths,/href="\/checker\.html">Check my draft/);
+  assert.match(paths,/Improve future AI drafts/);
+  assert.match(paths,/href="\/fix-your-ai\.html">Get writing instructions/);
+  assert.match(html,/A writing aid, not an AI detector/);
+  assert.ok(html.indexOf('class="paths"') < html.indexOf('id="researchTitle"'));
+  assert.match(html,/<details class="quick-paste" id="quickPaste">/);
+  assert.match(html,/<meta property="og:image" content="https:\/\/humansounding\.com\/og-home\.png">/);
+  const png = readFileSync("og-home.png");
+  assert.equal(png.readUInt32BE(16),1200);
+  assert.equal(png.readUInt32BE(20),630);
+
+  function runtime(blockStorage = false) {
+    const elements = new Map(), storage = new Map(), location = {href:"/"};
+    function element(id) {
+      if (!elements.has(id)) {
+        const e={value:"",textContent:"",open:false,innerHTML:"",
+          addEventListener(name,fn) { this[name]=fn; },
+          focus() { this.focused=true; },
+          replaceChildren() { this.textContent=""; },
+          append(...items) { this.textContent+=items.map(x=>typeof x==="string"?x:x.textContent).join(""); }};
+        elements.set(id,e);
+      }
+      return elements.get(id);
+    }
+    element("heroSpecimen").textContent = "We leverage a tool.";
+    element("metric").value = "em_dash";
+    vm.runInNewContext(engine + "\n" + html.split("<script>").at(-1).split("</script>")[0],{
+      document:{getElementById:element,createElement:()=>({textContent:""})},
+      window:{addEventListener(){}}, location,
+      sessionStorage:{setItem(k,v){if(blockStorage)throw Error("blocked");storage.set(k,v);}},
+      fetchSiteData:()=>Promise.resolve(null)
+    });
+    return {element,storage,location};
+  }
+  const app=runtime();
+  app.element("heroDraft").value="  \n  ";
+  app.element("heroCheck").submit({preventDefault(){}});
+  assert.equal(app.storage.size,0);
+  assert.equal(app.location.href,"/");
+  assert.equal(app.element("heroDraft").focused,true);
+  const draft="A private draft.\n\nSecond paragraph.";
+  app.element("heroDraft").value=draft;
+  app.element("heroDraft").input();
+  assert.equal(app.element("wordCount").textContent,"5 words");
+  app.element("heroCheck").submit({preventDefault(){}});
+  assert.equal(app.storage.get("hs_draft"),draft);
+  assert.equal(app.location.href,"/checker.html");
+
+  const example=runtime();
+  example.element("tryExample").click();
+  assert.equal(example.storage.get("hs_draft"),"We leverage a tool.");
+  assert.equal(example.location.href,"/checker.html");
+
+  const blocked=runtime(true);
+  blocked.element("tryExample").click();
+  assert.equal(blocked.location.href,"/");
+  assert.equal(blocked.element("quickPaste").open,true);
+  assert.equal(blocked.element("heroDraft").value,"We leverage a tool.");
+  assert.match(blocked.element("padAlert").textContent,/Browser storage is blocked/);
 });
