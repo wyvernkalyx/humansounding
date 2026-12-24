@@ -24,7 +24,7 @@
   document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 })();
 </script>
-<link rel="stylesheet" href="/assets/site.css?v=20261218">
+<link rel="stylesheet" href="/assets/site.css?v=20261224-takeaways">
 <style>
   .band { background: var(--band); border-bottom: 1px solid var(--border); padding: 44px 24px 36px; text-align: center; }
   .band .specimen { font-size: 26px; line-height: 1.6; font-weight: 600; max-width: 860px; margin: 0 auto; color: var(--ink-1); }
@@ -71,6 +71,12 @@
   <article>
     <div class="kicker">This week in AI writing · December 21, 2026</div>
     <h1>GPT-6.3 Astra Used 8 Semicolons in 400 Stories; 6.2 Used 977</h1>
+
+<section class="writing-takeaway" aria-labelledby="writing-takeaway-title">
+  <h2 id="writing-takeaway-title">What this means for your writing</h2>
+  <p class="takeaway-text">Look beyond the semicolon count. Read short paragraphs together and join them only when they make the same point. Short paragraphs can be useful, especially in dialogue. The comparison here concerns one fiction benchmark, not evidence about email or essays, and a punctuation or paragraph count cannot establish authorship.</p>
+  <p class="takeaway-note">Reader summary drafted with ChatGPT and added December 24, 2026. Original findings unchanged.</p>
+</section>
     <p class="body">Last week's column relayed early reviewer impressions of GPT-6.3 Astra, which OpenAI released on December 11. This week there are counts. Lech Mazur's creative story-writing benchmark asks each model for a 600 to 800 word story built around ten required elements. In <a href="https://x.com/LechMazur/status/2131561625970741718" rel="noopener">his post on X</a>, Mazur reports that across 400 stories per model, GPT-6.2 Astra used 977 semicolons and GPT-6.3 Astra used eight. Story length barely changed, yet the median paragraph count rose from 10 to 35.</p>
     <p class="body">The conditions matter here. The benchmark's <a href="https://github.com/lechmazur/writing" rel="noopener">GitHub page</a> lists both models at high effort, and the head-to-head comparison draws on the same 50 briefs. These are totals from one fiction task, not rates per 1,000 words, and they say nothing direct about email or essays. We have not seen the same count for other tasks or effort levels, so we are not carrying the figure over to anything else. Treat it as a measured change between two versions on one test.</p>
     <p class="body">Quality barely moved. Mazur's leaderboard scores 6.3 at 4.25 against 4.22 for 6.2, and across the 50 matched prompts 6.3 won 25, tied 14, and lost 11. He describes more first-person narration, quick dialogue, and single-sentence paragraphs. A <a href="https://agihunt.info/en/p/1a267efebaf5078fecb92425f15" rel="noopener">summary at AGI Hunt</a> adds that the stories often build toward reunion endings built on a recurring detail, so a punctuation habit may have given way to a structural one. That is a reading of one summary, not a count.</p>
@@ -97,6 +103,6 @@
   </div>
 </footer>
 
-<script src="/assets/site.js?v=20261218"></script>
+<script src="/assets/site.js?v=20261224-takeaways"></script>
 </body>
 </html>

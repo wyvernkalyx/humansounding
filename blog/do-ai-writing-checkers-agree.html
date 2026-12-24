@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="HumanSounding weekly" href="https://humansounding.com/feed.xml">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Do AI-writing checkers agree with each other? I tested three","description":"Two independent open-source rule sets, run over the same 456 documents, reproduce three findings from this site's corpus study.","datePublished":"2026-08-29","dateModified":"2026-12-17","author":{"@type":"Organization","name":"HumanSounding","url":"https://humansounding.com/"},"mainEntityOfPage":"https://humansounding.com/blog/do-ai-writing-checkers-agree.html"}
+{"@context":"https://schema.org","@type":"Article","headline":"Do AI-writing checkers agree with each other? I tested three","description":"Two independent open-source rule sets, run over the same 456 documents, reproduce three findings from this site's corpus study.","datePublished":"2026-08-29","dateModified":"2026-12-24","author":{"@type":"Organization","name":"HumanSounding","url":"https://humansounding.com/"},"mainEntityOfPage":"https://humansounding.com/blog/do-ai-writing-checkers-agree.html"}
 </script>
 <script>
 (function () {
@@ -24,7 +24,7 @@
   document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 })();
 </script>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261224-takeaways">
 <style>
   article { padding-top: 40px; }
   .kicker { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 10px; }
@@ -77,6 +77,12 @@
     <aside aria-label="Editorial note">
       <p class="body"><strong>Editorial note, <time datetime="2026-12-17">December 17, 2026</time>.</strong> All three checkers read the same Claude Opus 5 drafts. Their agreement tells us how well the finding held up across counting rules. We tested only one version of Claude. In November, <a href="https://truestandard.ai/blog/best-ai-model-for-writing">TrueStandard</a> found large differences between versions in Claude Code. The <a href="/why-does-ai-use-em-dashes.html#claude">em-dash guide</a> explains that comparison.</p>
     </aside>
+
+<section class="writing-takeaway" aria-labelledby="writing-takeaway-title">
+  <h2 id="writing-takeaway-title">What this means for your writing</h2>
+  <p class="takeaway-text">If several tools highlight the same passage, review it for clarity rather than treating their agreement as proof. This test used the same texts with three different counting rules; formatting and genre distorted some comparisons. Check the original sentence before acting on any suggested edit.</p>
+  <p class="takeaway-note">Reader summary drafted with ChatGPT and added December 24, 2026. Original findings unchanged.</p>
+</section>
 
     <p class="body">Somebody pointed me at a GitHub repository this week called prose-humanizer, by Aman Maqsood. It is an agent skill and a small command-line linter that looks for the same kind of writing tells this site catalogs, built by somebody I have never spoken to, from sources I have never read. Twenty-two patterns in a JSON file.</p>
 
@@ -156,6 +162,6 @@
   </div>
 </footer>
 
-<script src="/assets/site.js"></script>
+<script src="/assets/site.js?v=20261224-takeaways"></script>
 </body>
 </html>

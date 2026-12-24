@@ -259,3 +259,36 @@ body .band p.specimen { font:normal clamp(20px,2.2vw,27px)/1.45 var(--serif); }
   body main.reading .term { padding-inline:0; }
   body main.reading .term .rates th[scope="row"] { white-space:normal; }
 }
+
+/* Plain-English reader takeaway, before the article's evidence or contents. */
+body main .writing-takeaway {
+  margin:22px 0 28px;
+  padding:20px 24px;
+  border:1px solid var(--border);
+  border-left:4px solid var(--accent);
+  border-radius:8px;
+  background:var(--accent-soft);
+  color:var(--ink-1);
+}
+body main.reading .writing-takeaway h2,
+body main .writing-takeaway h2 {
+  font:700 clamp(20px,2.6vw,23px)/1.25 "Source Sans 3",system-ui,sans-serif;
+  letter-spacing:0;
+  color:var(--ink-1);
+  margin:0 0 8px;
+}
+body main .writing-takeaway .takeaway-text {
+  font-size:17px;
+  line-height:1.56;
+  margin:0;
+  color:var(--ink-1);
+}
+body main .writing-takeaway .takeaway-note {
+  font-size:12.5px;
+  line-height:1.45;
+  color:var(--ink-muted);
+  margin:12px 0 0;
+}
+@media(max-width:600px) {
+  body main .writing-takeaway { padding:16px 18px; margin:18px 0 24px; }
+}

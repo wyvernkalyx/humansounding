@@ -13,6 +13,7 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { loadEnv } from "./load-env.mjs";
+import { FALLBACK_TAKEAWAY, normalizeTakeaway, renderTakeaway } from "./reader-takeaway.mjs";
 
 // No-op in GitHub Actions, where there is no .env and the secrets are already
 // in the environment. Only affects local runs.
@@ -106,7 +107,7 @@ const FOOTER = `<footer class="site">
   </div>
 </footer>
 
-<script src="/assets/site.js?v=20261218"><\/script>`;
+<script src="/assets/site.js?v=20261224-takeaways"><\/script>`;
 
 // ---------- weekly column post page (blog/<iso>.html) ----------
 function specimenHtml(spec) {
@@ -150,7 +151,7 @@ ${JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headlin
   document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 })();
 </script>
-<link rel="stylesheet" href="/assets/site.css?v=20261218">
+<link rel="stylesheet" href="/assets/site.css?v=20261224-takeaways">
 <style>
   .band { background: var(--band); border-bottom: 1px solid var(--border); padding: 44px 24px 36px; text-align: center; }
   .band .specimen { font-size: 26px; line-height: 1.6; font-weight: 600; max-width: 860px; margin: 0 auto; color: var(--ink-1); }
@@ -175,6 +176,7 @@ ${specimenHtml(spec)}
   <article>
     <div class="kicker">This week in AI writing · ${escHtml(postDateHuman(entry))}</div>
     <h1>${escHtml(entry.title)}</h1>
+${renderTakeaway(entry.takeaway)}
 ${paragraphs}
 
     <div class="card alsostrip">
@@ -395,6 +397,7 @@ Rules — these are hard constraints:
   - "title": a short, specific headline under 80 characters. Never clickbait.
   - "deck": one sentence under 180 characters summarizing the week.
   - "paragraphs": 3 or 4 paragraphs of plain narrative prose, each 40-120 words. Explain what changed and why a normal writer should care. Cite sources inline as HTML links (<a href="URL">source name</a>) using only URLs you actually found this run. Link a relevant guide only when it helps explain the finding. Available pages include /checker.html, /models.html, /trends.html, /fix-your-ai.html, /make-ai-writing-sound-human.html, /edit-ai-written-email.html, /remove-corporate-jargon.html, /can-ai-detectors-prove-authorship.html, and /chatgpt-vs-claude-vs-gemini-writing.html. Plain text otherwise; no other HTML tags, no markdown.
+  - "takeaway": 2 or 3 short sentences in plain English, 20-75 words and 100-420 characters, no HTML or Markdown. Explain what the reader can try in their own writing using only the findings in this column. Name the task or evidence limit if relevant, distinguish measurements from impressions, and never imply a writing habit establishes authorship. No extra research, new statistics, promises of detection or detector evasion. On a quiet week, offer a practical review tip grounded in the column instead of inventing a finding.
   - "site_note": one sentence under 180 characters on what changed on the site itself this week (data updates count). If nothing did: "No site changes this week."
   - Quiet-week fallback, used honestly and without padding: if nothing material changed, title the column plainly (e.g. "Quiet week; nothing material changed"), say so in one short paragraph, and spend the remaining 2-3 paragraphs on one existing sourced figure worth understanding. Never manufacture news.
 - "specimen": a short display example for the home page and column header, showing this week's most notable tell in action. An object:
@@ -534,13 +537,17 @@ if (!columnOk) {
     deck: changes[0].slice(0, 190),
     paragraphs: changes.map((c) => escHtml(c)),
     site_note: "No site changes this week.",
+    takeaway: FALLBACK_TAKEAWAY,
   };
 } else {
+  const takeaway = normalizeTakeaway(column.takeaway);
+  if (!takeaway) console.warn("::warning::Missing or invalid reader takeaway; using a neutral editing suggestion.");
   column = {
     title: column.title,
     deck: column.deck,
     paragraphs: column.paragraphs.map(stripDanger),
     site_note: column.site_note || "No site changes this week.",
+    takeaway: takeaway || FALLBACK_TAKEAWAY,
   };
 }
 // validate the specimen; on failure keep last week's (embedded page fallbacks cover the rest)
@@ -560,7 +567,7 @@ const slug = isoWeek;
 const prevLog = (Array.isArray(current.log) ? current.log : []).filter((w) => w.iso !== isoWeek);
 const newEntry = {
   week: updated.updated, iso: isoWeek, slug,
-  title: column.title, deck: column.deck, paragraphs: column.paragraphs, site_note: column.site_note,
+  title: column.title, deck: column.deck, paragraphs: column.paragraphs, site_note: column.site_note, takeaway: column.takeaway,
   items: changes,
 };
 // history: append this week's direction call per tell, keep 12, drop tells no longer tracked

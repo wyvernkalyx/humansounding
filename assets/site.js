@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (main && document.querySelector('script[type="application/ld+json"]') &&
       document.querySelector('meta[property="og:type"][content="article"]')) {
     main.classList.add("reading");
-    const headings = [...main.querySelectorAll("h2")];
+    const headings = [...main.querySelectorAll("h2")].filter(h => !h.closest(".writing-takeaway"));
     if (headings.length >= 3 && !main.querySelector(".toc")) {
       const contents = document.createElement("details");
       contents.className = "contents";

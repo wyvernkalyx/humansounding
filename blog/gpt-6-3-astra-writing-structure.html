@@ -25,7 +25,7 @@
   document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 })();
 </script>
-<link rel="stylesheet" href="/assets/site.css?v=20261218">
+<link rel="stylesheet" href="/assets/site.css?v=20261224-takeaways">
 <style>
   article { padding-top: 40px; }
   article h1 { margin: 12px 0 20px; }
@@ -88,6 +88,12 @@
     <h1>GPT-6.3 Astra Didn&#x27;t Just Drop Semicolons. It Changed the Shape of Every Story.</h1>
     <p class="deck"><strong>Across 400 matched story pairs, GPT-6.3 Astra wrote shorter sentences on average and more paragraphs than GPT-6.2 every time. The change also exposed a blind spot in our own draft checker.</strong></p>
 <p class="disclosure"><strong>How this was written:</strong> HumanSounding commissioned this analysis. ChatGPT retrieved and measured the benchmark texts, ran the checker and drafted the article. The source snapshots, code and measured results are linked below.</p>
+
+<section class="writing-takeaway" aria-labelledby="writing-takeaway-title">
+  <h2 id="writing-takeaway-title">What this means for your writing</h2>
+  <p class="takeaway-text">Read for the flow of the whole draft, even when the checker finds few familiar patterns. In 400 matched fiction pairs, the newer Astra wrote shorter sentences and more paragraphs every time. Keep short paragraphs where they help the reader; the study had no human controls and did not test other genres.</p>
+  <p class="takeaway-note">Reader summary drafted with ChatGPT and added December 24, 2026. Original findings unchanged.</p>
+</section>
 
 
 <p class="body">In our <a href="https://humansounding.com/blog/2026-12-21.html">December 21 column</a>, we reported an unusual finding from Lech Mazur's creative-writing benchmark. Across 400 stories, GPT-6.2 Astra used 977 semicolons. GPT-6.3 Astra used eight. The newer model also produced a median of 35 paragraphs, up from 10.</p>
@@ -323,6 +329,6 @@ The median paragraph length fell by 77% across the two complete story collection
   </div>
 </footer>
 
-<script src="/assets/site.js"></script>
+<script src="/assets/site.js?v=20261224-takeaways"></script>
 </body>
 </html>
