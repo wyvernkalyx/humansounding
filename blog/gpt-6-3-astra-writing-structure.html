@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPT-6.3 Astra Didn&#x27;t Just Drop Semicolons. It Changed the Shape of Every Story. | HumanSounding</title>
+<meta name="description" content="We matched 400 creative-writing prompts across two GPT Astra versions. GPT-6.3 wrote shorter sentences on every prompt, and far fewer stories triggered our draft checker.">
+<link rel="canonical" href="https://humansounding.com/blog/gpt-6-3-astra-writing-structure.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HumanSounding">
+<meta property="og:title" content="GPT-6.3 Astra Didn&#x27;t Just Drop Semicolons. It Changed the Shape of Every Story.">
+<meta property="og:description" content="We matched 400 creative-writing prompts across two GPT Astra versions. GPT-6.3 wrote shorter sentences on every prompt, and far fewer stories triggered our draft checker.">
+<meta property="og:url" content="https://humansounding.com/blog/gpt-6-3-astra-writing-structure.html">
+<meta property="og:image" content="https://humansounding.com/og-astra-writing-structure.png">
+<meta property="og:image:alt" content="Median paragraph length: GPT-6.2, 70 words; GPT-6.3, 16 words.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="HumanSounding weekly" href="https://humansounding.com/feed.xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"GPT-6.3 Astra Didn't Just Drop Semicolons. It Changed the Shape of Every Story.","description":"We matched 400 creative-writing prompts across two GPT Astra versions. GPT-6.3 wrote shorter sentences on every prompt, and far fewer stories triggered our draft checker.","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"HumanSounding","url":"https://humansounding.com/"},"mainEntityOfPage":"https://humansounding.com/blog/gpt-6-3-astra-writing-structure.html","image":"https://humansounding.com/og-astra-writing-structure.png"}
+</script>
+<script>
+(function () {
+  var t; try { t = localStorage.getItem("hs_theme"); } catch (e) { /* storage blocked */ }
+  document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+<link rel="stylesheet" href="/assets/site.css?v=20261218">
+<style>
+  article { padding-top: 40px; }
+  article h1 { margin: 12px 0 20px; }
+  article .deck { font-size: 21px; line-height: 1.5; color: var(--ink-2); font-weight: 600; }
+  article .disclosure { font-size: 14px; color: var(--ink-2); border-block: 1px solid var(--border); padding: 12px 0; margin: 24px 0; }
+  article p.body { margin: 0 0 17px; }
+  article .study-table { overflow-x: auto; margin: 22px 0; border: 1px solid var(--border); border-radius: 10px; }
+  article table { border-collapse: collapse; width: 100%; margin: 0; text-align: left; }
+  article caption { text-align: left; padding: 12px 14px 5px; color: var(--ink-2); }
+  article th, article td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  article thead th { font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--ink-1); }
+  article td { font-variant-numeric: tabular-nums; }
+  article tbody tr:last-child > * { border-bottom: 0; }
+  article blockquote { margin: 18px 0 24px; padding: 12px 20px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 7px 7px 0; }
+  article blockquote p { margin: 0 0 12px; }
+  article blockquote p:last-child { margin-bottom: 0; }
+  article .chartfig { margin: 28px 0 32px; }
+  article .chartfig img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; }
+  article figcaption { font-size: 14px; color: var(--ink-2); margin-top: 10px; }
+  article .download { padding: 20px; margin: 20px 0 30px; }
+  article .download p { margin: 0 0 12px; }
+  article .checksum { color: var(--ink-2); overflow-wrap: anywhere; font-size: 13px; margin-top: 12px; }
+  article .pn { border-top: 1px solid var(--border); padding-top: 18px; display: flex; gap: 20px; flex-wrap: wrap; }
+  @media(max-width: 550px) {
+    article { padding-top: 28px; }
+    article .deck { font-size: 19px; }
+    article th, article td { padding: 9px 7px; font-size: 14px; }
+    article th[scope="row"] { min-width: 124px; }
+  }
+</style>
+</head>
+<body>
+<nav id="topnav" aria-label="Site">
+  <div class="in">
+    <a class="brand" href="/">HumanSounding</a>
+    <a class="nl" href="/">Home</a>
+    <a class="nl" href="/checker.html">Checker</a>
+    <a class="nl" href="/trends.html">Trends</a>
+    <a class="nl" href="/ai-writing-tells.html">Tells</a>
+    <a class="nl" href="/fix-your-ai.html"><span class="long">Fix your AI</span><span class="short">Fix it</span></a>
+    <a class="nl nl-overflow" href="/blog.html" aria-current="page">Blog</a>
+    <a class="nl nl-overflow" href="/about.html">About</a>
+    <div class="more">
+      <button class="morebtn" aria-expanded="false" aria-haspopup="true">More ▾</button>
+      <div class="menu">
+        <a href="/ai-writing-tells.html">Tells glossary</a>
+        <a href="/why-does-ai-writing-sound-like-ai.html">Why AI writing sounds like AI</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/blog.html#week">This week</a>
+        <a href="/about.html">About</a>
+      </div>
+    </div>
+    <a class="cta" href="/checker.html">Check your draft</a>
+  </div>
+</nav>
+
+<main class="wrap-post reading" id="main">
+  <article>
+    <div class="kicker">Independent study · <time datetime="2026-12-24">December 24, 2026</time></div>
+    <h1>GPT-6.3 Astra Didn&#x27;t Just Drop Semicolons. It Changed the Shape of Every Story.</h1>
+    <p class="deck"><strong>Across 400 matched story pairs, GPT-6.3 Astra wrote shorter sentences on average and more paragraphs than GPT-6.2 every time. The change also exposed a blind spot in our own draft checker.</strong></p>
+<p class="disclosure"><strong>How this was written:</strong> HumanSounding commissioned this analysis. ChatGPT retrieved and measured the benchmark texts, ran the checker and drafted the article. The source snapshots, code and measured results are linked below.</p>
+
+
+<p class="body">In our <a href="https://humansounding.com/blog/2026-12-21.html">December 21 column</a>, we reported an unusual finding from Lech Mazur's creative-writing benchmark. Across 400 stories, GPT-6.2 Astra used 977 semicolons. GPT-6.3 Astra used eight. The newer model also produced a median of 35 paragraphs, up from 10.</p>
+
+<p class="body">We wanted to know whether those findings pointed to a deeper change in the writing. Were semicolons simply disappearing, or was the model organizing its thoughts into fundamentally different units of prose?</p>
+
+<p class="body">We retrieved the complete newer corpus, recovered the older stories from Git history and matched each pair to the same writing prompt. In total, we independently analyzed 800 stories comprising 591,662 words.</p>
+
+<p class="body">The results go well beyond punctuation.</p>
+
+<figure class="chartfig">
+<img src="/og-astra-writing-structure.png" width="1200" height="630" alt="Median paragraph length: GPT-6.2, 70 words; GPT-6.3, 16 words. The newer model had shorter average sentences in all 400 matched stories.">
+<figcaption>
+The median paragraph length fell by 77% across the two complete story collections. The result holds at the story level as well: GPT-6.3 wrote more paragraphs and shorter sentences on average in every matched pair.
+</figcaption>
+</figure>
+
+<h2 id="the-stories-stayed-nearly-the-same-length.-their-paragraphs-didnt.">The stories stayed nearly the same length. Their paragraphs didn't.</h2>
+
+<p class="body">The average GPT-6.2 story was 733 words long. The average GPT-6.3 story was 746 words long.</p>
+
+<p class="body">Despite that small change in overall length, every GPT-6.3 story had more paragraphs than its matched predecessor. Across the full corpus, the median paragraph shrank from 70 words to 16.</p>
+
+<div class="study-table" role="region" aria-label="Writing structure in the full corpus" tabindex="0"><table>
+<caption>Writing structure in the full corpus</caption><thead>
+<tr class="header">
+<th scope="col">Measure</th>
+<th style="text-align: right;" scope="col">GPT-6.2 Astra</th>
+<th style="text-align: right;" scope="col">GPT-6.3 Astra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th scope="row">Average story length</th>
+<td style="text-align: right;">733 words</td>
+<td style="text-align: right;">746 words</td>
+</tr>
+<tr class="even">
+<th scope="row">Median paragraphs per story</th>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr class="odd">
+<th scope="row">Median paragraph length</th>
+<td style="text-align: right;">70 words</td>
+<td style="text-align: right;">16 words</td>
+</tr>
+<tr class="even">
+<th scope="row">Average sentence length</th>
+<td style="text-align: right;">20.3 words</td>
+<td style="text-align: right;">12.4 words</td>
+</tr>
+<tr class="odd">
+<th scope="row">Single-sentence paragraphs</th>
+<td style="text-align: right;">14.6%</td>
+<td style="text-align: right;">54.2%</td>
+</tr>
+<tr class="even">
+<th scope="row">Paragraphs of 10 words or fewer</th>
+<td style="text-align: right;">6.4%</td>
+<td style="text-align: right;">36.6%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="body"><em>Story-length and paragraph-count statistics are calculated per story. Paragraph and sentence lengths and shares are pooled across each model's 400 stories, using an algorithmic estimate of sentence boundaries.</em></p>
+
+<p class="body">GPT-6.3 didn't just put more white space between existing sentences. Every one of the 400 matched stories had shorter sentences on average, as well as more sentences in total. The median reduction in a story's average sentence length was 7.8 words.</p>
+
+<p class="body">Single-sentence paragraphs became especially common. In GPT-6.2's stories, fewer than one in six paragraphs contained just one estimated sentence. In GPT-6.3's, more than half did.</p>
+
+<h2 id="it-isnt-just-dialogue">It isn't just dialogue</h2>
+
+<p class="body">There is an obvious alternative explanation. In fiction, writers normally begin a new paragraph when the speaker changes. A scene with more conversation will naturally contain shorter paragraphs.</p>
+
+<p class="body">Consider two versions of a simple scene, written for illustration:</p>
+
+<blockquote>
+<p>John asked Mary whether she had heard the noise. She told him it had come from upstairs, but neither of them wanted to investigate.</p>
+</blockquote>
+
+<p class="body">Compare that with:</p>
+
+<blockquote>
+<p>"Did you hear that?" John asked.</p>
+<p>"It came from upstairs."</p>
+<p>"Should we go look?"</p>
+<p>"Absolutely not."</p>
+</blockquote>
+
+<p class="body">The second version has four paragraphs instead of one. Nothing about that formatting is unusual in human fiction.</p>
+
+<p class="body">We tested whether this could account for the difference by excluding every paragraph containing a double quotation mark. Even in the remaining prose, the median paragraph length fell from 80 words to 22. The share of single-sentence paragraphs rose from 3.8% to 45.1%.</p>
+
+<p class="body">In all 400 matched stories, the newer model's quote-free paragraphs were shorter on average.</p>
+
+<p class="body">Quotation marks are only a proxy for dialogue: some speech is unmarked, and some quotation marks indicate something other than conversation. But visibly quoted dialogue alone cannot explain the change.</p>
+
+<h2 id="the-punctuation-moved-too">The punctuation moved, too</h2>
+
+<p class="body">Mazur's semicolon totals were exactly reproducible. Normalizing the counts for story length, semicolons fell from 3.33 to 0.027 occurrences per 1,000 words, a 99.2% decrease.</p>
+
+<p class="body">Other punctuation shifted as well.</p>
+
+<div class="study-table" role="region" aria-label="Punctuation occurrences per 1,000 words" tabindex="0"><table>
+<caption>Punctuation occurrences per 1,000 words</caption><thead>
+<tr class="header">
+<th scope="col">Mark</th>
+<th style="text-align: right;" scope="col">GPT-6.2 per 1,000 words</th>
+<th style="text-align: right;" scope="col">GPT-6.3 per 1,000 words</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th scope="row">Period</th>
+<td style="text-align: right;">48.60</td>
+<td style="text-align: right;">76.46</td>
+</tr>
+<tr class="even">
+<th scope="row">Comma</th>
+<td style="text-align: right;">43.62</td>
+<td style="text-align: right;">38.41</td>
+</tr>
+<tr class="odd">
+<th scope="row">Question mark</th>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">4.59</td>
+</tr>
+<tr class="even">
+<th scope="row">Semicolon</th>
+<td style="text-align: right;">3.33</td>
+<td style="text-align: right;">0.03</td>
+</tr>
+<tr class="odd">
+<th scope="row">Colon</th>
+<td style="text-align: right;">1.22</td>
+<td style="text-align: right;">0.08</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="body">The newer model used fewer punctuation marks that often connect clauses, and more marks that typically end sentences. That is consistent with the shorter sentences we measured. It doesn't establish that one punctuation mark was deliberately substituted for another.</p>
+
+<p class="body">Neither model produced a literal em dash in this corpus. That result needs special care: the benchmark explicitly requests plain ASCII English. These stories cannot tell us how either version normally uses em dashes when Unicode punctuation is allowed.</p>
+
+<h2 id="what-happened-when-we-ran-our-own-checker">What happened when we ran our own checker?</h2>
+
+<p class="body">HumanSounding's <a href="https://humansounding.com/checker.html">draft checker</a> looks for recurring writing patterns, including unusually even sentence lengths. We ran the exact checker code in use at the time of the study against all 800 stories, without changing its rules.</p>
+
+<div class="study-table" role="region" aria-label="Checker findings by model" tabindex="0"><table>
+<caption>Checker findings by model</caption><colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Checker outcome</th>
+<th style="text-align: right;" scope="col">GPT-6.2 Astra</th>
+<th style="text-align: right;" scope="col">GPT-6.3 Astra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th scope="row">At least one existing finding</th>
+<td style="text-align: right;">279 of 400 (69.75%)</td>
+<td style="text-align: right;">67 of 400 (16.75%)</td>
+</tr>
+<tr class="even">
+<th scope="row">Even cadence finding</th>
+<td style="text-align: right;">242 of 400 (60.5%)</td>
+<td style="text-align: right;">0 of 400 (0%)</td>
+</tr>
+<tr class="odd">
+<th scope="row">No existing finding</th>
+<td style="text-align: right;">121 of 400 (30.25%)</td>
+<td style="text-align: right;">333 of 400 (83.25%)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="body">That is a 53-percentage-point decline in the proportion of stories triggering any existing finding.</p>
+
+<p class="body">The even-cadence rule is revealing. It uses sentence-length variability to identify passages with unusually uniform sentence lengths. The median story's sentence-length coefficient of variation rose from 0.329 in GPT-6.2 to 0.514 in GPT-6.3, using our research segmentation. The checker uses its own sentence parser; its existing rule stopped firing on the newer stories.</p>
+
+<p class="body">This doesn't mean GPT-6.3 is more human, or that we have measured AI detection accuracy. The checker is a writing aid, not an authorship test. The study includes no human-written controls, and ordinary human fiction can trigger some of these rules.</p>
+
+<p class="body">What the result does demonstrate is how easily a writing-pattern rule can fall out of coverage when a model's style changes. One version's characteristic cadence may disappear in the next version.</p>
+
+<h2 id="what-we-will-test-next">What we will test next</h2>
+
+<p class="body">The next question is whether this change survives outside constrained creative fiction. A follow-up protocol and prompt bank are prepared; no results from that experiment are available yet.</p>
+
+<p class="body">We plan to repeat the comparison across new fiction prompts, professional emails, articles and personal essays, without the original benchmark's ASCII or running-word-count instructions. Human-written comparison texts will help us determine whether any structural pattern actually distinguishes model-generated prose from ordinary writing in the same genre.</p>
+
+<p class="body">We're also exploring a descriptive draft-structure view for the checker. It would report measures such as paragraph length, sentence-length distribution and single-sentence paragraph share. It would not automatically label a short paragraph, missing semicolon or varied cadence as evidence of AI authorship.</p>
+
+<p class="body">The aim is to help readers understand the rhythm of their drafts, rather than replace one brittle punctuation tell with another.</p>
+
+<h2 id="how-we-measured-it">How we measured it</h2>
+
+<p class="body">The source is Lech Mazur's <a href="https://github.com/lechmazur/writing">LLM Creative Story-Writing Benchmark</a>. We analyzed all 400 stories from each model at high effort. The <a href="https://github.com/lechmazur/writing/tree/37b5f00f72c3fd33b0bfdab2deed90291a74ba0c/stories_wc/gpt-6.2-astra-high">GPT-6.2 source snapshot</a> and <a href="https://github.com/lechmazur/writing/tree/294b980d70e8fff82aa15e9b48e32d0e93b1e854/stories_wc/gpt-6.3-astra-high">GPT-6.3 source snapshot</a> are pinned to immutable commits. Each of the 800 files was verified against its Git blob hash, and the corresponding 400 prompt files had identical hashes in both snapshots.</p>
+
+<p class="body">The <a href="https://github.com/lechmazur/writing/blob/294b980d70e8fff82aa15e9b48e32d0e93b1e854/reports/pair_analysis/gpt-6.3-astra-high__vs__gpt-6.2-astra-high__comparator_v2_eval_v5_astra63_vs_astra62_20261211_n50__subjective_v5_habits_range_evidence16_compact.md">benchmark's original model comparison</a> established the median paragraph and semicolon findings. HumanSounding independently replicated those totals and added the full matched-prompt structural measurements, quotation-mark sensitivity analysis and checker comparison.</p>
+
+<p class="body">Paragraphs were separated by blank lines. Words were counted as Unicode letter or number sequences with internal apostrophes or hyphens. We estimated sentence boundaries with the English ICU sentence segmenter, with adjustments for common abbreviations and dialogue attributions. Unadjusted segmentation yielded essentially the same overall result: all 400 newer stories had a shorter mean sentence length under either approach. Single-sentence paragraph percentages are estimates, not manually annotated counts.</p>
+
+<p class="body">The benchmark asks for 600–800-word stories containing ten required narrative elements, using ASCII output and cumulative word counts after every sentence. Each model contributed one released, accepted response per brief. The findings describe this corpus, not all GPT-6.3 writing. We did not test why the models behave differently or whether their writing quality changed.</p>
+
+<p class="body">The <a href="https://github.com/wyvernkalyx/humansounding/blob/e6168cfa39978fa88efda44dd85a6a52faa2fd48/assets/checker.js">checker revision</a> used in the study is pinned as well.</p>
+
+<h2 id="reproduce-the-study">Reproduce the study</h2>
+
+<p class="body">Download the complete research report, analysis script, source manifest and measurement tables. The archive contains no benchmark story texts; the original source files can be retrieved from the pinned commits. The GitHub API retrieval and analysis were executed end to end; the local Git-clone retrieval path in the reproduction instructions was not tested in the original execution environment.</p>
+
+    <div class="card download">
+      <p><strong>Research reproduction package</strong> · 568 KiB</p>
+      <a class="btn" href="/research/astra-writing-structure-2026-12-23.zip" download>Download research ZIP</a>
+      <p class="checksum">SHA-256: <code>067dc7bc04f94b0e4312882b7928fd712e6c519fe233571a50619bfddd6c05ad</code></p>
+    </div>
+    <nav class="pn" aria-label="Related research">
+      <a href="/blog/2026-12-21.html">← The original December 21 column</a>
+      <a href="/model-gpt-6-3-astra.html">GPT-6.3 Astra profile</a>
+      <a href="/blog.html#study">All studies →</a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site">
+  <div class="in">
+    <span>No cookies, no signup. Data updated every Monday, every figure cited.</span>
+    <button id="themeBtn" aria-label="Toggle dark mode">◐ Theme</button>
+  </div>
+</footer>
+
+<script src="/assets/site.js"></script>
+</body>
+</html>
