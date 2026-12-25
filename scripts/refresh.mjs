@@ -8,12 +8,14 @@
 //   - changelog.html           the recent editions list (marker section)
 //   - feed.xml                 RSS, items pointing at the column posts
 //   - archive*.html + sitemap.xml from all published editions, plus source counts
+//   - research/social/: a dated writing-takeaway PNG + manifest + curated comparison PNGs
 // The workflow zips the skill and commits everything.
 // On ANY failure it exits nonzero and changes nothing.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { loadEnv } from "./load-env.mjs";
 import { FALLBACK_TAKEAWAY, normalizeTakeaway, renderTakeaway } from "./reader-takeaway.mjs";
+import { buildWeeklySocial } from "./social-assets.mjs";
 
 // No-op in GitHub Actions, where there is no .env and the secrets are already
 // in the environment. Only affects local runs.
@@ -119,7 +121,7 @@ function specimenHtml(spec) {
 </div>`;
 }
 function postDateHuman(entry) { return entry.week; } // e.g. "August 17, 2026"
-function writeBlogPost(entry, prevEntry, spec) {
+function writeBlogPost(entry, prevEntry, spec, socialCard) {
   const url = `https://humansounding.com/blog/${entry.slug}.html`;
   const paragraphs = entry.paragraphs.map((p) => `    <p class="body">${p}</p>`).join("\n");
   const prev = prevEntry && prevEntry.slug
@@ -178,6 +180,7 @@ ${specimenHtml(spec)}
     <h1>${escHtml(entry.title)}</h1>
 ${renderTakeaway(entry.takeaway)}
 ${paragraphs}
+${socialCard ? `    <p class="body"><a href="${escXml(socialCard)}" download>Download this week’s writing takeaway (PNG)</a></p>` : ""}
 
     <div class="card alsostrip">
       <span class="label-caps">Also on the site</span>
@@ -312,6 +315,16 @@ function writeAllFiles(d) {
   }
 }
 
+// Generate the share assets only after the curated comparison exports are ready.
+// A renderer failure is a publishing blocker for the social post, not a reason
+// to discard the completed research/column. The dated manifest records failure.
+function publishWeeklySocial(d) {
+  const entry = d.log?.[0];
+  if (!entry || entry.slug !== entry.iso) return;
+  const card = buildWeeklySocial({...entry, takeaway: normalizeTakeaway(entry.takeaway) || FALLBACK_TAKEAWAY});
+  if (card) writeBlogPost(entry, d.log[1], d.specimen, card);
+}
+
 // Keep search reporting independent of editorial publication. No private
 // search queries or webmaster credentials belong in public Actions output.
 async function searchHealth() {
@@ -329,6 +342,7 @@ if (process.env.LOCAL_TEST === "1") {
   writeAllFiles(d);
   const {reportModels} = await import("./build-models.mjs");
   reportModels(d);
+  publishWeeklySocial(d);
   await import("./build-discovery.mjs");
   await searchHealth();
   process.exit(0);
@@ -601,6 +615,7 @@ if (!w.ok) { console.error("Supabase write failed:", w.status, await w.text()); 
 writeAllFiles(clean);
 const {reportModels} = await import("./build-models.mjs");
 reportModels(clean, current);
+publishWeeklySocial(clean);
 await import("./build-discovery.mjs");
 await searchHealth();
 

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, mkdtempSync, cpSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -87,6 +88,25 @@ test("a refresh keeps every earlier edition, even outside the recent log", () =>
     assert.match(read(join(cwd,"report.md")),/Weekly search health/);
     assert.ok(read(join(cwd,"blog.html")).includes('href="/edit-ai-written-email.html"'));
     assert.equal(read(join(cwd,"research/comparisons.json")),read("research/comparisons.json"));
+    const social = JSON.parse(read(join(cwd,"research/social",iso+".json")));
+    assert.equal(social.status,"ready");
+    assert.equal(social.date,iso);
+    assert.equal(social.article.url,"https://humansounding.com/blog/"+iso+".html");
+    assert.equal(social.article.takeaway,entry.takeaway);
+    assert.match(newArticle,new RegExp('href="/research/social/'+iso+'\\.png"'));
+    const png = readFileSync(join(cwd,"research/social",iso+".png"));
+    assert.equal(png.readUInt32BE(16),1200);
+    assert.equal(png.readUInt32BE(20),1200);
+    assert.equal(createHash("sha256").update(png).digest("hex"),social.takeaway.sha256);
+    assert.ok(social.charts.length > 0);
+    for (const chart of social.charts) {
+      assert.equal(chart.kind,"comparison");
+      const file = readFileSync(join(cwd,"research/social",new URL(chart.url).pathname.split('/').at(-1)));
+      assert.equal(createHash("sha256").update(file).digest("hex"),chart.sha256);
+      assert.equal(file.readUInt32BE(16),chart.width);
+      assert.equal(file.readUInt32BE(20),chart.height);
+    }
+
     const sitemap = read(join(cwd,"sitemap.xml"));
     const updated = read(join(cwd,"model-claude-sonnet-5-5.html"));
     assert.ok(updated.includes("/blog/"+iso+".html"));

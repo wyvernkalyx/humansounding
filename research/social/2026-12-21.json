@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-21",
+  "article": {
+    "url": "https://humansounding.com/blog/2026-12-21.html",
+    "title": "GPT-6.3 Astra Used 8 Semicolons in 400 Stories; 6.2 Used 977",
+    "takeaway": "Look beyond the semicolon count. Read short paragraphs together and join them only when they make the same point. Short paragraphs can be useful, especially in dialogue. The comparison here concerns one fiction benchmark, not evidence about email or essays, and a punctuation or paragraph count cannot establish authorship."
+  },
+  "takeaway": {
+    "kind": "takeaway",
+    "title": "GPT-6.3 Astra Used 8 Semicolons in 400 Stories; 6.2 Used 977",
+    "date": "2026-12-21",
+    "source_url": "https://humansounding.com/blog/2026-12-21.html",
+    "article_url": "https://humansounding.com/blog/2026-12-21.html",
+    "alt": "HumanSounding writing takeaway. Look beyond the semicolon count. Read short paragraphs together and join them only when they make the same point. Short paragraphs can be useful, especially in dialogue. The comparison here concerns one fiction benchmark, not evidence about email or essays, and a punctuation or paragraph count cannot establish authorship.",
+    "evidence": "Editing guidance",
+    "limits": "This is editing guidance, not an authorship test.",
+    "takeaway": "Look beyond the semicolon count. Read short paragraphs together and join them only when they make the same point. Short paragraphs can be useful, especially in dialogue. The comparison here concerns one fiction benchmark, not evidence about email or essays, and a punctuation or paragraph count cannot establish authorship.",
+    "filename": "2026-12-21.png",
+    "path": "/research/social/2026-12-21.png",
+    "url": "https://humansounding.com/research/social/2026-12-21.png",
+    "width": 1200,
+    "height": 1200,
+    "sha256": "a8b68df44914ca82fc17d33feed4dfb87f3730d6ced15eeb79a0ae6b2056e2c9"
+  },
+  "charts": [
+    {
+      "kind": "comparison",
+      "comparison": "claude",
+      "title": "Claude through Claude Code",
+      "unit": "Em dashes per 1,000 words",
+      "evidence": "Independently measured",
+      "verified": "2026-12-18",
+      "source_url": "https://humansounding.com/models.html#claude",
+      "references": [
+        "https://truestandard.ai/blog/best-ai-model-for-writing"
+      ],
+      "method": "Claude Code added its own instructions. The four models ran on the same day. The study did not test the Claude app or API.",
+      "source": "TrueStandard, November 20, 2026. Each model wrote 105 drafts from 35 prompts across seven genres. The researchers requested about 300 words and left the style open. This study has no human sample.",
+      "limits": "These figures describe the linked study. They cannot establish authorship.",
+      "rows": [
+        {
+          "sample": "Claude Sonnet 5",
+          "condition": "",
+          "value": 11.46,
+          "display_value": "11.46"
+        },
+        {
+          "sample": "Claude Fable 5.2",
+          "condition": "",
+          "value": 0.3,
+          "display_value": "0.3"
+        },
+        {
+          "sample": "Claude Opus 5.5",
+          "condition": "",
+          "value": 0.12,
+          "display_value": "0.12"
+        },
+        {
+          "sample": "Claude Sonnet 5.5",
+          "condition": "",
+          "value": 0,
+          "display_value": "0"
+        }
+      ],
+      "alt": "Claude through Claude Code. Em dashes per 1,000 words: Claude Sonnet 5: 11.46; Claude Fable 5.2: 0.3; Claude Opus 5.5: 0.12; Claude Sonnet 5.5: 0. Independently measured. See source for study limits.",
+      "filename": "chart-claude-1fb2568e90f3bb4f2afc.png",
+      "path": "/research/social/chart-claude-1fb2568e90f3bb4f2afc.png",
+      "url": "https://humansounding.com/research/social/chart-claude-1fb2568e90f3bb4f2afc.png",
+      "width": 1200,
+      "height": 1200,
+      "sha256": "1fb2568e90f3bb4f2afc283702c6e11ce98fbcac2bc6c4abdfba3718c15467d3"
+    },
+    {
+      "kind": "comparison",
+      "comparison": "fable",
+      "title": "Fable 5.1 and Fable 5.2",
+      "unit": "Em dashes per answer",
+      "evidence": "Independently measured",
+      "verified": "2026-12-18",
+      "source_url": "https://humansounding.com/models.html#fable",
+      "references": [
+        "https://www.linkedin.com/pulse/how-claude-fable-52s-personality-changed-from-51-blhuc/",
+        "https://artificialanalysis.ai/evaluations/aa-personalitybench"
+      ],
+      "method": "Artificial Analysis reported 43% shorter answers from Fable 5.2. It counted about one dash every twenty answers, or 0.05 per answer. Length affects the count. This chart uses answers as the denominator.",
+      "source": "Artificial Analysis, November 16, 2026 · AA-PersonalityBench uses 900 prompts. No human reference. Keep these results separate from the Claude Code drafts.",
+      "limits": "These figures describe the linked study. They cannot establish authorship.",
+      "rows": [
+        {
+          "sample": "Claude Fable 5.1",
+          "condition": "",
+          "value": 6.4,
+          "display_value": "6.4"
+        },
+        {
+          "sample": "Claude Fable 5.2",
+          "condition": "",
+          "value": 0.05,
+          "display_value": "0.05"
+        }
+      ],
+      "alt": "Fable 5.1 and Fable 5.2. Em dashes per answer: Claude Fable 5.1: 6.4; Claude Fable 5.2: 0.05. Independently measured. See source for study limits.",
+      "filename": "chart-fable-cc262b6f9cf4f269ed6b.png",
+      "path": "/research/social/chart-fable-cc262b6f9cf4f269ed6b.png",
+      "url": "https://humansounding.com/research/social/chart-fable-cc262b6f9cf4f269ed6b.png",
+      "width": 1200,
+      "height": 1200,
+      "sha256": "cc262b6f9cf4f269ed6b32697a503b000849bf174de45c81b3ef1081403d19a2"
+    },
+    {
+      "kind": "comparison",
+      "comparison": "pair0",
+      "title": "GPT-6.2 Astra and Gemini 4 Carbon",
+      "unit": "Em dashes per 1,000 words",
+      "evidence": "Independently measured",
+      "verified": "2026-12-18",
+      "source_url": "https://humansounding.com/models.html#pair0",
+      "references": [
+        "https://truestandard.ai/blog/best-ai-model-for-writing"
+      ],
+      "method": "The researchers used the providers’ APIs at low reasoning effort. Models spent different amounts of time reasoning. Compare these two models only within this test.",
+      "source": "TrueStandard, November 20, 2026. Each model wrote 105 drafts from 35 prompts across seven genres. The researchers requested about 300 words and left the style open. This study has no human sample.",
+      "limits": "These figures describe the linked study. They cannot establish authorship.",
+      "rows": [
+        {
+          "sample": "GPT-6.2 Astra",
+          "condition": "",
+          "value": 0.53,
+          "display_value": "0.53"
+        },
+        {
+          "sample": "Gemini 4 Carbon",
+          "condition": "",
+          "value": 4.32,
+          "display_value": "4.32"
+        }
+      ],
+      "alt": "GPT-6.2 Astra and Gemini 4 Carbon. Em dashes per 1,000 words: GPT-6.2 Astra: 0.53; Gemini 4 Carbon: 4.32. Independently measured. See source for study limits.",
+      "filename": "chart-pair0-6c6b2ed8448ca25d5961.png",
+      "path": "/research/social/chart-pair0-6c6b2ed8448ca25d5961.png",
+      "url": "https://humansounding.com/research/social/chart-pair0-6c6b2ed8448ca25d5961.png",
+      "width": 1200,
+      "height": 1200,
+      "sha256": "6c6b2ed8448ca25d596154c2d074390a91f451898a85f389fad0df51aa14ad2e"
+    },
+    {
+      "kind": "comparison",
+      "comparison": "pair1",
+      "title": "GPT-6.2 Sol and Gemini 4 Neon",
+      "unit": "Em dashes per 1,000 words",
+      "evidence": "Independently measured",
+      "verified": "2026-12-18",
+      "source_url": "https://humansounding.com/models.html#pair1",
+      "references": [
+        "https://truestandard.ai/blog/best-ai-model-for-writing"
+      ],
+      "method": "The researchers used the providers’ APIs at low reasoning effort. Models spent different amounts of time reasoning. Compare these two models only within this test.",
+      "source": "TrueStandard, November 20, 2026. Each model wrote 105 drafts from 35 prompts across seven genres. The researchers requested about 300 words and left the style open. This study has no human sample.",
+      "limits": "These figures describe the linked study. They cannot establish authorship.",
+      "rows": [
+        {
+          "sample": "GPT-6.2 Sol",
+          "condition": "",
+          "value": 1.35,
+          "display_value": "1.35"
+        },
+        {
+          "sample": "Gemini 4 Neon",
+          "condition": "",
+          "value": 4.81,
+          "display_value": "4.81"
+        }
+      ],
+      "alt": "GPT-6.2 Sol and Gemini 4 Neon. Em dashes per 1,000 words: GPT-6.2 Sol: 1.35; Gemini 4 Neon: 4.81. Independently measured. See source for study limits.",
+      "filename": "chart-pair1-fc2fc15a7544d14dacf9.png",
+      "path": "/research/social/chart-pair1-fc2fc15a7544d14dacf9.png",
+      "url": "https://humansounding.com/research/social/chart-pair1-fc2fc15a7544d14dacf9.png",
+      "width": 1200,
+      "height": 1200,
+      "sha256": "fc2fc15a7544d14dacf92d0405ea5e2693039163cbb88aa5efe36895b13fec70"
+    },
+    {
+      "kind": "comparison",
+      "comparison": "pair2",
+      "title": "GPT-6 Luna and Gemini 4 Hydrogen",
+      "unit": "Em dashes per 1,000 words",
+      "evidence": "Independently measured",
+      "verified": "2026-12-18",
+      "source_url": "https://humansounding.com/models.html#pair2",
+      "references": [
+        "https://truestandard.ai/blog/best-ai-model-for-writing"
+      ],
+      "method": "The researchers used the providers’ APIs at low reasoning effort. Models spent different amounts of time reasoning. Compare these two models only within this test.",
+      "source": "TrueStandard, November 20, 2026. Each model wrote 105 drafts from 35 prompts across seven genres. The researchers requested about 300 words and left the style open. This study has no human sample.",
+      "limits": "These figures describe the linked study. They cannot establish authorship.",
+      "rows": [
+        {
+          "sample": "GPT-6 Luna",
+          "condition": "",
+          "value": 5.53,
+          "display_value": "5.53"
+        },
+        {
+          "sample": "Gemini 4 Hydrogen",
+          "condition": "",
+          "value": 5.07,
+          "display_value": "5.07"
+        }
+      ],
+      "alt": "GPT-6 Luna and Gemini 4 Hydrogen. Em dashes per 1,000 words: GPT-6 Luna: 5.53; Gemini 4 Hydrogen: 5.07. Independently measured. See source for study limits.",
+      "filename": "chart-pair2-3229d0d9f88817c6a85f.png",
+      "path": "/research/social/chart-pair2-3229d0d9f88817c6a85f.png",
+      "url": "https://humansounding.com/research/social/chart-pair2-3229d0d9f88817c6a85f.png",
+      "width": 1200,
+      "height": 1200,
+      "sha256": "3229d0d9f88817c6a85fac681be0de69c869caa845fb1a006c37bde705f4e26d"
+    },
+    {
+      "kind": "comparison",
+      "comparison": "astra",
+      "title": "GPT-6.2 Astra and its predecessor",
+      "unit": "Estimated em dashes per 1,000 words",
+      "evidence": "Calculated",
+      "verified": "2026-12-18",
+      "source_url": "https://humansounding.com/models.html#astra",
+      "references": [
+        "https://x.com/ArtificialAnlys/status/2123236464003588136",
+        "https://alfw.ai/article/gpt-62-admits-uncertainty-96-to-24/",
+        "https://artificialanalysis.ai/evaluations/aa-personalitybench"
+      ],
+      "method": "Average length fell from 352 to 210 words. Average em dashes per answer fell from 3.19 to 0.70. We divided each dash average by the corresponding word average and multiplied by 1,000. Rounded inputs make these estimates approximate.",
+      "source": "Artificial Analysis, November 19, 2026 · Reported averages · AA-PersonalityBench uses 900 questions. No matching human answers were available.",
+      "limits": "These figures describe the linked study. They cannot establish authorship.",
+      "rows": [
+        {
+          "sample": "Earlier release",
+          "condition": "",
+          "value": 9.06,
+          "display_value": "9.06"
+        },
+        {
+          "sample": "GPT-6.2 Astra",
+          "condition": "",
+          "value": 3.33,
+          "display_value": "3.33"
+        }
+      ],
+      "alt": "GPT-6.2 Astra and its predecessor. Estimated em dashes per 1,000 words: Earlier release: 9.06; GPT-6.2 Astra: 3.33. Calculated. See source for study limits.",
+      "filename": "chart-astra-f53db95d06111bcc815f.png",
+      "path": "/research/social/chart-astra-f53db95d06111bcc815f.png",
+      "url": "https://humansounding.com/research/social/chart-astra-f53db95d06111bcc815f.png",
+      "width": 1200,
+      "height": 1200,
+      "sha256": "f53db95d06111bcc815fea8b6cdb3784e2329fdef8dc0ea82ed772f1da04a319"
+    },
+    {
+      "kind": "comparison",
+      "comparison": "sol",
+      "title": "GPT-6.2 Sol and its predecessor",
+      "unit": "Estimated em dashes per 1,000 words",
+      "evidence": "Calculated",
+      "verified": "2026-12-18",
+      "source_url": "https://humansounding.com/models.html#sol",
+      "references": [
+        "https://x.com/ArtificialAnlys/status/2123236464003588136",
+        "https://alfw.ai/article/gpt-62-admits-uncertainty-96-to-24/",
+        "https://artificialanalysis.ai/evaluations/aa-personalitybench"
+      ],
+      "method": "Average length fell from 337 to 223 words. Average em dashes per answer fell from 3.01 to 0.51. We divided each dash average by the corresponding word average and multiplied by 1,000. Rounded inputs make these estimates approximate.",
+      "source": "Artificial Analysis, November 19, 2026 · Reported averages · AA-PersonalityBench uses 900 questions. No matching human answers were available.",
+      "limits": "These figures describe the linked study. They cannot establish authorship.",
+      "rows": [
+        {
+          "sample": "Earlier release",
+          "condition": "",
+          "value": 8.93,
+          "display_value": "8.93"
+        },
+        {
+          "sample": "GPT-6.2 Sol",
+          "condition": "",
+          "value": 2.29,
+          "display_value": "2.29"
+        }
+      ],
+      "alt": "GPT-6.2 Sol and its predecessor. Estimated em dashes per 1,000 words: Earlier release: 8.93; GPT-6.2 Sol: 2.29. Calculated. See source for study limits.",
+      "filename": "chart-sol-b3c80f5aff8cac4b97b2.png",
+      "path": "/research/social/chart-sol-b3c80f5aff8cac4b97b2.png",
+      "url": "https://humansounding.com/research/social/chart-sol-b3c80f5aff8cac4b97b2.png",
+      "width": 1200,
+      "height": 1200,
+      "sha256": "b3c80f5aff8cac4b97b29c6a578e1260c1db6a33b878157c681911389d51dadc"
+    },
+    {
+      "kind": "comparison",
+      "comparison": "aug-em_dash",
+      "title": "August 2026 · Em-dash density",
+      "unit": "Matches per 1,000 words",
+      "evidence": "Measured",
+      "verified": "2026-12-18",
+      "source_url": "https://humansounding.com/models.html#aug-em_dash",
+      "references": [
+        "https://humansounding.com/blog/every-tell-belongs-to-one-model.html",
+        "https://humansounding.com/scripts/august-sample.json",
+        "https://humansounding.com/ai-writing-tells.html#em-dash"
+      ],
+      "method": "We used the same rules for four AI samples and two human collections. The writing tasks covered eight genres. We gave the models no style instructions. Length and genre mix varied. The gold bars show 40 Medium articles and 25 newsletters.",
+      "source": "HumanSounding study · Published rates · Definition and intervals. Each match is a reason to read the passage. It cannot establish authorship.",
+      "limits": "These figures describe the linked study. They cannot establish authorship.",
+      "rows": [
+        {
+          "sample": "Claude Opus 5",
+          "condition": "",
+          "value": 11.05,
+          "display_value": "11.05"
+        },
+        {
+          "sample": "GPT-5.5",
+          "condition": "",
+          "value": 1.63,
+          "display_value": "1.63"
+        },
+        {
+          "sample": "ChatGPT",
+          "condition": "",
+          "value": 3.3,
+          "display_value": "3.3"
+        },
+        {
+          "sample": "Gemini Flash",
+          "condition": "",
+          "value": 2.7,
+          "display_value": "2.7"
+        },
+        {
+          "sample": "Human Medium articles",
+          "condition": "",
+          "value": 3.83,
+          "display_value": "3.83"
+        },
+        {
+          "sample": "Human newsletters",
+          "condition": "",
+          "value": 1.05,
+          "display_value": "1.05"
+        }
+      ],
+      "alt": "August 2026 · Em-dash density. Matches per 1,000 words: Claude Opus 5: 11.05; GPT-5.5: 1.63; ChatGPT: 3.3; Gemini Flash: 2.7; Human Medium articles: 3.83; Human newsletters: 1.05. Measured. See source for study limits.",
+      "filename": "chart-aug-em_dash-b3b2e3f6b66db4d9b3ef.png",
+      "path": "/research/social/chart-aug-em_dash-b3b2e3f6b66db4d9b3ef.png",
+      "url": "https://humansounding.com/research/social/chart-aug-em_dash-b3b2e3f6b66db4d9b3ef.png",
+      "width": 1200,
+      "height": 1200,
+      "sha256": "b3b2e3f6b66db4d9b3ef2b5013d43e7c91db23069e701d7be2e2c81d06c239f4"
+    },
+    {
+      "kind": "comparison",
+      "comparison": "aug-slop_words",
+      "title": "August 2026 · AI-favorite word",
+      "unit": "Matches per 1,000 words",
+      "evidence": "Measured",
+      "verified": "2026-12-18",
+      "source_url": "https://humansounding.com/models.html#aug-slop_words",
+      "references": [
+        "https://humansounding.com/blog/every-tell-belongs-to-one-model.html",
+        "https://humansounding.com/scripts/august-sample.json",
+        "https://humansounding.com/ai-writing-tells.html#slop-words"
+      ],
+      "method": "We used the same rules for four AI samples and two human collections. The writing tasks covered eight genres. We gave the models no style instructions. Length and genre mix varied. The gold bars show 40 Medium articles and 25 newsletters.",
+      "source": "HumanSounding study · Published rates · Definition and intervals. Each match is a reason to read the passage. It cannot establish authorship.",
+      "limits": "These figures describe the linked study. They cannot establish authorship.",
+      "rows": [
+        {
+          "sample": "Claude Opus 5",
+          "condition": "",
+          "value": 0.09,
+          "display_value": "0.09"
+        },
+        {
+          "sample": "GPT-5.5",
+          "condition": "",
+          "value": 0.11,
+          "display_value": "0.11"
+        },
+        {
+          "sample": "ChatGPT",
+          "condition": "",
+          "value": 0.09,
+          "display_value": "0.09"
+        },
+        {
+          "sample": "Gemini Flash",
+          "condition": "",
+          "value": 1.01,
+          "display_value": "1.01"
+        },
+        {
+          "sample": "Human Medium articles",
+          "condition": "",
+          "value": 0.33,
+          "display_value": "0.33"
+        },
+        {
+          "sample": "Human newsletters",
+          "condition": "",
+          "value": 0.57,
+          "display_value": "0.57"
+        }
+      ],
+      "alt": "August 2026 · AI-favorite word. Matches per 1,000 words: Claude Opus 5: 0.09; GPT-5.5: 0.11; ChatGPT: 0.09; Gemini Flash: 1.01; Human Medium articles: 0.33; Human newsletters: 0.57. Measured. See source for study limits.",
+      "filename": "chart-aug-slop_words-c16392b1daf07799bb17.png",
+      "path": "/research/social/chart-aug-slop_words-c16392b1daf07799bb17.png",
+      "url": "https://humansounding.com/research/social/chart-aug-slop_words-c16392b1daf07799bb17.png",
+      "width": 1200,
+      "height": 1200,
+      "sha256": "c16392b1daf07799bb1744d050c4c08258316a453836d532c002981fb79f62d8"
+    },
+    {
+      "kind": "comparison",
+      "comparison": "aug-negative_parallelism",
+      "title": "August 2026 · Negative parallelism",
+      "unit": "Matches per 1,000 words",
+      "evidence": "Measured",
+      "verified": "2026-12-18",
+      "source_url": "https://humansounding.com/models.html#aug-negative_parallelism",
+      "references": [
+        "https://humansounding.com/blog/every-tell-belongs-to-one-model.html",
+        "https://humansounding.com/scripts/august-sample.json",
+        "https://humansounding.com/ai-writing-tells.html#negative-parallelism"
+      ],
+      "method": "We used the same rules for four AI samples and two human collections. The writing tasks covered eight genres. We gave the models no style instructions. Length and genre mix varied. The gold bars show 40 Medium articles and 25 newsletters.",
+      "source": "HumanSounding study · Published rates · Definition and intervals. Each match is a reason to read the passage. It cannot establish authorship.",
+      "limits": "These figures describe the linked study. They cannot establish authorship.",
+      "rows": [
+        {
+          "sample": "Claude Opus 5",
+          "condition": "",
+          "value": 0.05,
+          "display_value": "0.05"
+        },
+        {
+          "sample": "GPT-5.5",
+          "condition": "",
+          "value": 0.22,
+          "display_value": "0.22"
+        },
+        {
+          "sample": "ChatGPT",
+          "condition": "",
+          "value": 0.55,
+          "display_value": "0.55"
+        },
+        {
+          "sample": "Gemini Flash",
+          "condition": "",
+          "value": 0.37,
+          "display_value": "0.37"
+        },
+        {
+          "sample": "Human Medium articles",
+          "condition": "",
+          "value": 0.22,
+          "display_value": "0.22"
+        },
+        {
+          "sample": "Human newsletters",
+          "condition": "",
+          "value": 0.1,
+          "display_value": "0.1"
+        }
+      ],
+      "alt": "August 2026 · Negative parallelism. Matches per 1,000 words: Claude Opus 5: 0.05; GPT-5.5: 0.22; ChatGPT: 0.55; Gemini Flash: 0.37; Human Medium articles: 0.22; Human newsletters: 0.1. Measured. See source for study limits.",
+      "filename": "chart-aug-negative_parallelism-3e6457d6f53140472628.png",
+      "path": "/research/social/chart-aug-negative_parallelism-3e6457d6f53140472628.png",
+      "url": "https://humansounding.com/research/social/chart-aug-negative_parallelism-3e6457d6f53140472628.png",
+      "width": 1200,
+      "height": 1200,
+      "sha256": "3e6457d6f53140472628dd864414afa88237798827102c87adc8da49fcb216b5"
+    },
+    {
+      "kind": "comparison",
+      "comparison": "aug-contrastive_negation",
+      "title": "August 2026 · Contrastive negation",
+      "unit": "Matches per 1,000 words",
+      "evidence": "Measured",
+      "verified": "2026-12-18",
+      "source_url": "https://humansounding.com/models.html#aug-contrastive_negation",
+      "references": [
+        "https://humansounding.com/blog/every-tell-belongs-to-one-model.html",
+        "https://humansounding.com/scripts/august-sample.json",
+        "https://humansounding.com/ai-writing-tells.html#contrastive-negation"
+      ],
+      "method": "We used the same rules for four AI samples and two human collections. The writing tasks covered eight genres. We gave the models no style instructions. Length and genre mix varied. The gold bars show 40 Medium articles and 25 newsletters.",
+      "source": "HumanSounding study · Published rates · Definition and intervals. Each match is a reason to read the passage. It cannot establish authorship.",
+      "limits": "These figures describe the linked study. They cannot establish authorship.",
+      "rows": [
+        {
+          "sample": "Claude Opus 5",
+          "condition": "",
+          "value": 0.92,
+          "display_value": "0.92"
+        },
+        {
+          "sample": "GPT-5.5",
+          "condition": "",
+          "value": 1.9,
+          "display_value": "1.9"
+        },
+        {
+          "sample": "ChatGPT",
+          "condition": "",
+          "value": 0.46,
+          "display_value": "0.46"
+        },
+        {
+          "sample": "Gemini Flash",
+          "condition": "",
+          "value": 0.14,
+          "display_value": "0.14"
+        },
+        {
+          "sample": "Human Medium articles",
+          "condition": "",
+          "value": 0.15,
+          "display_value": "0.15"
+        },
+        {
+          "sample": "Human newsletters",
+          "condition": "",
+          "value": 0.1,
+          "display_value": "0.1"
+        }
+      ],
+      "alt": "August 2026 · Contrastive negation. Matches per 1,000 words: Claude Opus 5: 0.92; GPT-5.5: 1.9; ChatGPT: 0.46; Gemini Flash: 0.14; Human Medium articles: 0.15; Human newsletters: 0.1. Measured. See source for study limits.",
+      "filename": "chart-aug-contrastive_negation-af16ea945b2345f989fc.png",
+      "path": "/research/social/chart-aug-contrastive_negation-af16ea945b2345f989fc.png",
+      "url": "https://humansounding.com/research/social/chart-aug-contrastive_negation-af16ea945b2345f989fc.png",
+      "width": 1200,
+      "height": 1200,
+      "sha256": "af16ea945b2345f989fc41f2d9ea17daa839ba0296140178eeba15bb014e24de"
+    },
+    {
+      "kind": "comparison",
+      "comparison": "aug-rule_of_three",
+      "title": "August 2026 · Possible rule-of-three",
+      "unit": "Matches per 1,000 words",
+      "evidence": "Measured",
+      "verified": "2026-12-18",
+      "source_url": "https://humansounding.com/models.html#aug-rule_of_three",
+      "references": [
+        "https://humansounding.com/blog/every-tell-belongs-to-one-model.html",
+        "https://humansounding.com/scripts/august-sample.json",
+        "https://humansounding.com/ai-writing-tells.html#rule-of-three"
+      ],
+      "method": "We used the same rules for four AI samples and two human collections. The writing tasks covered eight genres. We gave the models no style instructions. Length and genre mix varied. The gold bars show 40 Medium articles and 25 newsletters.",
+      "source": "HumanSounding study · Published rates · Definition and intervals. Each match is a reason to read the passage. It cannot establish authorship.",
+      "limits": "These figures describe the linked study. They cannot establish authorship.",
+      "rows": [
+        {
+          "sample": "Claude Opus 5",
+          "condition": "",
+          "value": 0.09,
+          "display_value": "0.09"
+        },
+        {
+          "sample": "GPT-5.5",
+          "condition": "",
+          "value": 0.33,
+          "display_value": "0.33"
+        },
+        {
+          "sample": "ChatGPT",
+          "condition": "",
+          "value": 0.46,
+          "display_value": "0.46"
+        },
+        {
+          "sample": "Gemini Flash",
+          "condition": "",
+          "value": 0.18,
+          "display_value": "0.18"
+        },
+        {
+          "sample": "Human Medium articles",
+          "condition": "",
+          "value": 0.11,
+          "display_value": "0.11"
+        },
+        {
+          "sample": "Human newsletters",
+          "condition": "",
+          "value": 0.1,
+          "display_value": "0.1"
+        }
+      ],
+      "alt": "August 2026 · Possible rule-of-three. Matches per 1,000 words: Claude Opus 5: 0.09; GPT-5.5: 0.33; ChatGPT: 0.46; Gemini Flash: 0.18; Human Medium articles: 0.11; Human newsletters: 0.1. Measured. See source for study limits.",
+      "filename": "chart-aug-rule_of_three-c8c02bffcb8849a9ba30.png",
+      "path": "/research/social/chart-aug-rule_of_three-c8c02bffcb8849a9ba30.png",
+      "url": "https://humansounding.com/research/social/chart-aug-rule_of_three-c8c02bffcb8849a9ba30.png",
+      "width": 1200,
+      "height": 1200,
+      "sha256": "c8c02bffcb8849a9ba30b2a5eb1ac2055d1ceb30f9f6a386fc90bebce3b65215"
+    }
+  ],
+  "omitted": [
+    {
+      "kind": "comparison",
+      "comparison": "essays",
+      "reason": "requires 2 to 6 readable rows; see original comparison"
+    }
+  ],
+  "status": "ready"
+}

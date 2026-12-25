@@ -25,11 +25,20 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Prepare free offline social-card renderer
+        # Install before the research call; the image renderer uses no model/API.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-pil fonts-dejavu-core
+          /usr/bin/python3 -c "from PIL import Image, ImageFont; ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 24)"
+          /usr/bin/python3 -B scripts/social-assets.test.py
+
       - name: Research and update trend data
         run: node scripts/refresh.mjs
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          HUMANSOUNDING_SOCIAL_PYTHON: /usr/bin/python3
 
       # if: always() is the whole point -- the run that most needs its output
       # kept is the one that just failed validation. Without this the research

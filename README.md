@@ -144,10 +144,11 @@ browser extension or detector feature is part of this phase.
 - **Discovery:** verify canonical URLs and local links with the SEO audit.
   Review indexing and query/page rows in the owner's private Search Console.
   A sitemap or a passing local audit does not prove Google indexed a page.
-- **Distribution pilot:** prepare one chart plus one useful edit each Monday.
-  Share manually on a small number of relevant channels only with owner
-  approval, use source links and optional campaign tags, and record which
-  framing was used. Do not mass-post or solicit backlinks.
+- **Distribution pilot:** prepare one shareable visual plus one useful edit each
+  Monday. The private Monday review may schedule one approved organic post to
+  HumanSounding’s LinkedIn company page. Other channels remain manual and
+  require owner approval. Include source links, limitations and optional
+  campaign tags. Do not mass-post or solicit backlinks.
 - **Measurement:** the private weekly GSC report tracks the eight launch
   and comparison pages over November 26–December 23 (baseline) and December
   25–January 21 (first full post-release 28-day period). Exclude launch day.
@@ -170,5 +171,32 @@ browser extension or detector feature is part of this phase.
   discontinue based on evidence rather than a guaranteed traffic target.
 
 The report requires the approved Search Console integration documented
-above. Until configured, use the owner's exports and private notes. No
-automated social publishing is connected to the weekly research refresh.
+above. Until configured, use the owner's exports and private notes.
+
+### Weekly social graphics
+
+The weekly refresh renders social-ready PNGs locally with Python, Pillow and
+DejaVu Sans. No additional model call, paid service or social credential is
+used by GitHub Actions. Install `python3-pil` and `fonts-dejavu-core` on Debian/
+Ubuntu (or provide an equivalent Python with Pillow and DejaVu installed);
+run `python3 scripts/social-assets.test.py` and the usual offline Node tests.
+
+- `research/social/YYYY-MM-DD.json` is the edition's public manifest.
+- `research/social/YYYY-MM-DD.png` is the plain-English writing takeaway from
+  that edition, clearly labeled as editorial guidance, not a measurement.
+- Comparison PNGs use content-derived names and the curated
+  `research/comparisons.json` values, method, unit and evidence label. They are
+  separate studies, not necessarily findings from the current edition. Complex
+  or unsupported groups are omitted rather than squeezed into illegible or
+  misleading graphics.
+
+The separate Monday review checks the exact edition date, article, manifest
+and live PNG hash, then checks that the proposed post actually matches the
+image and original evidence. It can choose a relevant curated comparison or
+the current writing-takeaway card, not an unrelated chart. If assets are missing,
+invalid, inaccessible or stale, it reports the problem and does not schedule
+a duplicate or make a claim from an unverified image. The workflow never
+publishes private performance metrics or changes detector/checker behavior.
+Assets are public and archived with research; the social publishing connection
+and its results remain private. The December 28, 2026 launch post was scheduled
+separately and must not be duplicated.
