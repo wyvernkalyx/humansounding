@@ -292,3 +292,22 @@ body main .writing-takeaway .takeaway-note {
 @media(max-width:600px) {
   body main .writing-takeaway { padding:16px 18px; margin:18px 0 24px; }
 }
+
+/* Keep the invitation outside article text and the private checker workspace. */
+.research-follow {
+  width:min(720px, calc(100% - 40px));
+  margin:24px auto 0;
+  padding:24px clamp(18px, 4vw, 32px);
+  background:var(--accent-soft);
+  border-top:3px solid var(--accent);
+  color:var(--ink-1);
+}
+.research-follow h2 { margin:0; font:700 clamp(24px, 4vw, 29px)/1.2 var(--serif); }
+.research-follow p { margin:8px 0 10px; max-width:60ch; font-size:17px; line-height:1.5; }
+.research-follow a {
+  display:inline-block; color:var(--accent-deep); font-weight:700; font-size:17px;
+  padding:6px 0; text-decoration:underline; text-underline-offset:4px;
+}
+.research-follow a:hover { text-decoration-thickness:2px; }
+.research-follow a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+@media print { .research-follow { display:none; } }

@@ -12,6 +12,7 @@
 // The workflow zips the skill and commits everything.
 // On ANY failure it exits nonzero and changes nothing.
 
+import { researchFollow } from "./research-follow.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { loadEnv } from "./load-env.mjs";
 import { FALLBACK_TAKEAWAY, normalizeTakeaway, renderTakeaway } from "./reader-takeaway.mjs";
@@ -102,7 +103,8 @@ const NAV_BLOG_ACTIVE = `<nav id="topnav" aria-label="Site">
     <a class="cta" href="/checker.html">Check your draft</a>
   </div>
 </nav>`;
-const FOOTER = `<footer class="site">
+const FOOTER = `${researchFollow}
+<footer class="site">
   <div class="in">
     <span>No cookies, no signup. Data updated every Monday, every figure cited.</span>
     <button id="themeBtn" aria-label="Toggle dark mode">◐ Theme</button>
@@ -153,7 +155,7 @@ ${JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headlin
   document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 })();
 </script>
-<link rel="stylesheet" href="/assets/site.css?v=20261224-takeaways">
+<link rel="stylesheet" href="/assets/site.css?v=20261227-follow">
 <style>
   .band { background: var(--band); border-bottom: 1px solid var(--border); padding: 44px 24px 36px; text-align: center; }
   .band .specimen { font-size: 26px; line-height: 1.6; font-weight: 600; max-width: 860px; margin: 0 auto; color: var(--ink-1); }

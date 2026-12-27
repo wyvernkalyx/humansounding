@@ -1,3 +1,4 @@
+import { researchFollow } from "./research-follow.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, mkdtempSync, cpSync, rmSync, writeFileSync } from "node:fs";
@@ -10,6 +11,18 @@ import vm from "node:vm";
 const read = p => readFileSync(p, "utf8");
 const engine = read("assets/checker.js");
 const sample = "Meet the new Flow. Fast. Concise. Action-oriented. It gets to the point and does the work.";
+
+test("every public page has one static follow invitation after the main content", () => {
+  const urls = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)];
+  assert.ok(urls.length > 0);
+  for (const [, url] of urls) {
+    const file = new URL(url).pathname.slice(1) || "index.html";
+    const html = read(file);
+    assert.equal(html.split("https://www.linkedin.com/company/humansounding/").length, 2, file);
+    assert.ok(html.indexOf(researchFollow) > html.indexOf("</main>"), file);
+    assert.ok(html.includes(researchFollow + '\n<footer class="site">'), file);
+  }
+});
 
 test("the homepage and checker share the published rules", () => {
   for (const path of ["index.html","checker.html"])
@@ -83,6 +96,7 @@ test("a refresh keeps every earlier edition, even outside the recent log", () =>
     const newArticle=read(join(cwd,"blog",iso+".html"));
     assert.match(newArticle,/What this means for your writing/);
     assert.ok(newArticle.includes(entry.takeaway));
+    assert.ok(newArticle.includes(researchFollow));
     assert.ok(newArticle.indexOf("What this means for your writing") < newArticle.indexOf(entry.paragraphs[0]));
     assert.equal(read(join(cwd,"blog/2026-08-10.html")),read("blog/2026-08-10.html"));
     assert.match(read(join(cwd,"report.md")),/Weekly search health/);
@@ -118,6 +132,7 @@ test("a refresh keeps every earlier edition, even outside the recent log", () =>
       assert.equal(all.split('href="/blog/'+file+'"').length,2,file);
       assert.equal(sitemap.split('/blog/'+file+'</loc>').length,2,file);
     }
+    assert.ok(all.includes(researchFollow));
     assert.ok(all.includes("Test &amp; verify"));
     const home = read(join(cwd,"index.html"));
     assert.ok(home.includes('href="/blog/'+iso+'.html"'));

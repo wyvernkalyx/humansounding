@@ -1,4 +1,5 @@
 // Build from the repository root, including after each new column.
+import { researchFollow } from "./research-follow.mjs";
 import {readFileSync, readdirSync, writeFileSync, appendFileSync} from "node:fs";
 import {downloads} from "./research-downloads.mjs";
 import {checked, trueStandard, freeburg, analysis, recap, claude, pairs, essays, answers, guidance} from "./model-evidence.mjs";
@@ -166,13 +167,14 @@ function page(file,title,description,content,modified=checked) {
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(data)}</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("hs_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch{}</script>
-<link rel="stylesheet" href="/assets/site.css?v=20261218">
+<link rel="stylesheet" href="/assets/site.css?v=20261227-follow">
 <link rel="stylesheet" href="/assets/models.css${file==="models.html"?"?v=4":""}">
 </head><body>
 <nav id="topnav" aria-label="Site"><div class="in"><a href="/">HumanSounding</a> <a href="/models.html">Models</a> <a href="/blog.html">Research</a> <a href="/checker.html">Check a draft</a></div></nav>
 <main class="atlas">
 ${content}
 </main>
+${researchFollow}
 <footer class="site"><div class="in"><a href="/about.html">About our research</a><a href="/archive.html">All columns</a><button id="themeBtn" aria-label="Toggle dark mode">◐ Theme</button></div></footer>
 <script src="/assets/site.js?v=20261218"></script>
 ${file==="models.html"?'<script src="/assets/models.js?v=4"></script>':""}

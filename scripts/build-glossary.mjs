@@ -11,6 +11,7 @@
 //          rules.json              machine-readable rules, for anyone to cite
 //          study/rates.json        measured rates, also read by check-staleness
 
+import { researchFollow } from "./research-follow.mjs";
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join, dirname } from "node:path";
@@ -270,7 +271,7 @@ ${JSON.stringify(schema)}
   document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 })();
 </script>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261227-follow">
 <style>
   main.wrap-post { padding-bottom: 40px; }
   .lede { font-size: 16.5px; line-height: 1.75; color: var(--ink-1); margin: 0 0 16px; }
@@ -340,6 +341,7 @@ ${TERMS.map(section).join("\n\n")}
   </article>
 </main>
 
+${researchFollow}
 <footer class="site">
   <div class="in">
     <span>No cookies, no signup. Data updated every Monday, every figure cited.</span>

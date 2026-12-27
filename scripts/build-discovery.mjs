@@ -1,4 +1,5 @@
 // Run from the repository root. Use published files, independent of the 12-week feed.
+import { researchFollow } from "./research-follow.mjs";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const read = path => readFileSync(path, "utf8");
@@ -77,7 +78,7 @@ for (let n = 1; n <= total; n++) {
     '  <p class="pagesub">' + range + ' &middot; <a href="/blog.html">Latest research and guides</a></p>\n' +
     '  <div class="grid">\n' + cards + '\n  </div>\n' +
     '  <nav aria-label="Archive pages" style="display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:32px 0">\n    ' +
-    pager + '\n  </nav>\n</main>\n\n' + footer + '</body>\n</html>\n');
+    pager + '\n  </nav>\n</main>\n\n' + researchFollow + '\n' + footer + '</body>\n</html>\n');
 }
 const rows = [...urls].sort(([a], [b]) => a.localeCompare(b, "en")).map(([url, date]) =>
   "  <url>\n    <loc>" + escape(url) + "</loc>\n" + (date ? "    <lastmod>" + date + "</lastmod>\n" : "") + "  </url>");
