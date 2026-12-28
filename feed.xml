@@ -5,7 +5,14 @@
   <description>The weekly column on AI's accent: what's rising, what's fading, and what changed in the machine vernacular.</description>
   <language>en-us</language>
   <item>
-    <title>GPT-6.3 Astra Didn't Just Drop Semicolons. It Changed the Shape of Every Story.</title>
+    <title>Claude Opus 5.6 Answers in Fewer Words Than 5.5 in One Benchmark</title>
+    <link>https://humansounding.com/blog/2026-12-28.html</link>
+    <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-12-28</guid>
+    <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Anthropic's new Opus wrote shorter, plainer-looking answers on one test, while vague links between people and things remain worth checking.</description>
+  </item>
+  <item>
+    <title>GPT-6.3 Astra Didn&amp;#x27;t Just Drop Semicolons. It Changed the Shape of Every Story.</title>
     <link>https://humansounding.com/blog/gpt-6-3-astra-writing-structure.html</link>
     <guid isPermaLink="true">https://humansounding.com/blog/gpt-6-3-astra-writing-structure.html</guid>
     <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
@@ -94,13 +101,6 @@
     <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-10-12</guid>
     <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
     <description>Anthropic and OpenAI both say their newest models write more clearly, but the measured habits have moved rather than vanished.</description>
-  </item>
-  <item>
-    <title>Em Dashes Fade While 'This Matters' Takes Their Place</title>
-    <link>https://humansounding.com/blog/2026-10-05.html</link>
-    <guid isPermaLink="true">https://humansounding.com/changelog.html#w2026-10-05</guid>
-    <pubDate>Mon, 05 Oct 2026 12:00:00 GMT</pubDate>
-    <description>Graphite's study of 13,000 AI tells says the em dash is nearly gone from top models, and that new habits like announcing importance are filling the gap.</description>
   </item>
   <item>
     <title>Why do AI-writing checkers miss the most obvious AI writing?</title>
